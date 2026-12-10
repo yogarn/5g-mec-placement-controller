@@ -8,8 +8,6 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-
-	"github.com/yogarn/5g-kubernetes-mec-controller/placement/internal/config"
 )
 
 // Node holds snapshot capacity, allocated resources, and telemetry for placement scoring.
@@ -19,6 +17,7 @@ type Node struct {
 	Allocated      map[string]float64
 	CPUUtilization float64
 	ArrivalRate    float64
+	TelemetryFresh bool
 	Ready          bool
 }
 
@@ -64,90 +63,180 @@ func finiteNonNeg(v float64) bool {
 	return !math.IsNaN(v) && !math.IsInf(v, 0) && v >= 0
 }
 
-// RankNodes scores every ready, unsaturated node by resource headroom and traffic locality.
-func RankNodes(nodes []Node, requests map[string]float64, saturation, localityWeight float64, weights map[string]float64, podShares ...map[string]float64) (map[string]float64, error) {
-	if err := config.ValidateResourceWeights(weights); err != nil {
-		return nil, err
+func freeCPU(n Node) float64 {
+	return n.Capacity["cpu"] - n.Allocated["cpu"]
+}
+
+func additionalFit(n Node, reqCPU, reqMem float64) int {
+	const eps = 1e-9
+	var extra int
+	switch {
+	case reqCPU > 0 && reqMem > 0:
+		freeC := n.Capacity["cpu"] - n.Allocated["cpu"]
+		freeM := n.Capacity["memory"] - n.Allocated["memory"]
+		cpuFit := 0
+		if freeC > 0 {
+			cpuFit = int(math.Floor(freeC/reqCPU + eps))
+		}
+		memFit := 0
+		if freeM > 0 {
+			memFit = int(math.Floor(freeM/reqMem + eps))
+		}
+		extra = min(cpuFit, memFit)
+	case reqCPU > 0:
+		freeC := n.Capacity["cpu"] - n.Allocated["cpu"]
+		if freeC > 0 {
+			extra = int(math.Floor(freeC/reqCPU + eps))
+		}
+	case reqMem > 0:
+		freeM := n.Capacity["memory"] - n.Allocated["memory"]
+		if freeM > 0 {
+			extra = int(math.Floor(freeM/reqMem + eps))
+		}
 	}
+	if extra < 0 {
+		return 0
+	}
+	return extra
+}
+
+// RankNodes computes traffic-only placement scores with core unmet-demand inheritance:
+//
+//	AN i : S(i)  = q_i/sum(q) - r_i/R
+//	Fit_i        = r_i + max(0, min(floor(FreeCPU_i/ReqCPU), floor(FreeRAM_i/ReqRAM)))
+//	core : S(CN) = sum_i max(0, q_i/sum(q) - Fit_i/R) - r_CN/R
+//
+// Scores are populated for every AN (and every core node when telemetry is valid) regardless of
+// feasibility filters (Ready, request headroom, CPU saturation guard, allowed).
+// When telemetry is invalid (sum(q) < qMin or any non-core node lacks a fresh sample),
+// core nodes are omitted and ANs are scored as -r_i/R.
+func RankNodes(nodes []Node, requests map[string]float64, podCounts map[string]int, totalReplicas int, coreNodes []string, qMin float64) (map[string]float64, bool, error) {
 	if len(nodes) == 0 || len(requests) == 0 {
-		return nil, fmt.Errorf("missing node or request data")
+		return nil, false, fmt.Errorf("missing node or request data")
 	}
 	for k, v := range requests {
 		if !finiteNonNeg(v) {
-			return nil, fmt.Errorf("invalid request for %s", k)
+			return nil, false, fmt.Errorf("invalid request for %s", k)
 		}
 	}
-	if math.IsNaN(saturation) || math.IsInf(saturation, 0) || saturation <= 0 || saturation > 1 {
-		return nil, fmt.Errorf("invalid cpu saturation")
-	}
-	if math.IsNaN(localityWeight) || math.IsInf(localityWeight, 0) || localityWeight < 0 || localityWeight > 1 {
-		return nil, fmt.Errorf("invalid locality weight")
+	if !finiteNonNeg(qMin) {
+		return nil, false, fmt.Errorf("invalid q_min")
 	}
 
-	total := 0.0
+	coreSet := make(map[string]bool, len(coreNodes))
+	for _, name := range coreNodes {
+		coreSet[name] = true
+	}
+
+	totalArrival := 0.0
+	allANFresh := true
+	hasAN := false
 	for _, n := range nodes {
 		if math.IsNaN(n.CPUUtilization) || math.IsInf(n.CPUUtilization, 0) || n.CPUUtilization < 0 || n.CPUUtilization > 1 {
-			return nil, fmt.Errorf("invalid CPU utilization for node %s", n.Name)
+			return nil, false, fmt.Errorf("invalid CPU utilization for node %s", n.Name)
 		}
 		if !finiteNonNeg(n.ArrivalRate) {
-			return nil, fmt.Errorf("invalid arrival rate for node %s", n.Name)
+			return nil, false, fmt.Errorf("invalid arrival rate for node %s", n.Name)
 		}
 		for _, m := range []map[string]float64{n.Capacity, n.Allocated} {
 			for k, v := range m {
 				if !finiteNonNeg(v) {
-					return nil, fmt.Errorf("invalid resource quantity %s on node %s", k, n.Name)
+					return nil, false, fmt.Errorf("invalid resource quantity %s on node %s", k, n.Name)
 				}
 			}
 		}
-		total += n.ArrivalRate
-	}
-	if math.IsNaN(total) || math.IsInf(total, 0) {
-		return nil, fmt.Errorf("invalid total arrival rate")
-	}
-
-	scores := make(map[string]float64, len(nodes))
-	for _, n := range nodes {
-		if !n.Ready || n.CPUUtilization >= saturation {
+		if coreSet[n.Name] {
 			continue
 		}
-		headroom := map[string]float64{"cpu": 0, "memory": 0}
-		for _, key := range []string{"cpu", "memory"} {
-			capVal := n.Capacity[key]
-			if capVal > 0 {
-				h := (capVal - n.Allocated[key]) / capVal
-				if h < 0 {
-					h = 0
-				}
-				headroom[key] = h
+		hasAN = true
+		if !n.TelemetryFresh {
+			allANFresh = false
+		}
+		totalArrival += n.ArrivalRate
+	}
+	if math.IsNaN(totalArrival) || math.IsInf(totalArrival, 0) {
+		return nil, false, fmt.Errorf("invalid total arrival rate")
+	}
+	if totalReplicas <= 0 {
+		return map[string]float64{}, false, nil
+	}
+
+	rTotal := float64(totalReplicas)
+	telemetryValid := hasAN && allANFresh && totalArrival >= qMin && totalArrival > 0
+
+	scores := make(map[string]float64, len(nodes))
+	if !telemetryValid {
+		for _, n := range nodes {
+			if coreSet[n.Name] {
+				continue
+			}
+			scores[n.Name] = -float64(podCounts[n.Name]) / rTotal
+		}
+		return scores, false, nil
+	}
+
+	reqCPU := requests["cpu"]
+	reqMem := requests["memory"]
+	unmet := 0.0
+	if reqCPU > 0 || reqMem > 0 {
+		for _, n := range nodes {
+			if coreSet[n.Name] {
+				continue
+			}
+			fit := float64(podCounts[n.Name] + additionalFit(n, reqCPU, reqMem))
+			deficit := n.ArrivalRate/totalArrival - fit/rTotal
+			if deficit > 0 {
+				unmet += deficit
 			}
 		}
-		resourceScore := weights["cpu"]*headroom["cpu"] +
-			weights["memory"]*headroom["memory"]
-		locality := 0.0
-		if total > 0 {
-			locality = n.ArrivalRate / total
-		}
-		if len(podShares) > 0 {
-			locality -= podShares[0][n.Name]
-		}
-		scores[n.Name] = (1-localityWeight)*resourceScore + localityWeight*locality
 	}
-	return scores, nil
+
+	for _, n := range nodes {
+		if coreSet[n.Name] {
+			scores[n.Name] = unmet - float64(podCounts[n.Name])/rTotal
+		} else {
+			scores[n.Name] = n.ArrivalRate/totalArrival - float64(podCounts[n.Name])/rTotal
+		}
+	}
+	return scores, true, nil
 }
 
-// ScoreCandidateNode filters feasible nodes (optionally restricted to allowed) and returns the highest-scoring placement node.
-func ScoreCandidateNode(nodes []Node, requests map[string]float64, saturation, localityWeight float64, weights map[string]float64, exclude string, allowed map[string]bool, podShares ...map[string]float64) (string, map[string]float64, error) {
-	if _, err := RankNodes(nodes, requests, saturation, localityWeight, weights, podShares...); err != nil {
-		return "", nil, err
+// pickBestNode selects the argmax node among candidates: highest score, then highest FreeCPU, then name ascending.
+func pickBestNode(candidates []Node, scores map[string]float64) string {
+	bestName := ""
+	bestScore := math.Inf(-1)
+	bestFreeCPU := math.Inf(-1)
+	for _, n := range candidates {
+		score, ok := scores[n.Name]
+		if !ok {
+			continue
+		}
+		fc := freeCPU(n)
+		if bestName == "" ||
+			score > bestScore ||
+			(score == bestScore && (fc > bestFreeCPU || (fc == bestFreeCPU && n.Name < bestName))) {
+			bestName = n.Name
+			bestScore = score
+			bestFreeCPU = fc
+		}
 	}
+	return bestName
+}
+
+func pickFeasibleDestination(nodes []Node, ranked map[string]float64, requests map[string]float64, saturation float64, exclude string, allowed map[string]bool) (string, map[string]float64) {
 	candidates := make(map[string]float64)
-	for i, n := range nodes {
+	feasible := make([]Node, 0, len(nodes))
+	for _, n := range nodes {
 		if n.Name == exclude || (allowed != nil && !allowed[n.Name]) || !n.Ready || n.CPUUtilization >= saturation {
+			continue
+		}
+		score, ok := ranked[n.Name]
+		if !ok {
 			continue
 		}
 		fits := true
 		for key, req := range requests {
-			if n.Capacity[key]-n.Allocated[key] < req {
+			if req > 0 && n.Capacity[key]-n.Allocated[key]+1e-9 < req {
 				fits = false
 				break
 			}
@@ -155,26 +244,26 @@ func ScoreCandidateNode(nodes []Node, requests map[string]float64, saturation, l
 		if !fits {
 			continue
 		}
-		projected := make([]Node, len(nodes))
-		copy(projected, nodes)
-		projected[i] = cloneNodeWithDelta(n, requests)
-		ranked, err := RankNodes(projected, requests, saturation, localityWeight, weights, podShares...)
-		if err != nil {
-			return "", nil, err
-		}
-		candidates[n.Name] = ranked[n.Name]
+		candidates[n.Name] = score
+		feasible = append(feasible, n)
 	}
-	if len(candidates) == 0 {
-		return "", candidates, nil
+	if len(feasible) == 0 {
+		return "", candidates
 	}
-	best := ""
-	bestScore := math.Inf(-1)
-	for name, score := range candidates {
-		if best == "" || score > bestScore || (score == bestScore && name < best) {
-			best = name
-			bestScore = score
-		}
+	return pickBestNode(feasible, candidates), candidates
+}
+
+// ScoreCandidateNode ranks all nodes once, filters feasible destinations (Ready, CPU saturation guard,
+// request headroom, exclude, allowed), and returns the argmax placement node.
+func ScoreCandidateNode(nodes []Node, requests map[string]float64, podCounts map[string]int, totalReplicas int, saturation float64, coreNodes []string, qMin float64, exclude string, allowed map[string]bool) (string, map[string]float64, error) {
+	if math.IsNaN(saturation) || math.IsInf(saturation, 0) || saturation <= 0 || saturation > 1 {
+		return "", nil, fmt.Errorf("invalid cpu saturation")
 	}
+	ranked, _, err := RankNodes(nodes, requests, podCounts, totalReplicas, coreNodes, qMin)
+	if err != nil {
+		return "", nil, err
+	}
+	best, candidates := pickFeasibleDestination(nodes, ranked, requests, saturation, exclude, allowed)
 	return best, candidates, nil
 }
 
@@ -187,13 +276,15 @@ type DescheduleCandidate struct {
 	DestinationScore float64
 }
 
-// SelectDescheduleCandidate predicts the replacement's placement before selecting an eviction.
-// Pod-share scoring uses the remaining pod shares and keeps the draining pod's resource allocation.
-func SelectDescheduleCandidate(nodes []Node, requests map[string]float64, counts map[string]int, saturation, localityWeight float64, weights map[string]float64, allowed map[string]bool, podShareScoring bool) (*DescheduleCandidate, error) {
-	const minDescheduleScoreImprovement = 0.05
-	ranked, err := RankNodes(nodes, requests, saturation, localityWeight, weights)
-	if err != nil {
-		return nil, err
+// SelectDescheduleCandidate predicts each source pod's replacement placement on a post-removal snapshot
+// (with the source pod's allocation subtracted and its count decremented while keeping R unchanged)
+// and returns the highest-delta eviction meeting minImprovement. Returns nil when telemetry is invalid.
+func SelectDescheduleCandidate(nodes []Node, requests map[string]float64, counts map[string]int, saturation float64, coreNodes []string, qMin, minImprovement float64, allowed map[string]bool) (*DescheduleCandidate, error) {
+	if math.IsNaN(saturation) || math.IsInf(saturation, 0) || saturation <= 0 || saturation > 1 {
+		return nil, fmt.Errorf("invalid cpu saturation")
+	}
+	if !finiteNonNeg(minImprovement) {
+		return nil, fmt.Errorf("invalid min_improvement")
 	}
 	var occupied []string
 	totalPods := 0
@@ -205,47 +296,44 @@ func SelectDescheduleCandidate(nodes []Node, requests map[string]float64, counts
 	}
 	sort.Strings(occupied)
 
+	_, telemetryValid, err := RankNodes(nodes, requests, counts, totalPods, coreNodes, qMin)
+	if err != nil {
+		return nil, err
+	}
+	if totalPods <= 0 || !telemetryValid {
+		return nil, nil
+	}
+
 	var best *DescheduleCandidate
 	for _, source := range occupied {
-		placementNodes := nodes
-		var postPodShares []map[string]float64
-		sourceScore := math.Inf(-1)
-		if podShareScoring {
-			shares := make(map[string]float64, len(counts))
-			for name, count := range counts {
-				if name == source {
-					count--
-				}
-				if count > 0 {
-					shares[name] = float64(count) / float64(totalPods)
-				}
+		postCounts := make(map[string]int, len(counts))
+		for name, count := range counts {
+			if name == source {
+				count--
 			}
-			postPodShares = []map[string]float64{shares}
-			// Compare the predicted destination with keeping the pod in place,
-			// using the same pod-share input for both placements.
-			stayScores, err := RankNodes(nodes, requests, saturation, localityWeight, weights, shares)
-			if err != nil {
-				return nil, err
-			}
-			if score, ok := stayScores[source]; ok {
-				sourceScore = score
-			}
-		} else {
-			// Legacy path without pod shares. Unused: every run sets pod_share_scoring: true.
-			placementNodes = SubtractNodeAllocation(nodes, source, requests)
-			if score, ok := ranked[source]; ok {
-				sourceScore = score
+			if count > 0 {
+				postCounts[name] = count
 			}
 		}
-		dest, postScores, err := ScoreCandidateNode(placementNodes, requests, saturation, localityWeight, weights, "", allowed, postPodShares...)
+		placementNodes := SubtractNodeAllocation(nodes, source, requests)
+		postRanked, postValid, err := RankNodes(placementNodes, requests, postCounts, totalPods, coreNodes, qMin)
 		if err != nil {
 			return nil, err
 		}
+		if !postValid {
+			continue
+		}
+		sourceScore := math.Inf(-1)
+		if score, ok := postRanked[source]; ok {
+			sourceScore = score
+		}
+		dest, _ := pickFeasibleDestination(placementNodes, postRanked, requests, saturation, "", allowed)
 		if dest == "" || dest == source {
 			continue
 		}
-		delta := postScores[dest] - sourceScore
-		if delta < minDescheduleScoreImprovement {
+		destScore := postRanked[dest]
+		delta := destScore - sourceScore
+		if delta < minImprovement {
 			continue
 		}
 		if best == nil || delta > best.Delta ||
@@ -255,7 +343,7 @@ func SelectDescheduleCandidate(nodes []Node, requests map[string]float64, counts
 				Destination:      dest,
 				Delta:            delta,
 				SourceScore:      sourceScore,
-				DestinationScore: postScores[dest],
+				DestinationScore: destScore,
 			}
 		}
 	}

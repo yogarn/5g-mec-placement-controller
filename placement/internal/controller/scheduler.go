@@ -45,12 +45,9 @@ func (c *Controller) pendingPods(pods []*corev1.Pod) ([]*corev1.Pod, map[string]
 	return unscheduled, extra
 }
 
-func (c *Controller) computePodShares(dep *appsv1.Deployment, pods []*corev1.Pod, extra map[string]inFlightBinding) (map[string]float64, float64) {
-	if !c.Settings.PodShareScoring {
-		return nil, 0
-	}
-	podShares := make(map[string]float64)
-	active := 0.0
+func (c *Controller) computePodCounts(dep *appsv1.Deployment, pods []*corev1.Pod, extra map[string]inFlightBinding) (map[string]int, int) {
+	podCounts := make(map[string]int)
+	active := 0
 	for _, existing := range pods {
 		if existing.DeletionTimestamp != nil {
 			continue
@@ -61,17 +58,14 @@ func (c *Controller) computePodShares(dep *appsv1.Deployment, pods []*corev1.Pod
 			node = extra[string(existing.UID)].node
 		}
 		if node != "" {
-			podShares[node]++
+			podCounts[node]++
 		}
 	}
-	if dep.Spec.Replicas != nil {
-		active = max(active, float64(*dep.Spec.Replicas))
+	totalReplicas := active
+	if dep.Spec.Replicas != nil && int(*dep.Spec.Replicas) > totalReplicas {
+		totalReplicas = int(*dep.Spec.Replicas)
 	}
-	sharePerBinding := 1 / active
-	for name := range podShares {
-		podShares[name] *= sharePerBinding
-	}
-	return podShares, sharePerBinding
+	return podCounts, totalReplicas
 }
 
 func (c *Controller) bindPod(ctx context.Context, pod *corev1.Pod, targetNode string, reqs map[string]float64) error {
@@ -94,7 +88,7 @@ func (c *Controller) bindPod(ctx context.Context, pod *corev1.Pod, targetNode st
 	return nil
 }
 
-func (c *Controller) scheduleOnePod(ctx context.Context, pod *corev1.Pod, nodes []policy.Node, kNodes map[string]*corev1.Node, podShares map[string]float64, sharePerBinding float64) ([]policy.Node, *BoundPodResult, error) {
+func (c *Controller) scheduleOnePod(ctx context.Context, pod *corev1.Pod, nodes []policy.Node, kNodes map[string]*corev1.Node, podCounts map[string]int, totalReplicas int) ([]policy.Node, *BoundPodResult, error) {
 	reqs, err := policy.PodRequests(pod.Spec)
 	if err != nil {
 		c.Logger.Printf("scheduler skipped pod=%s uid=%s reason=invalid-requests err=%v", pod.Name, pod.UID, err)
@@ -107,7 +101,7 @@ func (c *Controller) scheduleOnePod(ctx context.Context, pod *corev1.Pod, nodes 
 	}
 	policyStarted := time.Now()
 	targetNode, scores, err := policy.ScoreCandidateNode(
-		nodes, reqs, c.Settings.CPUSaturation, c.Settings.LocalityWeight, c.Settings.ResourceWeights, "", allowed, podShares,
+		nodes, reqs, podCounts, totalReplicas, c.Settings.CPUSaturation, c.Settings.CoreNodes, c.Settings.QMin, "", allowed,
 	)
 	c.logDecisionTiming("scheduler_score", policyStarted, pod.Name)
 	if err != nil {
@@ -121,9 +115,7 @@ func (c *Controller) scheduleOnePod(ctx context.Context, pod *corev1.Pod, nodes 
 		return nodes, nil, nil
 	}
 	nodes = policy.AddNodeAllocation(nodes, targetNode, reqs)
-	if podShares != nil {
-		podShares[targetNode] += sharePerBinding
-	}
+	podCounts[targetNode]++
 	c.Logger.Printf("scheduler bound pod=%s uid=%s node=%s score=%.6f scores=%v",
 		pod.Name, pod.UID, targetNode, scores[targetNode], scores)
 	return nodes, &BoundPodResult{Pod: pod.Name, Node: targetNode}, nil
@@ -138,7 +130,11 @@ func (c *Controller) ReconcileScheduler(ctx context.Context) ([]BoundPodResult, 
 		}
 		return nil, err
 	}
-	pods, err := c.workloadPods(ctx, dep)
+	allPods, err := c.listAllPods(ctx)
+	if err != nil {
+		return nil, err
+	}
+	pods, err := c.filterWorkloadPods(dep, allPods)
 	if err != nil {
 		return nil, err
 	}
@@ -149,17 +145,17 @@ func (c *Controller) ReconcileScheduler(ctx context.Context) ([]BoundPodResult, 
 		return nil, nil
 	}
 	snapshotStarted := time.Now()
-	nodes, kNodes, err := c.nodesSnapshot(ctx, extra)
+	nodes, kNodes, err := c.nodesSnapshot(ctx, allPods, extra)
 	c.logDecisionTiming("scheduler_snapshot", snapshotStarted, "")
 	if err != nil {
 		return nil, err
 	}
 
-	podShares, sharePerBinding := c.computePodShares(dep, pods, extra)
+	podCounts, totalReplicas := c.computePodCounts(dep, pods, extra)
 	var bound []BoundPodResult
 	for _, pod := range unscheduled {
 		var result *BoundPodResult
-		nodes, result, err = c.scheduleOnePod(ctx, pod, nodes, kNodes, podShares, sharePerBinding)
+		nodes, result, err = c.scheduleOnePod(ctx, pod, nodes, kNodes, podCounts, totalReplicas)
 		if err != nil {
 			return bound, err
 		}

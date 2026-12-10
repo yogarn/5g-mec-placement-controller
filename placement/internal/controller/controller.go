@@ -18,6 +18,7 @@ import (
 // TelemetrySource abstracts Prometheus per-node instant vector queries.
 type TelemetrySource interface {
 	PerNode(ctx context.Context, expr string, expectedNodes []string) (map[string]float64, error)
+	PerNodeOptional(ctx context.Context, valueExpr, ageExpr string, expectedNodes []string, maxAgeSeconds float64) (map[string]float64, map[string]bool, error)
 }
 
 type inFlightBinding struct {

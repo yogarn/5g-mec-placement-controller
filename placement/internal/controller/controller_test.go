@@ -26,6 +26,7 @@ import (
 type fakeTelemetry struct {
 	cpu     map[string]float64
 	traffic map[string]float64
+	stale   map[string]bool
 	err     error
 }
 
@@ -46,6 +47,24 @@ func (f *fakeTelemetry) PerNode(_ context.Context, expr string, expectedNodes []
 		out[n] = v
 	}
 	return out, nil
+}
+
+func (f *fakeTelemetry) PerNodeOptional(_ context.Context, _, _ string, expectedNodes []string, _ float64) (map[string]float64, map[string]bool, error) {
+	if f.err != nil {
+		return nil, nil, f.err
+	}
+	vals := make(map[string]float64, len(expectedNodes))
+	fresh := make(map[string]bool, len(expectedNodes))
+	for _, n := range expectedNodes {
+		if f.stale[n] {
+			continue
+		}
+		if v, ok := f.traffic[n]; ok {
+			vals[n] = v
+			fresh[n] = true
+		}
+	}
+	return vals, fresh, nil
 }
 
 func makeTestNode(name, cpuCap, memCap string) *corev1.Node {
@@ -133,9 +152,11 @@ func testSettings() *config.Settings {
 		EligibleNodes:             []string{"a", "b"},
 		CPUUtilizationQuery:       "cpu",
 		MobilityQuery:             "traffic",
+		MobilityAgeQuery:          "traffic_age",
 		CPUSaturation:             0.8,
-		LocalityWeight:            0.4,
-		ResourceWeights:           config.DefaultResourceWeights(),
+		QMin:                      1.0,
+		MinImprovement:            0.05,
+		TelemetryMaxAgeSeconds:    15.0,
 		DescheduleIntervalSeconds: 120,
 		SchedulerName:             "mec-placement-scheduler",
 		SchedulerIntervalSeconds:  1,
@@ -216,7 +237,7 @@ func TestSchedulerBindingInFlightDeduplicationAndCapacity(t *testing.T) {
 	}
 }
 
-func TestPodShareScoringSchedulerPlacementIsIndependentOfCreationBatch(t *testing.T) {
+func TestSchedulerPlacementIsIndependentOfCreationBatch(t *testing.T) {
 	for _, batchSizes := range [][]int{{13}, {2, 11}} {
 		t.Run(fmt.Sprint(batchSizes), func(t *testing.T) {
 			ctx := context.Background()
@@ -234,7 +255,6 @@ func TestPodShareScoringSchedulerPlacementIsIndependentOfCreationBatch(t *testin
 			})
 			settings := testSettings()
 			settings.EligibleNodes = []string{"a", "b", "c"}
-			settings.PodShareScoring = true
 			prom := &fakeTelemetry{
 				cpu:     map[string]float64{"a": 0.2, "b": 0.2, "c": 0.2},
 				traffic: map[string]float64{"a": 1, "b": 1, "c": 1},
@@ -825,20 +845,18 @@ func TestDeschedulerNeverEvictsTerminatingPod(t *testing.T) {
 	})
 }
 
-func TestDeschedulerPodShareScoringSmokeRunOfflineReplay(t *testing.T) {
+func TestDeschedulerSmokeRunOfflineReplay(t *testing.T) {
 	// Replay the exported demand samples from steep_drain_smoke_01 with
 	// representative node capacities and the recorded managed pod layout.
 	// - 10:21:17 (+6s into Phase 3): 5 active managed pods (gnb-2:4, gnb-3:1) + 1 draining pod on gnb-3,
 	//   the +5s traffic sample still favors gnb-2 (1496 vs 150 gnb-3 and 150 gnb1).
-	//   Descheduler must skip evicting gnb-3's pod because pod-share scheduler would put the replacement back on gnb-3.
+	//   Descheduler must skip evicting gnb-3's pod because the scheduler would put the replacement back on gnb-3.
 	// - 10:21:47 (+36s into Phase 3): the +35s sample favors gnb-3 (503 vs 150 at each other site).
 	//   Descheduler must evict a pod from gnb-2, and ReconcileScheduler must bind its replacement to gnb-3.
 	now := time.Date(2026, 11, 19, 10, 21, 17, 0, time.UTC)
 	settings := testSettings()
 	settings.EligibleNodes = []string{"gnb1", "gnb-2", "gnb-3"}
 	settings.DescheduleIntervalSeconds = 30
-	settings.LocalityWeight = 0.4
-	settings.PodShareScoring = true
 
 	dep := makeTestDeployment(5)
 	dep.Spec.Template.Spec.Containers[0].Resources.Requests = corev1.ResourceList{
@@ -955,17 +973,14 @@ func TestDeschedulerPodShareScoringSmokeRunOfflineReplay(t *testing.T) {
 
 func TestDeschedulerSteepScoreSmoke5sPlacementWindowReplay(t *testing.T) {
 	// Replay of steep_score_smoke_01 around Phase 3 start (10:56:33.124 UTC):
-	// Active managed pods at +4.726s (10:56:37.850 UTC): gnb-2:3, gnb-3:2, plus 1 draining pod on gnb-3.
-	// With the 5s placement window scraped every 1s (last scrape at +4.266s on the original Prometheus phase):
-	//   counts = {gnb1: 50, gnb-2: 121, gnb-3: 86} -> rates = {gnb1: 10.0, gnb-2: 24.2, gnb-3: 17.2} req/s.
-	// The controller must NOT evict gnb-3 -> gnb-2; and once the next 1s scrape (+5.266s) sees gnb-3 ahead
-	// ({gnb1: 50, gnb-2: 50, gnb-3: 112} -> rates 10.0 / 10.0 / 22.4), an eligible check moves gnb-2 -> gnb-3.
+	// Active managed pods: gnb1:1, gnb-2:2, gnb-3:2 (5 active), plus 1 draining pod on gnb-3.
+	// With counts = {gnb1: 50, gnb-2: 121, gnb-3: 86} -> shares 19.5% / 47.1% / 33.5%,
+	// each node is within 1 pod of its quota so no eviction triggers. Once gnb-3 takes the lead
+	// ({gnb1: 50, gnb-2: 50, gnb-3: 112} -> shares 23.6% / 23.6% / 52.8%), gnb-2 -> gnb-3 triggers.
 	now := time.Date(2026, 11, 19, 10, 56, 37, 850000000, time.UTC)
 	settings := testSettings()
 	settings.EligibleNodes = []string{"gnb1", "gnb-2", "gnb-3"}
 	settings.DescheduleIntervalSeconds = 30
-	settings.LocalityWeight = 0.4
-	settings.PodShareScoring = true
 
 	dep := makeTestDeployment(5)
 	dep.Spec.Template.Spec.Containers[0].Resources.Requests = corev1.ResourceList{
@@ -991,8 +1006,8 @@ func TestDeschedulerSteepScoreSmoke5sPlacementWindowReplay(t *testing.T) {
 		sysGnb1, sysGnb2, sysGnb3,
 		// 10:56:07 eviction from gnb-3 still draining at 10:56:37.850.
 		makeTerminatingPod("app-dx2cz", "uid-dx2cz", "gnb-3", settings.SchedulerName, "500m", "256Mi", now.Add(-30*time.Second)),
-		// 5 active Ready managed pods: gnb-2:3, gnb-3:2.
-		makeTestPod("app-2d45k", "uid-2d45k", "gnb-2", settings.SchedulerName, true, "500m", "256Mi"),
+		// 5 active Ready managed pods: gnb1:1, gnb-2:2, gnb-3:2.
+		makeTestPod("app-2d45k", "uid-2d45k", "gnb1", settings.SchedulerName, true, "500m", "256Mi"),
 		makeTestPod("app-g5llp", "uid-g5llp", "gnb-2", settings.SchedulerName, true, "500m", "256Mi"),
 		makeTestPod("app-l99gg", "uid-l99gg", "gnb-2", settings.SchedulerName, true, "500m", "256Mi"),
 		makeTestPod("app-qwd5d", "uid-qwd5d", "gnb-3", settings.SchedulerName, true, "500m", "256Mi"),
@@ -1023,7 +1038,7 @@ func TestDeschedulerSteepScoreSmoke5sPlacementWindowReplay(t *testing.T) {
 		t.Fatalf("ReconcileDescheduler at +4.726s failed: %v", err)
 	}
 	if cand != nil || len(evicted) != 0 {
-		t.Fatalf("expected no gnb-3 -> gnb-2 eviction at +4.726s under 5s/1s metric, got cand=%+v evicted=%v", cand, evicted)
+		t.Fatalf("expected no eviction at +4.726s under 5s/1s metric, got cand=%+v evicted=%v", cand, evicted)
 	}
 
 	// Next eligible check once +5.266s scrape sees gnb-3 ahead (50 / 50 / 112 in 5s window).
@@ -1035,5 +1050,240 @@ func TestDeschedulerSteepScoreSmoke5sPlacementWindowReplay(t *testing.T) {
 	}
 	if cand.Source != "gnb-2" || cand.Destination != "gnb-3" {
 		t.Fatalf("expected source=gnb-2 dest=gnb-3, got %+v", cand)
+	}
+}
+
+func makeS0ClusterObjects(replicas int32) []runtime.Object {
+	dep := makeTestDeployment(replicas)
+	dep.Spec.Template.Spec.Containers[0].Resources.Requests = corev1.ResourceList{
+		corev1.ResourceCPU:    resource.MustParse("500m"),
+		corev1.ResourceMemory: resource.MustParse("256Mi"),
+	}
+	bg := func(name, node, cpu, mem string) *corev1.Pod {
+		p := makeTestPod(name, "uid-"+name, node, "default-scheduler", true, cpu, mem)
+		p.Namespace = "kube-system"
+		p.Labels = map[string]string{"app": "system"}
+		return p
+	}
+	return []runtime.Object{
+		makeTestNode("core-5g", "24", "125700Mi"),
+		makeTestNode("gnb1", "4", "7940Mi"),
+		makeTestNode("gnb-2", "24", "31260Mi"),
+		makeTestNode("gnb-3", "24", "31260Mi"),
+		dep,
+		bg("bg-core", "core-5g", "12260m", "18744Mi"),
+		bg("bg-gnb1", "gnb1", "1510m", "992Mi"),
+		bg("bg-gnb2", "gnb-2", "4070m", "3104Mi"),
+		bg("bg-gnb3", "gnb-3", "2770m", "1376Mi"),
+	}
+}
+
+func s0Settings() *config.Settings {
+	s := testSettings()
+	s.EligibleNodes = []string{"core-5g", "gnb1", "gnb-2", "gnb-3"}
+	s.CoreNodes = []string{"core-5g"}
+	return s
+}
+
+func TestItem9TerminatingPodsAndSinglePodList(t *testing.T) {
+	now := time.Unix(2000, 0)
+
+	t.Run("terminating_pod_on_core_does_not_inflate_R_or_rCN", func(t *testing.T) {
+		// 50:25:25, R=9, active 0:4:2:2 + 1 pending + 1 terminating on core-5g.
+		// R must stay Spec.Replicas (9), terminating pod on core-5g must not add to r_CN,
+		// so the 9th replacement pod goes to core-5g.
+		objs := makeS0ClusterObjects(9)
+		objs = append(objs,
+			makeTerminatingPod("term-core", "uid-term-core", "core-5g", "mec-placement-scheduler", "500m", "256Mi", now),
+			makeTestPod("g1-0", "uid-g1-0", "gnb1", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g1-1", "uid-g1-1", "gnb1", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g1-2", "uid-g1-2", "gnb1", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g1-3", "uid-g1-3", "gnb1", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g2-0", "uid-g2-0", "gnb-2", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g2-1", "uid-g2-1", "gnb-2", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g3-0", "uid-g3-0", "gnb-3", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g3-1", "uid-g3-1", "gnb-3", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("pending-9", "uid-p9", "", "mec-placement-scheduler", false, "500m", "256Mi"),
+		)
+		client := fake.NewSimpleClientset(objs...)
+		client.PrependReactor("create", "pods", func(action k8stesting.Action) (bool, runtime.Object, error) {
+			if action.GetSubresource() == "binding" {
+				return true, action.(k8stesting.CreateAction).GetObject(), nil
+			}
+			return false, nil, nil
+		})
+		prom := &fakeTelemetry{
+			cpu:     map[string]float64{"core-5g": 0.1, "gnb1": 0.2, "gnb-2": 0.2, "gnb-3": 0.2},
+			traffic: map[string]float64{"gnb1": 50, "gnb-2": 25, "gnb-3": 25},
+		}
+		ctrl := NewController(s0Settings(), client, prom, "services", "pedestrian")
+		ctrl.Logger = log.New(&bytes.Buffer{}, "", 0)
+
+		// Verify computePodCounts directly asserts R == Spec.Replicas (9) and core count == 0.
+		dep, _ := client.AppsV1().Deployments("services").Get(context.Background(), "pedestrian", metav1.GetOptions{})
+		allPods, _ := client.CoreV1().Pods(corev1.NamespaceAll).List(context.Background(), metav1.ListOptions{})
+		wPods, err := ctrl.filterWorkloadPods(dep, allPods.Items)
+		if err != nil {
+			t.Fatal(err)
+		}
+		counts, totalR := ctrl.computePodCounts(dep, wPods, nil)
+		if totalR != 9 {
+			t.Fatalf("R = %d, want 9 (Spec.Replicas)", totalR)
+		}
+		if counts["core-5g"] != 0 {
+			t.Fatalf("core-5g count = %d, want 0 (terminating pod excluded from r_CN)", counts["core-5g"])
+		}
+
+		bound, err := ctrl.ReconcileScheduler(context.Background())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(bound) != 1 || bound[0] != (BoundPodResult{Pod: "pending-9", Node: "core-5g"}) {
+			t.Fatalf("expected pending-9 bound to core-5g, got %+v", bound)
+		}
+	})
+
+	t.Run("gnb1_full_with_terminating_pod_still_blocked_by_allocated", func(t *testing.T) {
+		// gnb1 holds 3 active + 1 terminating pod (= 4 pods = Fit_1 = 4, free CPU = 490m < 500m).
+		// Even though r_gnb1 = 3 < 4, Allocated still includes the terminating pod so gnb1 cannot accept a new pod.
+		objs := makeS0ClusterObjects(9)
+		objs = append(objs,
+			makeTerminatingPod("term-g1", "uid-term-g1", "gnb1", "mec-placement-scheduler", "500m", "256Mi", now),
+			makeTestPod("g1-0", "uid-g1-0", "gnb1", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g1-1", "uid-g1-1", "gnb1", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("g1-2", "uid-g1-2", "gnb1", "mec-placement-scheduler", true, "500m", "256Mi"),
+			makeTestPod("pending-new", "uid-pnew", "", "mec-placement-scheduler", false, "500m", "256Mi"),
+		)
+		client := fake.NewSimpleClientset(objs...)
+		client.PrependReactor("create", "pods", func(action k8stesting.Action) (bool, runtime.Object, error) {
+			if action.GetSubresource() == "binding" {
+				return true, action.(k8stesting.CreateAction).GetObject(), nil
+			}
+			return false, nil, nil
+		})
+		prom := &fakeTelemetry{
+			cpu:     map[string]float64{"core-5g": 0.1, "gnb1": 0.2, "gnb-2": 0.2, "gnb-3": 0.2},
+			traffic: map[string]float64{"gnb1": 80, "gnb-2": 10, "gnb-3": 10},
+		}
+		ctrl := NewController(s0Settings(), client, prom, "services", "pedestrian")
+		ctrl.Logger = log.New(&bytes.Buffer{}, "", 0)
+
+		bound, err := ctrl.ReconcileScheduler(context.Background())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(bound) != 1 || bound[0].Node == "gnb1" {
+			t.Fatalf("gnb1 full with terminating pod must not accept new pod, got %+v", bound)
+		}
+		if bound[0].Node != "core-5g" {
+			t.Fatalf("expected overflow to core-5g, got %+v", bound)
+		}
+	})
+}
+
+func TestItem9BurstSixPodsFrozenPodListOverlayOnly(t *testing.T) {
+	// Burst: start from 0:1:1:1 (3 existing bound pods), Spec.Replicas=9, 80:10:10, Fit_1=4.
+	// Across 6 sequential ReconcileScheduler calls, the fake API pod list never updates Spec.NodeName
+	// on bound pods so ONLY the inFlightBindings overlay changes; final counts must be 3:4:1:1.
+	objs := makeS0ClusterObjects(9)
+	objs = append(objs,
+		makeTestPod("init-g1", "uid-init-g1", "gnb1", "mec-placement-scheduler", true, "500m", "256Mi"),
+		makeTestPod("init-g2", "uid-init-g2", "gnb-2", "mec-placement-scheduler", true, "500m", "256Mi"),
+		makeTestPod("init-g3", "uid-init-g3", "gnb-3", "mec-placement-scheduler", true, "500m", "256Mi"),
+	)
+	client := fake.NewSimpleClientset(objs...)
+	client.PrependReactor("create", "pods", func(action k8stesting.Action) (bool, runtime.Object, error) {
+		if action.GetSubresource() == "binding" {
+			// Intentionally do NOT mutate pod.Spec.NodeName on API server (frozen informer/API list).
+			return true, action.(k8stesting.CreateAction).GetObject(), nil
+		}
+		return false, nil, nil
+	})
+	prom := &fakeTelemetry{
+		cpu:     map[string]float64{"core-5g": 0.1, "gnb1": 0.2, "gnb-2": 0.2, "gnb-3": 0.2},
+		traffic: map[string]float64{"gnb1": 80, "gnb-2": 10, "gnb-3": 10},
+	}
+	ctrl := NewController(s0Settings(), client, prom, "services", "pedestrian")
+	ctrl.Logger = log.New(&bytes.Buffer{}, "", 0)
+
+	ctx := context.Background()
+	counts := map[string]int{"core-5g": 0, "gnb1": 1, "gnb-2": 1, "gnb-3": 1}
+	for i := range 6 {
+		name := fmt.Sprintf("burst-%d", i)
+		pod := makeTestPod(name, "uid-"+name, "", "mec-placement-scheduler", false, "500m", "256Mi")
+		if _, err := client.CoreV1().Pods("services").Create(ctx, pod, metav1.CreateOptions{}); err != nil {
+			t.Fatal(err)
+		}
+		bound, err := ctrl.ReconcileScheduler(ctx)
+		if err != nil {
+			t.Fatalf("burst call %d failed: %v", i, err)
+		}
+		if len(bound) != 1 {
+			t.Fatalf("burst call %d bound %d pods, want 1", i, len(bound))
+		}
+		counts[bound[0].Node]++
+	}
+	got := [4]int{counts["core-5g"], counts["gnb1"], counts["gnb-2"], counts["gnb-3"]}
+	want := [4]int{3, 4, 1, 1}
+	if got != want {
+		t.Fatalf("burst 6-pod placement = %v, want %v", got, want)
+	}
+}
+
+func TestItem6InitialReplicasWithoutTelemetryNeverGoToCore(t *testing.T) {
+	objs := makeS0ClusterObjects(3)
+	objs = append(objs,
+		makeTestPod("init-0", "uid-init-0", "", "mec-placement-scheduler", false, "500m", "256Mi"),
+		makeTestPod("init-1", "uid-init-1", "", "mec-placement-scheduler", false, "500m", "256Mi"),
+		makeTestPod("init-2", "uid-init-2", "", "mec-placement-scheduler", false, "500m", "256Mi"),
+	)
+	client := fake.NewSimpleClientset(objs...)
+	client.PrependReactor("create", "pods", func(action k8stesting.Action) (bool, runtime.Object, error) {
+		if action.GetSubresource() == "binding" {
+			return true, action.(k8stesting.CreateAction).GetObject(), nil
+		}
+		return false, nil, nil
+	})
+	prom := &fakeTelemetry{
+		cpu:     map[string]float64{"core-5g": 0.1, "gnb1": 0.2, "gnb-2": 0.2, "gnb-3": 0.2},
+		traffic: map[string]float64{}, // no telemetry yet
+	}
+	ctrl := NewController(s0Settings(), client, prom, "services", "pedestrian")
+	ctrl.Logger = log.New(&bytes.Buffer{}, "", 0)
+
+	ctx := context.Background()
+	bound, err := ctrl.ReconcileScheduler(ctx)
+	if err != nil {
+		t.Fatalf("ReconcileScheduler failed without telemetry: %v", err)
+	}
+	if len(bound) != 3 {
+		t.Fatalf("expected 3 initial replicas bound, got %+v", bound)
+	}
+	counts := make(map[string]int)
+	for _, b := range bound {
+		if b.Node == "core-5g" {
+			t.Fatalf("initial replica without telemetry must never go to core-5g: %+v", bound)
+		}
+		counts[b.Node]++
+	}
+	if counts["gnb1"] != 1 || counts["gnb-2"] != 1 || counts["gnb-3"] != 1 {
+		t.Fatalf("expected 1:1:1 AN spread without telemetry, got %v", counts)
+	}
+
+	// Mark pods bound and ready, verify descheduler returns nil when telemetry is missing.
+	for _, b := range bound {
+		p, err := client.CoreV1().Pods("services").Get(ctx, b.Pod, metav1.GetOptions{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		p.Spec.NodeName = b.Node
+		p.Status.Conditions = []corev1.PodCondition{{Type: corev1.PodReady, Status: corev1.ConditionTrue}}
+		if _, err := client.CoreV1().Pods("services").Update(ctx, p, metav1.UpdateOptions{}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	cand, err := ctrl.ReconcileDescheduler(ctx)
+	if err != nil || cand != nil {
+		t.Fatalf("expected descheduler noop without telemetry, got cand=%+v err=%v", cand, err)
 	}
 }

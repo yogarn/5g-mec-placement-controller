@@ -130,7 +130,11 @@ func (c *Controller) reconcileDescheduler(ctx context.Context, enforceInterval b
 	if dep.Spec.Template.Spec.SchedulerName != c.Settings.SchedulerName {
 		return nil, nil
 	}
-	pods, err := c.workloadPods(ctx, dep)
+	allPods, err := c.listAllPods(ctx)
+	if err != nil {
+		return nil, err
+	}
+	pods, err := c.filterWorkloadPods(dep, allPods)
 	if err != nil {
 		return nil, err
 	}
@@ -146,7 +150,7 @@ func (c *Controller) reconcileDescheduler(ctx context.Context, enforceInterval b
 	if err != nil {
 		return nil, err
 	}
-	nodes, kNodes, err := c.nodesSnapshot(ctx, nil)
+	nodes, kNodes, err := c.nodesSnapshot(ctx, allPods, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -158,7 +162,7 @@ func (c *Controller) reconcileDescheduler(ctx context.Context, enforceInterval b
 	counts, podsByNode := c.groupPodsByNode(activePods)
 	policyStarted := time.Now()
 	candidate, err := policy.SelectDescheduleCandidate(
-		nodes, reqs, counts, c.Settings.CPUSaturation, c.Settings.LocalityWeight, c.Settings.ResourceWeights, allowed, c.Settings.PodShareScoring,
+		nodes, reqs, counts, c.Settings.CPUSaturation, c.Settings.CoreNodes, c.Settings.QMin, c.Settings.MinImprovement, allowed,
 	)
 	c.logDecisionTiming("descheduler_score", policyStarted, "")
 	if err != nil || candidate == nil {

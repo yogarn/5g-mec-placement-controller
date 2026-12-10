@@ -35,16 +35,20 @@ func isNodeReady(node *corev1.Node) bool {
 	return false
 }
 
-func (c *Controller) workloadPods(ctx context.Context, dep *appsv1.Deployment) ([]*corev1.Pod, error) {
-	list, err := c.Client.CoreV1().Pods(c.Namespace).List(ctx, metav1.ListOptions{})
+func (c *Controller) listAllPods(ctx context.Context) ([]corev1.Pod, error) {
+	list, err := c.Client.CoreV1().Pods(corev1.NamespaceAll).List(ctx, metav1.ListOptions{})
 	if err != nil {
 		return nil, err
 	}
+	return list.Items, nil
+}
+
+func (c *Controller) filterWorkloadPods(dep *appsv1.Deployment, allPods []corev1.Pod) ([]*corev1.Pod, error) {
 	var pods []*corev1.Pod
-	activeUIDs, boundUIDs := make(map[string]bool, len(list.Items)), make(map[string]bool, len(list.Items))
-	for i := range list.Items {
-		pod := &list.Items[i]
-		if pod.Status.Phase == corev1.PodSucceeded || pod.Status.Phase == corev1.PodFailed {
+	activeUIDs, boundUIDs := make(map[string]bool, len(allPods)), make(map[string]bool, len(allPods))
+	for i := range allPods {
+		pod := &allPods[i]
+		if pod.Namespace != c.Namespace || pod.Status.Phase == corev1.PodSucceeded || pod.Status.Phase == corev1.PodFailed {
 			continue
 		}
 		matched, err := policy.SelectorMatches(dep.Spec.Selector, pod.Labels)
@@ -103,40 +107,33 @@ func (c *Controller) logReadinessIfChanged(dep *appsv1.Deployment, pods []*corev
 	}
 }
 
-func (c *Controller) queryNodeTelemetry(ctx context.Context) (map[string]float64, map[string]float64, error) {
+func (c *Controller) queryNodeTelemetry(ctx context.Context) (map[string]float64, map[string]float64, map[string]bool, error) {
 	s := c.Settings
 	cpu, err := c.Prometheus.PerNode(ctx, s.CPUUtilizationQuery, s.EligibleNodes)
 	if err != nil {
-		return nil, nil, fmt.Errorf("CPU utilization query requires one series per eligible node: %w", err)
+		return nil, nil, nil, fmt.Errorf("CPU utilization query requires one series per eligible node: %w", err)
 	}
-	zeroSet := make(map[string]bool, len(s.ZeroLocalityNodes))
-	for _, n := range s.ZeroLocalityNodes {
-		zeroSet[n] = true
+	coreSet := make(map[string]bool, len(s.CoreNodes))
+	for _, n := range s.CoreNodes {
+		coreSet[n] = true
 	}
-	var localityNodes []string
+	var anNodes []string
 	for _, n := range s.EligibleNodes {
-		if !zeroSet[n] {
-			localityNodes = append(localityNodes, n)
+		if !coreSet[n] {
+			anNodes = append(anNodes, n)
 		}
 	}
-	mobility, err := c.Prometheus.PerNode(ctx, s.MobilityQuery, localityNodes)
+	mobility, fresh, err := c.Prometheus.PerNodeOptional(ctx, s.MobilityQuery, s.MobilityAgeQuery, anNodes, s.TelemetryMaxAgeSeconds)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
-	for _, n := range s.ZeroLocalityNodes {
-		mobility[n] = 0.0
-	}
-	return cpu, mobility, nil
+	return cpu, mobility, fresh, nil
 }
 
-func (c *Controller) collectAllocatedResources(ctx context.Context, allocated map[string]map[string]float64, extra map[string]inFlightBinding) error {
-	allPods, err := c.Client.CoreV1().Pods(corev1.NamespaceAll).List(ctx, metav1.ListOptions{})
-	if err != nil {
-		return err
-	}
+func collectAllocatedResources(allPods []corev1.Pod, allocated map[string]map[string]float64, extra map[string]inFlightBinding) error {
 	seenBoundUIDs := make(map[string]bool)
-	for i := range allPods.Items {
-		pod := &allPods.Items[i]
+	for i := range allPods {
+		pod := &allPods[i]
 		node := pod.Spec.NodeName
 		if _, ok := allocated[node]; !ok || pod.Status.Phase == corev1.PodSucceeded || pod.Status.Phase == corev1.PodFailed {
 			continue
@@ -162,7 +159,7 @@ func (c *Controller) collectAllocatedResources(ctx context.Context, allocated ma
 	return nil
 }
 
-func (c *Controller) buildPolicyNodes(eligibleKNodes map[string]*corev1.Node, allocated map[string]map[string]float64, cpu, mobility map[string]float64) ([]policy.Node, error) {
+func (c *Controller) buildPolicyNodes(eligibleKNodes map[string]*corev1.Node, allocated map[string]map[string]float64, cpu, mobility map[string]float64, fresh map[string]bool) ([]policy.Node, error) {
 	nodes := make([]policy.Node, 0, len(c.Settings.EligibleNodes))
 	for _, name := range c.Settings.EligibleNodes {
 		kNode := eligibleKNodes[name]
@@ -179,14 +176,15 @@ func (c *Controller) buildPolicyNodes(eligibleKNodes map[string]*corev1.Node, al
 			Allocated:      allocated[name],
 			CPUUtilization: cpu[name],
 			ArrivalRate:    mobility[name],
+			TelemetryFresh: fresh[name],
 			Ready:          isNodeReady(kNode),
 		})
 	}
 	return nodes, nil
 }
 
-func (c *Controller) nodesSnapshot(ctx context.Context, extra map[string]inFlightBinding) ([]policy.Node, map[string]*corev1.Node, error) {
-	cpu, mobility, err := c.queryNodeTelemetry(ctx)
+func (c *Controller) nodesSnapshot(ctx context.Context, allPods []corev1.Pod, extra map[string]inFlightBinding) ([]policy.Node, map[string]*corev1.Node, error) {
+	cpu, mobility, fresh, err := c.queryNodeTelemetry(ctx)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -208,10 +206,10 @@ func (c *Controller) nodesSnapshot(ctx context.Context, extra map[string]inFligh
 		allocated[name] = make(map[string]float64)
 		eligibleKNodes[name] = kNode
 	}
-	if err := c.collectAllocatedResources(ctx, allocated, extra); err != nil {
+	if err := collectAllocatedResources(allPods, allocated, extra); err != nil {
 		return nil, nil, err
 	}
-	nodes, err := c.buildPolicyNodes(eligibleKNodes, allocated, cpu, mobility)
+	nodes, err := c.buildPolicyNodes(eligibleKNodes, allocated, cpu, mobility, fresh)
 	if err != nil {
 		return nil, nil, err
 	}

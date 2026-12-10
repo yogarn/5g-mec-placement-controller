@@ -4,6 +4,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"reflect"
 	"testing"
 
 	"gopkg.in/yaml.v3"
@@ -17,6 +18,10 @@ func TestRepoConfigAndManifestLoad(t *testing.T) {
 	}
 	if s.SchedulerName != "mec-placement-scheduler" {
 		t.Fatalf("SchedulerName = %q, want mec-placement-scheduler", s.SchedulerName)
+	}
+	if s.QMin != 1.0 || s.MinImprovement != 0.05 || s.TelemetryMaxAgeSeconds != 15.0 || s.MobilityAgeQuery == "" {
+		t.Fatalf("unexpected scoring defaults: q_min=%v min_improvement=%v telemetry_max_age_seconds=%v mobility_age_query=%q",
+			s.QMin, s.MinImprovement, s.TelemetryMaxAgeSeconds, s.MobilityAgeQuery)
 	}
 	ns, name, err := WorkloadIdentity(s.Manifest, s.Namespace)
 	if err != nil {
@@ -64,7 +69,6 @@ func TestDeployConfigMapLoadsCleanly(t *testing.T) {
 	}
 
 	dir := t.TempDir()
-	// Verify relative path resolution inside ConfigMap (/etc/placement/manifest.yaml).
 	manifestPath := filepath.Join(dir, "manifest.yaml")
 	if err := os.WriteFile(manifestPath, []byte(manifestYAML), 0o600); err != nil {
 		t.Fatal(err)
@@ -86,7 +90,7 @@ func TestDeployConfigMapLoadsCleanly(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadSettings from deploy ConfigMap failed: %v", err)
 	}
-	if !s.Mutate || s.Mode != "mobility-aware" || s.SchedulerName != "mec-placement-scheduler" || !s.PodShareScoring {
+	if !s.Mutate || s.Mode != "mobility-aware" || s.SchedulerName != "mec-placement-scheduler" {
 		t.Fatalf("unexpected deploy settings: %+v", s)
 	}
 	ns, name, err := WorkloadIdentity(s.Manifest, s.Namespace)
@@ -95,57 +99,41 @@ func TestDeployConfigMapLoadsCleanly(t *testing.T) {
 	}
 }
 
-func TestPodShareScoringConfig(t *testing.T) {
-	base := "manifest: workload.yaml\nprometheus_url: http://prom:9090\nmode: mobility-aware\n"
-	for _, tc := range []struct {
-		name    string
-		options string
-		enabled bool
-	}{
-		{name: "default"},
-		{name: "explicit", options: "pod_share_scoring: true\n", enabled: true},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			path := filepath.Join(t.TempDir(), "config.yaml")
-			if err := os.WriteFile(path, []byte(base+tc.options), 0o600); err != nil {
-				t.Fatal(err)
-			}
-			settings, err := LoadSettings(path)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if settings.PodShareScoring != tc.enabled {
-				t.Fatalf("PodShareScoring = %t, want %t", settings.PodShareScoring, tc.enabled)
-			}
-		})
-	}
-}
-
-func TestLoadSettingsMinimalTwoDimConfig(t *testing.T) {
+func TestLoadSettingsNewFieldsAndLegacyKeysIgnored(t *testing.T) {
 	dir := t.TempDir()
 	manifestPath := filepath.Join(dir, "manifest.yaml")
 	if err := os.WriteFile(manifestPath, []byte("apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: app\n  namespace: services\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	minimal := `
+	cfg := `
 manifest: ` + manifestPath + `
 prometheus_url: http://prom:9090
 mode: mobility-aware
 mutate: true
-eligible_nodes: [gnb1, gnb-2, gnb-3]
+eligible_nodes: [gnb1, gnb-2, gnb-3, core-5g]
+core_nodes: [core-5g]
+q_min: 2.5
+min_improvement: 0.10
+telemetry_max_age_seconds: 20
 cpu_utilization_query: cpu
 mobility_query: mob
+locality_weight: 0.4
 resource_weights: {cpu: 0.5, memory: 0.5}
+pod_share_scoring: true
+zero_locality_nodes: [core-5g]
 `
-	minimalPath := filepath.Join(dir, "minimal.yaml")
-	if err := os.WriteFile(minimalPath, []byte(minimal), 0o600); err != nil {
+	cfgPath := filepath.Join(dir, "legacy.yaml")
+	if err := os.WriteFile(cfgPath, []byte(cfg), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	s, err := LoadSettings(minimalPath)
+	s, err := LoadSettings(cfgPath)
 	if err != nil {
-		t.Fatalf("minimal 2D config rejected: %v", err)
+		t.Fatalf("LoadSettings rejected legacy keys: %v", err)
 	}
-	if s.ResourceWeights["cpu"] != 0.5 || s.ResourceWeights["memory"] != 0.5 || len(s.ResourceWeights) != 2 {
-		t.Fatalf("unexpected 2D weights: %+v", s.ResourceWeights)
+	if !reflect.DeepEqual(s.CoreNodes, []string{"core-5g"}) {
+		t.Fatalf("CoreNodes = %v, want [core-5g]", s.CoreNodes)
+	}
+	if s.QMin != 2.5 || s.MinImprovement != 0.10 || s.TelemetryMaxAgeSeconds != 20 {
+		t.Fatalf("unexpected new settings: %+v", s)
 	}
 }

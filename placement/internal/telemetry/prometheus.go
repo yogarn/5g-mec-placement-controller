@@ -131,3 +131,81 @@ func (p *Prometheus) PerNode(ctx context.Context, expr string, expectedNodes []s
 	}
 	return values, nil
 }
+
+func (p *Prometheus) queryOptionalVector(ctx context.Context, expr string, expected map[string]bool) (map[string]float64, error) {
+	endpoint := p.BaseURL + "/api/v1/query?query=" + url.QueryEscape(expr)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := p.Client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("prometheus HTTP %d", resp.StatusCode)
+	}
+	var payload promResponse
+	if err := json.NewDecoder(resp.Body).Decode(&payload); err != nil {
+		return nil, err
+	}
+	if payload.Status != "success" || payload.Data.ResultType != "vector" {
+		return nil, fmt.Errorf("invalid prometheus response")
+	}
+	values := make(map[string]float64, len(expected))
+	seen := make(map[string]bool, len(expected))
+	for _, item := range payload.Data.Result {
+		node := item.Metric["node"]
+		if !expected[node] {
+			continue
+		}
+		if seen[node] {
+			return nil, fmt.Errorf("duplicate telemetry series for node %q", node)
+		}
+		seen[node] = true
+		val, err := parseSampleValue(item.Value[1])
+		if err != nil || val < 0 {
+			continue
+		}
+		values[node] = val
+	}
+	return values, nil
+}
+
+// PerNodeOptional executes instant queries for expectedNodes: valueExpr for the metric values
+// and ageExpr (e.g. `time() - timestamp(<selector>)`) for real sample ages in seconds.
+// A node is marked fresh only when present in both queries with age <= maxAgeSeconds.
+// Missing or stale nodes are omitted from fresh instead of failing, and nodes outside
+// expectedNodes (such as core nodes) are ignored.
+func (p *Prometheus) PerNodeOptional(ctx context.Context, valueExpr, ageExpr string, expectedNodes []string, maxAgeSeconds float64) (map[string]float64, map[string]bool, error) {
+	expected := make(map[string]bool, len(expectedNodes))
+	for _, n := range expectedNodes {
+		expected[n] = true
+	}
+	rawValues, err := p.queryOptionalVector(ctx, valueExpr, expected)
+	if err != nil {
+		return nil, nil, err
+	}
+	if strings.TrimSpace(ageExpr) == "" {
+		return map[string]float64{}, map[string]bool{}, nil
+	}
+	ages, err := p.queryOptionalVector(ctx, ageExpr, expected)
+	if err != nil {
+		return nil, nil, err
+	}
+	values := make(map[string]float64, len(expectedNodes))
+	fresh := make(map[string]bool, len(expectedNodes))
+	for _, node := range expectedNodes {
+		val, hasVal := rawValues[node]
+		age, hasAge := ages[node]
+		if !hasVal || !hasAge {
+			continue
+		}
+		if age <= maxAgeSeconds {
+			values[node] = val
+			fresh[node] = true
+		}
+	}
+	return values, fresh, nil
+}
