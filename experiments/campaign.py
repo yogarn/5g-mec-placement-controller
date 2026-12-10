@@ -34,7 +34,6 @@ from autoscaler.config import load_autoscaler_config
 from benchmark.client import parse_schedule
 from offloader.budget import VerticalBudget
 from utils.traffic_control import POOL_NAME, TrafficDelay
-from utils.config import validate_resource_weights
 from utils.experiment import DEFAULT_RPS_PER_UE
 
 from experiments.profiles import (
@@ -52,9 +51,12 @@ from experiments.profiles import (
     DEFAULT_MIN_REPLICAS,
     DEFAULT_PHASE_SECONDS,
     DEFAULT_SLO_MS,
+    DEFAULT_RT_TARGET_FACTOR,
     DEFAULT_TC_MS,
     FINAL_HOLD_SECONDS,
     FOUR_ARM_SPECS,
+    method_autoscaler,
+    method_scheduler,
     LOCAL_GNB1_SESSION,
     LOCAL_GNB2_SESSION,
     LOCAL_GNB3_SESSION,
@@ -377,6 +379,8 @@ def reset(workload='pedestrian-detection'):
     app = workload_identity(workload)
     kube('-n', NAMESPACE, 'delete', 'hpa/' + app + '-baseline',
          'hpa/' + app + '-proposed',
+         'hpa/' + app + '-cross-slo-hpa',
+         'hpa/' + app + '-cross-cpu-hpa',
          'deployment/' + app, 'service/' + app,
          *(f'deployment/{app}-anchor-{site}' for site in SITE_NODES), '--ignore-not-found=true',
          '--cascade=foreground', '--wait=true', '--timeout=180s')
@@ -747,9 +751,10 @@ def _wait_site_anchor_endpoints(app, timeout=60, *, edge_only=False, site_nodes=
 
 
 def run_method(settings, campaign, root, method, delay, slo_ms, max_replicas, debug=False,
-               resource_weights=None, locality_weight=None, comparison='full',
+               comparison='full',
                autoscaler='hpa', placement_engine='go', deschedule_interval=None, fixed_replicas=None, min_replicas=None,
-               *, output_name=None, vertical_mode='off', initial_core_replicas=None, restore_core_pool=True):
+               *, output_name=None, vertical_mode='off', initial_core_replicas=None, restore_core_pool=True,
+               min_improvement=None):
     if placement_engine not in PLACEMENT_ENGINES:
         raise ValueError(f'placement_engine must be one of {PLACEMENT_ENGINES}')
     arm_name = output_name or method
@@ -766,7 +771,7 @@ def run_method(settings, campaign, root, method, delay, slo_ms, max_replicas, de
         if vertical_active else None
     )
     config, config_path, hpa_path = _method_configs(output if vertical_active else root, method, slo_ms, max_replicas, debug,
-                                                  resource_weights, locality_weight, selected_workload(settings),
+                                                  selected_workload(settings),
                                                   comparison, autoscaler, deschedule_interval, fixed_replicas,
                                                   staircase=settings.get('bounded_hpa_behavior', settings.get('staircase', False)),
                                                   latency_floor_ms=settings.get('latency_floor_ms', 0),
@@ -776,15 +781,14 @@ def run_method(settings, campaign, root, method, delay, slo_ms, max_replicas, de
                                                   scale_down_pods=settings.get('scale_down_pods'),
                                                   scale_down_period_seconds=settings.get('scale_down_period_seconds'),
                                                   cpu_hpa_target=settings.get('cpu_hpa_target', DEFAULT_CPU_HPA_TARGET),
-                                                  pod_share_scoring=settings.get(
-                                                      'pod_share_scoring', comparison != 'scaling' and placement_engine == 'go'),
                                                   no_hpa=settings.get('no_hpa', False),
                                                   asymmetric_latency=settings.get('asymmetric_latency', False),
                                                   site_anchors=settings.get('site_anchors', False),
                                                   edge_only=settings.get('edge_only', False), site_nodes=_site_nodes(settings),
                                                   base_manifest=root / 'workload.yaml',
                                                   vertical_budget=vertical_budget,
-                                                  proposed_scale_down_period_seconds=settings.get('proposed_scale_down_period_seconds'))
+                                                  proposed_scale_down_period_seconds=settings.get('proposed_scale_down_period_seconds'),
+                                                  min_improvement=min_improvement)
     app = workload_identity(selected_workload(settings))
     if vertical_active:
         (output / 'arm-budget.json').write_text(json.dumps({
@@ -800,7 +804,7 @@ def run_method(settings, campaign, root, method, delay, slo_ms, max_replicas, de
     remote_started = False
     completed = False
     offloader_token = None
-    incluster_go = comparison != 'scaling' and placement_engine == 'go' and method == 'proposed'
+    incluster_go = comparison != 'scaling' and placement_engine == 'go' and method_scheduler(method) == 'proposed'
     method_start_dt = datetime.now(timezone.utc)
     method_start_iso = method_start_dt.strftime('%Y-%m-%dT%H:%M:%SZ')
     try:
@@ -833,7 +837,7 @@ def run_method(settings, campaign, root, method, delay, slo_ms, max_replicas, de
                 if vertical_active or hpa_path is not None or settings.get('no_hpa', False):
                     kube('apply', '-f', config['manifest'])
                 if hpa_path is not None:
-                    if method == 'baseline' and (
+                    if method_autoscaler(method) == 'baseline' and (
                         comparison == 'scaling' or (comparison == 'full' and settings.get('site_anchors', False))
                     ):
                         if comparison == 'scaling':
@@ -923,9 +927,9 @@ def run_method(settings, campaign, root, method, delay, slo_ms, max_replicas, de
                         raise RuntimeError('controller or sampler exited during traffic; see logs')
                     if not verified:
                         prom_ok = active_telemetry(config['prometheus_url'])
-                        if hpa_path is None or method == 'baseline' and comparison == 'full':
+                        if hpa_path is None or method_autoscaler(method) == 'baseline' and comparison == 'full':
                             adapter_ok = True
-                        elif ((method == 'proposed' or comparison == 'placement')
+                        elif ((method_autoscaler(method) == 'proposed' or comparison == 'placement')
                               and (settings.get('latency_floor_ms') or settings.get('rt_metric_unit') == 'milliseconds')):
                             metric_unit = settings.get('rt_metric_unit', 'seconds')
                             adapter_ok = bool(_query_external_latency_metric(
@@ -990,7 +994,9 @@ def run_method(settings, campaign, root, method, delay, slo_ms, max_replicas, de
             raw_events = kube('-n', NAMESPACE, 'get', 'events', '-o', 'json', capture_output=True, text=True).stdout
             all_events = json.loads(raw_events).get('items', [])
             hpa_name = f'{app}-{method}'
-            other_hpa = f'{app}-{"proposed" if method == "baseline" else "baseline"}'
+            other_hpas = {
+                f'{app}-{m}' for m in ('baseline', 'proposed', 'cross-slo-hpa', 'cross-cpu-hpa') if m != method
+            }
             filtered = []
             for ev in all_events:
                 inv = ev.get('involvedObject') or {}
@@ -1006,7 +1012,7 @@ def run_method(settings, campaign, root, method, delay, slo_ms, max_replicas, de
                         pass
                 if uid and uid in resource_uids:
                     filtered.append(ev)
-                elif name == app or name == hpa_name or (name.startswith(app + '-') and name != other_hpa):
+                elif name == app or name == hpa_name or (name.startswith(app + '-') and name not in other_hpas):
                     filtered.append(ev)
             (output / 'workload-events.json').write_text(json.dumps({'items': filtered}, indent=2) + '\n')
         except (OSError, subprocess.SubprocessError, ValueError) as exc:
@@ -1102,8 +1108,6 @@ def main(argv=None):
         parser.error('--no-hpa requires a fixed-replica Go placement comparison')
     if args.bounded_hpa_behavior and (args.comparison != 'full' or args.autoscaler != 'hpa'):
         parser.error('--bounded-hpa-behavior requires a full comparison with native HPA')
-    if args.pod_share_scoring and (args.comparison == 'scaling' or args.placement_engine != 'go'):
-        parser.error('--pod-share-scoring requires Go placement')
     if args.edge_only and args.comparison == 'scaling':
         parser.error('--edge-only requires a placement or full comparison; scaling runs on core-5g')
     spill_enabled = args.spill_high is not None or args.spill_low is not None
@@ -1137,18 +1141,18 @@ def main(argv=None):
         if args.autoscaler != 'hpa':
             parser.error('scaling scenarios require native HPA (--autoscaler hpa)')
         if args.placement_engine != 'go':
-            parser.error('scaling scenarios do not use a custom placement engine; omit --placement-engine python')
+            parser.error('scaling scenarios do not use a mobility placement engine; omit --placement-engine python')
         if args.deschedule_interval is not None:
             parser.error('scaling scenarios do not use the descheduler; omit --deschedule-interval')
-        if args.resource_weights is not None or args.locality_weight is not None:
-            parser.error('scaling scenarios do not use custom placement scoring')
+        if args.min_improvement is not None:
+            parser.error('scaling scenarios do not use mobility placement scoring')
         if args.slo_ms is None:
             args.slo_ms = DEFAULT_SLO_MS
     if args.cpu_hpa_target is not None:
         if args.cpu_hpa_target < 1:
             parser.error('--cpu-hpa-target must be a positive integer percent of CPU requests')
         if args.comparison == 'placement':
-            parser.error('--cpu-hpa-target requires --comparison full or scaling; placement uses latency HPA for both methods')
+            parser.error('--cpu-hpa-target requires --comparison full or scaling; placement uses SLO HPA for both methods')
     else:
         args.cpu_hpa_target = DEFAULT_CPU_HPA_TARGET
     if args.comparison != 'scaling' and args.deschedule_interval is None:
@@ -1159,12 +1163,16 @@ def main(argv=None):
         parser.error('--tc-ms must be finite and at least 0.001 ms')
     if args.slo_ms is not None and (not math.isfinite(args.slo_ms) or args.slo_ms <= 0):
         parser.error('--slo-ms must be finite and positive')
+    if args.rt_target_factor is None:
+        # Placement comparisons give both methods the same SLO autoscaler, so no headroom factor applies.
+        args.rt_target_factor = (DEFAULT_RT_TARGET_FACTOR
+                                 if args.autoscaler == 'hpa' and args.comparison != 'placement' else 1.0)
     if not math.isfinite(args.rt_target_factor) or not 0 < args.rt_target_factor <= 1:
         parser.error('--rt-target-factor must be finite and in (0, 1]')
     if args.rt_target_factor != 1.0 and args.autoscaler != 'hpa':
         parser.error('--rt-target-factor != 1.0 requires --autoscaler hpa')
     if args.rt_target_factor != 1.0 and args.comparison == 'placement':
-        parser.error('--rt-target-factor != 1.0 is not supported with --comparison placement (baseline and proposed must share the same latency autoscaler)')
+        parser.error('--rt-target-factor != 1.0 is not supported with --comparison placement (baseline and proposed must share the same SLO autoscaler)')
     if args.latency_floor_ms is None:
         args.latency_floor_ms = (
             round(DEFAULT_LATENCY_FLOOR_FRACTION * (args.slo_ms if args.slo_ms is not None else DEFAULT_SLO_MS))
@@ -1221,7 +1229,6 @@ def main(argv=None):
     settings['staircase'] = args.scenario == 'scaler-staircase'
     settings['bounded_hpa_behavior'] = settings['staircase'] or args.bounded_hpa_behavior
     settings['no_hpa'] = args.no_hpa
-    settings['pod_share_scoring'] = args.comparison != 'scaling' and args.placement_engine == 'go'
     settings['latency_floor_ms'] = args.latency_floor_ms
     settings['asymmetric_latency'] = args.asymmetric_latency
     settings['rt_target_factor'] = float(args.rt_target_factor)
@@ -1259,16 +1266,11 @@ def main(argv=None):
         [float(settings['phase_duration'])] * len(phases) if 'phase_duration' in settings and phases else []
     )
     controller_config = yaml.safe_load((ROOT / 'config.yaml').read_text())
-    try:
-        resource_weights = validate_resource_weights(
-            dict(zip(('cpu', 'memory'), args.resource_weights))
-            if args.resource_weights is not None else controller_config['resource_weights'])
-    except ValueError as exc:
-        parser.error(str(exc))
-    locality_weight = (args.locality_weight if args.locality_weight is not None
-                       else controller_config.get('locality_weight', .4))
-    if not math.isfinite(locality_weight) or not 0 <= locality_weight <= 1:
-        parser.error('--locality-weight must be finite and between 0 and 1')
+    min_improvement = (args.min_improvement if args.min_improvement is not None
+                       else controller_config.get('min_improvement', 0.05))
+    if isinstance(min_improvement, bool) or not math.isfinite(min_improvement) or min_improvement < 0:
+        parser.error('--min-improvement must be finite and nonnegative')
+    min_improvement = float(min_improvement)
     slo_ms = args.slo_ms if args.slo_ms is not None else DEFAULT_SLO_MS
     internal_target_dec = Decimal(str(slo_ms)) * Decimal(str(args.rt_target_factor))
     internal_target_ms = _decimal_to_number(internal_target_dec)
@@ -1461,12 +1463,12 @@ def main(argv=None):
             n_fixed_values = sorted({
                 arm_budgets_obj[arm].fixed_replicas
                 for arm, method_name, _ in ARM_SELECTIONS[args.arms]
-                if method_name == 'baseline'
+                if method_autoscaler(method_name) == 'baseline'
             })
             baseline_metrics = {
                 arm: _baseline_cpu_metric_name(arm_budgets_obj[arm].fixed_replicas)
                 for arm, method_name, _ in ARM_SELECTIONS[args.arms]
-                if method_name == 'baseline'
+                if method_autoscaler(method_name) == 'baseline'
             }
             hpa_targets['baseline'] = {
                 'type': 'external_cpu_dynamic_replicas',
@@ -1532,7 +1534,7 @@ def main(argv=None):
         'mobility_direction': mobility_direction,
         'fixed_replicas': args.fixed_replicas,
         'deschedule_interval_seconds': args.deschedule_interval,
-        'deschedule_min_score_improvement': 0.05 if settings['pod_share_scoring'] else None,
+        'deschedule_min_score_improvement': min_improvement if args.comparison != 'scaling' else None,
         'autoscaler': 'none' if args.no_hpa else args.autoscaler,
         'hpa_managed_bounds_by_arm': {
             arm: {'min': max(1, budget.dynamic_min), 'max': budget.dynamic_max}
@@ -1542,7 +1544,7 @@ def main(argv=None):
         'attribution_note': (
             'Fixed-replica placement comparison with HPA disabled in both arms.'
             if args.no_hpa else (
-                'Native CPU HPA and default scheduling versus native latency HPA and Go placement. '
+                'Native CPU HPA and default scheduling versus native SLO HPA and Go placement. '
                 'All arms share the same total replica ceiling. Vertical arms reserve Core fallback slots.'
                 if vertical_active else COMPARISON_NOTES[args.comparison]
             )
@@ -1566,7 +1568,7 @@ def main(argv=None):
         'method_order': method_order,
         'provenance': provenance,
         'latency_floor_ms': args.latency_floor_ms,
-        'latency_floor_source': ('reference latency set to 0.8 x SLO; replicas double when p90 reaches 1.2 x SLO'
+        'latency_floor_source': ('default reference latency (latency_floor_fraction x SLO) from autoscaler/autoscaler.yaml'
                              if args.latency_floor_ms == round(DEFAULT_LATENCY_FLOOR_FRACTION * slo_ms)
                              else 'explicit --latency-floor-ms reference; not an automatically measured physical minimum') if args.latency_floor_ms else None,
         'latency_scaling_formula': None if args.no_hpa else scaling_formula,
@@ -1577,14 +1579,13 @@ def main(argv=None):
         'cpu_hpa_target': args.cpu_hpa_target if (use_hpa_metadata and args.comparison != 'placement') else None,
         'prefer_close': args.prefer_close,
         'prefer_close_routing_only': args.prefer_close_routing_only,
-        'pod_share_scoring': settings['pod_share_scoring'],
         'replica_bounds': {'min': min_replicas, 'max': max_replicas},
         'pacing': {'rps_per_ue': float(args.rps_per_ue)},
         'tc_ms': args.tc_ms,
         'resource_measurement': {
             'source': 'prometheus-cadvisor',
-            'scrape_interval_seconds': 5,
-            'rate_window_seconds': 45,
+            'scrape_interval_seconds': 15,
+            'rate_window_seconds': DEFAULT_BASELINE_CPU_RATE_WINDOW_SECONDS,
             'freshness_seconds': 25,
             'metrics_server_hpa_unchanged': True,
         },
@@ -1650,18 +1651,19 @@ def main(argv=None):
             arm_dir = output / arm if args.vertical_mode == 'four-arm' else output
             arm_dir.mkdir(exist_ok=True)
             _method_configs(arm_dir, method, slo_ms, max_replicas, args.debug,
-                            resource_weights, locality_weight, workload, args.comparison, args.autoscaler, args.deschedule_interval, args.fixed_replicas,
+                            workload, args.comparison, args.autoscaler, args.deschedule_interval, args.fixed_replicas,
                             staircase=settings['bounded_hpa_behavior'], latency_floor_ms=args.latency_floor_ms,
                             rt_target_factor=args.rt_target_factor, min_replicas=args.min_replicas,
                             scale_down_stabilization_seconds=args.scale_down_stabilization_seconds,
                             scale_down_pods=args.scale_down_pods,
                             scale_down_period_seconds=args.scale_down_period_seconds,
                             cpu_hpa_target=args.cpu_hpa_target,
-                            pod_share_scoring=settings['pod_share_scoring'], no_hpa=args.no_hpa,
+                            no_hpa=args.no_hpa,
                             asymmetric_latency=args.asymmetric_latency,
                             site_anchors=args.site_anchors, edge_only=args.edge_only, site_nodes=site_nodes,
                             base_manifest=output / 'workload.yaml', vertical_budget=arm_budgets_obj.get(arm),
-                            proposed_scale_down_period_seconds=args.proposed_scale_down_period_seconds)
+                            proposed_scale_down_period_seconds=args.proposed_scale_down_period_seconds,
+                            min_improvement=min_improvement)
         if args.latency_floor_ms or metric_unit == 'milliseconds' or baseline_cpu_rules:
             adapter_filename = 'floor-adapter-configmap.yaml' if args.latency_floor_ms else 'latency-adapter-configmap.yaml'
             (output / adapter_filename).write_text(
@@ -1700,9 +1702,7 @@ def main(argv=None):
         with (root / 'campaign.yaml').open('x') as stream:
             yaml.safe_dump(settings | shared_metadata | {
                 'min_replicas': min_replicas,
-                'max_replicas': max_replicas, 'debug': args.debug,
-                'resource_weights': resource_weights,
-                'locality_weight': locality_weight}, stream)
+                'max_replicas': max_replicas, 'debug': args.debug}, stream)
         minutes = sum(phase_durations) / 60
         duration_desc = (f'{settings["phase_duration"]:g}s each' if not hold_seconds
                          else f'{settings["phase_duration"]:g}s each + {hold_seconds}s final hold')
@@ -1723,17 +1723,17 @@ def main(argv=None):
             print(f'Each arm starts with {len(anchor_sites)} site anchors, then enables HPA '
                   f'for {managed_min}–{managed_max} managed replicas at phase 1.', flush=True)
         if args.comparison != 'scaling':
-            locality_signal = ('UPF demand share minus managed pod share'
-                               if settings['pod_share_scoring'] else 'UPF demand share')
-            print(f'Proposed scoring: {locality_signal}; resource weights={resource_weights}; '
-                  f'locality weight={locality_weight:g}; resource contribution={1-locality_weight:g}.', flush=True)
+            print(f'Proposed scoring: traffic-only demand minus pod fraction with core unmet-demand inheritance '
+                  f'(core_nodes=[core-5g], q_min={controller_config.get("q_min", 1.0):g}, '
+                  f'min_improvement={min_improvement:g}, '
+                  f'telemetry_max_age_seconds={controller_config.get("telemetry_max_age_seconds", 15):g}).', flush=True)
         if args.comparison == 'full':
             target_label = 'Baseline CPU HPA target'
             print(f'{target_label}: {args.cpu_hpa_target}% of CPU requests.', flush=True)
         if args.scenario in ('mobility9', 'joint'):
             trajectory = ' -> '.join(':'.join(str(p[f'gnb{s}_ues']) for s in (1, 2, 3)) for p in phases)
             print(f'Mobility scenario ({mobility_direction}): UE splits {trajectory}. '
-                  f'Descheduler checks every {args.deschedule_interval:g}s; evictions require settled Pods and a score gain of at least 0.05 in Go placement. '
+                  f'Descheduler checks every {args.deschedule_interval:g}s; evictions require settled Pods and a score gain of at least {min_improvement:g} in Go placement. '
                   'UE moves use stop-and-reattach, not seamless handover.', flush=True)
         elif args.scenario in SCALER_SCENARIOS:
             target_desc = (f'internal scaling target {internal_target_ms:g} ms p90 = {slo_ms:g} ms * {args.rt_target_factor:g}; '
@@ -1742,7 +1742,7 @@ def main(argv=None):
                            else f'scaling target {internal_target_ms:g} ms p90; reporting SLO {slo_ms:g} ms')
             ue_counts = ' -> '.join(str(p['workload_ue']) for p in phases)
             print(f'Scaling scenario: UE counts {ue_counts}; workload on {SCALER_NODE} with default-scheduler; '
-                  f'CPU HPA ({args.cpu_hpa_target}%) vs latency HPA ({target_desc}), replicas {min_replicas}..{max_replicas}.', flush=True)
+                  f'CPU HPA ({args.cpu_hpa_target}%) vs SLO HPA ({target_desc}), replicas {min_replicas}..{max_replicas}.', flush=True)
         if args.fixed_replicas is not None:
             hpa_mode = 'HPA disabled' if args.no_hpa else 'HPA min/max clamped'
             print(f'Fixed placement experiment: {args.fixed_replicas} replicas per method; '
@@ -1781,7 +1781,7 @@ def main(argv=None):
                 reset(workload)
                 check_node_capacity(SCALER_NODE, root / 'workload.yaml', max_replicas, app_id)
             if args.asymmetric_latency:
-                print(f'Asymmetric latency HPA: {scaling_formula}; metric {metric_name}, target {hpa_target_value}.', flush=True)
+                print(f'Asymmetric SLO HPA: {scaling_formula}; metric {metric_name}, target {hpa_target_value}.', flush=True)
                 adapter_kw = {'baseline_cpu_rules': baseline_cpu_rules} if baseline_cpu_rules else {}
                 _prepare_floor_adapter(root, args.latency_floor_ms, unit=metric_unit, asymmetric_target_ms=asymmetric_target_ms, **adapter_kw)
             elif args.latency_floor_ms:
@@ -1806,10 +1806,11 @@ def main(argv=None):
                     print(f'=== {arm_name.upper()} ({method}, {arm_vertical_mode}) ===', flush=True)
                     reset(workload)
                     run_method(settings, args.campaign, root, method, delay, slo_ms, cli_max_replicas, args.debug,
-                               resource_weights, locality_weight, args.comparison,
+                               args.comparison,
                                args.autoscaler, args.placement_engine, args.deschedule_interval, args.fixed_replicas,
                                min_replicas=cli_min_replicas, output_name=arm_name, vertical_mode=arm_vertical_mode,
-                               initial_core_replicas=initial_core_replicas, restore_core_pool=False)
+                               initial_core_replicas=initial_core_replicas, restore_core_pool=False,
+                               min_improvement=min_improvement)
                 command([sys.executable, '-m', 'utils.vertical_summary', root, '--slo-ms', str(slo_ms)])
                 if args.arms == 'all':
                     command([sys.executable, '-m', 'utils.plot_vertical', root, root / 'plots', '--slo-ms', str(slo_ms)])
@@ -1824,12 +1825,13 @@ def main(argv=None):
                     reset(workload)
                     run_method(settings, args.campaign, root, method, delay, slo_ms,
                                cli_max_replicas if vertical_active else max_replicas, args.debug,
-                               resource_weights, locality_weight, args.comparison,
+                               args.comparison,
                                args.autoscaler, args.placement_engine, args.deschedule_interval, args.fixed_replicas,
                                min_replicas=cli_min_replicas if vertical_active else args.min_replicas,
                                vertical_mode=args.vertical_mode,
                                initial_core_replicas=initial_core_replicas,
-                               restore_core_pool=False)
+                               restore_core_pool=False,
+                               min_improvement=min_improvement)
                 command([sys.executable, '-m', 'utils.plot_autoscaler', root, root / 'plots', '--slo-ms', str(slo_ms)])
                 command([sys.executable, '-m', 'utils.plot_slides', root, '--output-dir', root / 'slides', '--slo-ms', str(slo_ms)])
                 command([sys.executable, '-m', 'utils.plot_overhead_slides', root])

@@ -47,9 +47,9 @@ def _build_parser():
     parser.add_argument('--deschedule-interval', type=float,
                         help='seconds between proposed descheduler checks (default: 30; disabled for scaling)')
     parser.add_argument('--comparison', choices=COMPARISONS, default=None,
-                        help='placement: same latency autoscaler; full: CPU HPA vs full proposed; scaling: CPU HPA vs latency HPA on core-5g')
+                        help='placement: same SLO autoscaler; full: CPU HPA vs full proposed; scaling: CPU HPA vs SLO HPA on core-5g')
     parser.add_argument('--autoscaler', choices=AUTOSCALERS, default='hpa',
-                        help='proposed latency autoscaler engine: hpa (Kubernetes HPA + prometheus-adapter)')
+                        help='proposed SLO autoscaler engine: hpa (Kubernetes HPA + prometheus-adapter)')
     parser.add_argument('--placement-engine', choices=PLACEMENT_ENGINES, default='go',
                         help='scheduler/descheduler runtime for proposed method: go (in-cluster Deployment)')
     parser.add_argument('--plan-only', type=Path, metavar='DIRECTORY',
@@ -57,15 +57,15 @@ def _build_parser():
     parser.add_argument('--config', default=str(ROOT / 'experiments/campaign.yaml'))
     parser.add_argument('--check', action='store_true', help='dependency checks plus temporary workload and UE connectivity probes')
     parser.add_argument('--tc-ms', type=float, default=DEFAULT_TC_MS,
-                        help='workload link shaping one-way delay in milliseconds (default: 10)')
+                        help='workload link shaping one-way delay in milliseconds (default: 5)')
     parser.add_argument('--slo-ms', type=float,
                         help='reporting p90 SLO threshold in milliseconds (also base RT target before --rt-target-factor; default: 150)')
     parser.add_argument('--cpu-hpa-target', type=int, metavar='PERCENT',
                         help='baseline CPU HPA target as a positive integer percent of CPU requests (default: 80; full/scaling comparisons only)')
-    parser.add_argument('--rt-target-factor', type=float, default=1.0,
-                        help='experimental headroom multiplier in (0, 1] applied only to proposed RT autoscaler internal target (default: 1.0)')
+    parser.add_argument('--rt-target-factor', type=float,
+                        help='experimental headroom multiplier in (0, 1] applied only to proposed RT autoscaler internal target (default: 0.8; 1.0 for placement comparisons)')
     parser.add_argument('--latency-floor-ms', type=int,
-                        help='reference latency in ms (default: 0.8 x --slo-ms, i.e. 120 for the 150 ms SLO, for native HPA full and staircase comparisons; 0 uses raw RT/SLO)')
+                        help='reference latency in ms (default: 0.4 x --slo-ms, i.e. 60 for the 150 ms SLO, for native HPA full and staircase comparisons; 0 uses raw RT/SLO)')
     parser.add_argument('--asymmetric-latency', action='store_true',
                         help='use raw p90 below target and floor-adjusted scaling above target')
     parser.add_argument('--fixed-replicas', type=int,
@@ -74,8 +74,6 @@ def _build_parser():
                         help='run a fixed-replica Go placement comparison without an HPA')
     parser.add_argument('--bounded-hpa-behavior', action='store_true',
                         help='apply the staircase HPA rate limits and stabilization to both full-comparison arms')
-    parser.add_argument('--pod-share-scoring', action='store_true',
-                        help='use managed pod share for Go placement (already the default)')
     parser.add_argument('--min-replicas', type=int,
                         help='shared minimum replica count (default: 3; under --vertical-mode, vertical-arm total budget including core_backend_replicas, e.g. 6 -> 3 edge + 3 Core)')
     parser.add_argument('--max-replicas', type=int,
@@ -104,11 +102,8 @@ def _build_parser():
                                   help='traffic seconds per phase (minimum 60; default: 120 for all full experiments; joint reads campaign config; 60 with --debug)')
     parser.add_argument('--rps-per-ue', type=float, default=DEFAULT_RPS_PER_UE,
                         help='target request arrival rate per active UE in requests/second (default: 5)')
-    parser.add_argument('--resource-weights', nargs=2, type=float,
-                        metavar=('CPU', 'MEMORY'),
-                        help='proposed resource-score weights, nonnegative and summing to 1')
-    parser.add_argument('--locality-weight', type=float,
-                        help='proposed traffic-share weight between 0 and 1 (default: config.yaml)')
+    parser.add_argument('--min-improvement', type=float,
+                        help='minimum score gain required for proposed descheduler eviction (default: config.yaml)')
     routing_options = parser.add_mutually_exclusive_group()
     routing_options.add_argument('--prefer-close', action='store_true', help='enable PreferClose Service routing')
     routing_options.add_argument('--prefer-close-routing-only', action='store_true',

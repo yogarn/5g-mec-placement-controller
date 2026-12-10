@@ -14,8 +14,8 @@ DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent / 'autoscaler.yaml'
 DEFAULT_AUTOSCALER_SETTINGS = {
     'slo_ms': 150,
     'cpu_hpa_target': 80,
-    'latency_floor_fraction': 0.8,
-    'rt_target_factor': 1.0,
+    'latency_floor_fraction': 0.4,
+    'rt_target_factor': 0.8,
     'min_replicas': 3,
     'max_replicas': 24,
     'staircase_max_replicas': 18,

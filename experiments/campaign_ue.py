@@ -164,7 +164,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['check', 'probe', 'run', 'stop'])
     parser.add_argument('--campaign')
-    parser.add_argument('--method', choices=['baseline', 'proposed', 'baseline-local', 'proposed-local', 'baseline-vertical', 'proposed-vertical'])
+    parser.add_argument(
+        '--method',
+        choices=[
+            'baseline', 'proposed', 'cross-slo-hpa', 'cross-cpu-hpa',
+            'baseline-local', 'proposed-local', 'baseline-vertical', 'proposed-vertical',
+            'cross-slo-hpa-local', 'cross-cpu-hpa-local', 'cross-slo-hpa-vertical', 'cross-cpu-hpa-vertical',
+        ],
+    )
     args = parser.parse_args()
     if args.action == 'stop':
         stop(args.campaign, args.method)

@@ -7,11 +7,13 @@ slo_ms: 150
 # Target average CPU utilization percentage for the baseline CPU HPA.
 cpu_hpa_target: 80
 
-# Reference latency floor fraction (L0 / SLO); replicas double at 1.2 * SLO when L0 = 0.8 * SLO.
-latency_floor_fraction: 0.8
+# Reference latency floor L0 as a fraction of the SLO: 0.4 x 150 ms = 60 ms.
+# L0 was chosen with a sensitivity test over 0, 60, 80, 90 and 96 ms (results/01_latency_floor_sensitivity).
+latency_floor_fraction: 0.4
 
-# Multiplier applied to SLO for the internal latency scaling target (1.0 = exact SLO).
-rt_target_factor: 1.0
+# Multiplier applied to the SLO for the internal latency scaling target: 0.8 x 150 ms = 120 ms,
+# the same 20 % headroom as the 80 % CPU target of the baseline.
+rt_target_factor: 0.8
 
 # Default minimum replica count across edge sites.
 min_replicas: 3

@@ -12,7 +12,6 @@ from pathlib import Path
 import sys
 
 import yaml
-from utils.config import validate_resource_weights
 from utils.traffic_control import POOL_NAME
 
 from experiments.profiles import (
@@ -29,13 +28,16 @@ from experiments.profiles import (
     SCALER_NODE,
     SITE_NODES,
     SPILL_READINESS_PROBE,
+    UPF_PLACEMENT_AGE_QUERY,
     UPF_PLACEMENT_QUERY,
     WORKLOADS,
     _GO_PLACEMENT_OMIT_KEYS,
+    method_autoscaler,
+    method_scheduler,
 )
 
 
-DEFAULT_BASELINE_CPU_RATE_WINDOW_SECONDS = 45
+DEFAULT_BASELINE_CPU_RATE_WINDOW_SECONDS = 60
 
 
 def _get_root():
@@ -80,6 +82,10 @@ def _site_anchor_nodes(edge_only, site_nodes=SITE_NODES):
 
 def _placement_query(nodes):
     return UPF_PLACEMENT_QUERY.replace('core-5g|gnb-2|gnb-3', '|'.join(nodes))
+
+
+def _placement_age_query(nodes):
+    return UPF_PLACEMENT_AGE_QUERY.replace('core-5g|gnb-2|gnb-3', '|'.join(nodes))
 
 
 def check_service_routing(service, prefer_close=False):
@@ -565,7 +571,7 @@ def _supports_latency_floor(comparison, staircase, site_anchors):
             or (comparison == 'placement' and site_anchors))
 
 
-def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_weights=None, locality_weight=None, workload='pedestrian-detection', comparison='full', autoscaler='hpa', deschedule_interval=None, fixed_replicas=None, staircase=False, latency_floor_ms=0, rt_target_factor=1.0, min_replicas=None, scale_down_stabilization_seconds=None, scale_down_pods=None, scale_down_period_seconds=None, cpu_hpa_target=DEFAULT_CPU_HPA_TARGET, pod_share_scoring=False, site_anchors=False, edge_only=False, no_hpa=False, asymmetric_latency=False, site_nodes=SITE_NODES, *, base_manifest=None, vertical_budget=None, proposed_scale_down_period_seconds=None):
+def _method_configs(root, method, slo_ms, max_replicas, debug=False, workload='pedestrian-detection', comparison='full', autoscaler='hpa', deschedule_interval=None, fixed_replicas=None, staircase=False, latency_floor_ms=0, rt_target_factor=1.0, min_replicas=None, scale_down_stabilization_seconds=None, scale_down_pods=None, scale_down_period_seconds=None, cpu_hpa_target=DEFAULT_CPU_HPA_TARGET, site_anchors=False, edge_only=False, no_hpa=False, asymmetric_latency=False, site_nodes=SITE_NODES, *, base_manifest=None, vertical_budget=None, proposed_scale_down_period_seconds=None, min_improvement=None):
     """Persist the exact matched replica budget and manifests used by a method."""
     if type(cpu_hpa_target) is not int or cpu_hpa_target < 1:
         raise ValueError('cpu_hpa_target must be a positive integer percent of CPU requests')
@@ -579,7 +585,7 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
     if rt_target_factor != 1.0 and autoscaler != 'hpa':
         raise ValueError('rt_target_factor != 1.0 requires native HPA (--autoscaler hpa)')
     if rt_target_factor != 1.0 and comparison == 'placement':
-        raise ValueError('rt_target_factor != 1.0 is not supported with --comparison placement (baseline and proposed must share the same latency autoscaler)')
+        raise ValueError('rt_target_factor != 1.0 is not supported with --comparison placement (baseline and proposed must share the same SLO autoscaler)')
     internal_target_dec = Decimal(str(slo_ms)) * Decimal(str(rt_target_factor))
     if latency_floor_ms and (not _supports_latency_floor(comparison, staircase, site_anchors)
                             or autoscaler != 'hpa'
@@ -591,7 +597,10 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
     if vertical_budget is not None and vertical_budget.core_fallback_replicas:
         eligible += ('core-5g',)
     config['eligible_nodes'] = list(eligible)
-    config['zero_locality_nodes'] = [node for node in config.get('zero_locality_nodes', []) if node in eligible]
+    config['core_nodes'] = ['core-5g']
+    config.setdefault('q_min', 1.0)
+    config.setdefault('min_improvement', 0.05)
+    config.setdefault('telemetry_max_age_seconds', 15)
     # Keep queries scoped to the same topology as the workload and Go config.
     node_filter = (
         f'node_cpu_seconds_total{{job="node-exporter",mode="idle",node=~"{"|".join(eligible)}"}}'
@@ -606,6 +615,7 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
             cpu_query = f'({cpu_query}) and on(node) {node_filter}'
         config['cpu_utilization_query'] = cpu_query
     config['mobility_query'] = _placement_query(eligible)
+    config['mobility_age_query'] = _placement_age_query(eligible)
     if vertical_budget is not None:
         effective_min_replicas = vertical_budget.dynamic_min if no_hpa else max(1, vertical_budget.dynamic_min)
         max_replicas = vertical_budget.dynamic_max
@@ -629,17 +639,14 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
             effective_min_replicas = config['min_replicas']
         if type(max_replicas) is not int or max_replicas < effective_min_replicas:
             raise ValueError('max replicas must be an integer at least min_replicas')
-    config['pod_share_scoring'] = bool(pod_share_scoring and (method == 'proposed' or site_anchors))
     if site_anchors and vertical_budget is None:
         effective_min_replicas, max_replicas = _managed_replica_bounds(
             effective_min_replicas, max_replicas, edge_only=edge_only, site_nodes=site_nodes)
     config['min_replicas'] = effective_min_replicas
-    if resource_weights is not None:
-        config['resource_weights'] = validate_resource_weights(resource_weights)
-    if locality_weight is not None:
-        if not math.isfinite(locality_weight) or not 0 <= locality_weight <= 1:
-            raise ValueError('locality weight must be between 0 and 1')
-        config['locality_weight'] = locality_weight
+    if min_improvement is not None:
+        if isinstance(min_improvement, bool) or not math.isfinite(min_improvement) or min_improvement < 0:
+            raise ValueError('min_improvement must be finite and nonnegative')
+        config['min_improvement'] = float(min_improvement)
     if base_manifest is None:
         base_manifest = root / 'workload.yaml'
     source_text = base_manifest.read_text() if base_manifest.exists() else workload_manifest(workload).read_text()
@@ -647,7 +654,9 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
     deployments = [item for item in documents if item and item.get('kind') == 'Deployment']
     if len(deployments) != 1:
         raise ValueError('application manifest requires exactly one Deployment')
-    scheduler_name = ('default-scheduler' if (method == 'baseline' or comparison == 'scaling')
+    sched = method_scheduler(method)
+    auto = method_autoscaler(method)
+    scheduler_name = ('default-scheduler' if (sched == 'baseline' or comparison == 'scaling')
                       else config.get('scheduler_name', 'mec-placement-scheduler'))
     deployments[0]['spec']['template']['spec']['schedulerName'] = scheduler_name
     if comparison == 'scaling':
@@ -664,7 +673,7 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
     method_manifest = root / f'{method}-workload.yaml'
     with method_manifest.open('x') as stream:
         yaml.safe_dump_all(documents, stream, sort_keys=False)
-    if method == 'proposed':
+    if sched == 'proposed':
         mode = 'mobility-aware'
         mutate = True
     else:
@@ -687,7 +696,7 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
     hpa_path = None
     if no_hpa:
         return config, config_path, hpa_path
-    if method == 'baseline' and comparison in ('full', 'scaling'):
+    if auto == 'baseline' and comparison in ('full', 'scaling'):
         external_metric_name = None
         external_average_value = None
         if comparison == 'scaling' or (comparison == 'full' and site_anchors):
@@ -699,8 +708,8 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
             external_metric_name = _baseline_cpu_metric_name(n_fixed)
             external_average_value = '1'
         hpa_path = _render_hpa(
-            'autoscaler/hpa-baseline.yaml', root / 'baseline-hpa.yaml',
-            app_name + '-baseline', app_name,
+            'autoscaler/hpa-baseline.yaml', root / f'{method}-hpa.yaml',
+            f'{app_name}-{method}', app_name,
             config['min_replicas'], max_replicas, config['scale_down_seconds'], staircase=staircase,
             scale_down_stabilization_seconds=scale_down_stabilization_seconds,
             scale_down_pods=scale_down_pods,
@@ -709,11 +718,11 @@ def _method_configs(root, method, slo_ms, max_replicas, debug=False, resource_we
             external_metric_name=external_metric_name,
             external_average_value=external_average_value,
         )
-    elif autoscaler == 'hpa' and (method == 'proposed' or comparison == 'placement'):
-        effective_factor = rt_target_factor if method == 'proposed' else 1.0
+    elif autoscaler == 'hpa' and (auto == 'proposed' or comparison == 'placement'):
+        effective_factor = rt_target_factor if auto == 'proposed' else 1.0
         # Joint suite design: rate-limit proposed only. Shared scale-down flags
         # can set identical limits when the proposed-only override is omitted.
-        proposed_period = proposed_scale_down_period_seconds if method == 'proposed' else None
+        proposed_period = proposed_scale_down_period_seconds if auto == 'proposed' else None
         hpa_path = _render_hpa(
             'autoscaler/hpa-proposed.yaml', root / f'{method}-hpa.yaml',
             f'{app_name}-{method}', app_name,

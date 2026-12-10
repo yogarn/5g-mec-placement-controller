@@ -26,6 +26,24 @@ FOUR_ARM_SPECS = (
     ('baseline-vertical', 'baseline', 'vertical'),
     ('proposed-vertical', 'proposed', 'vertical'),
 )
+CROSS_ARM_SPECS = (
+    ('cross-slo-hpa-local', 'cross-slo-hpa', 'local-only'),
+    ('cross-cpu-hpa-local', 'cross-cpu-hpa', 'local-only'),
+    ('cross-slo-hpa-vertical', 'cross-slo-hpa', 'vertical'),
+    ('cross-cpu-hpa-vertical', 'cross-cpu-hpa', 'vertical'),
+)
+
+
+def method_scheduler(method: str) -> str:
+    """Return 'proposed' (mobility scheduler/descheduler) or 'baseline' (default-scheduler)."""
+    return 'proposed' if method in ('proposed', 'cross-cpu-hpa') else 'baseline'
+
+
+def method_autoscaler(method: str) -> str:
+    """Return 'proposed' (SLO HPA) or 'baseline' (CPU HPA)."""
+    return 'proposed' if method in ('proposed', 'cross-slo-hpa') else 'baseline'
+
+
 # 'vertical' runs only the two offloading arms; used by the smoke profile because the local-only arms are
 # unaffected by offloader changes. Full runs always use 'all'.
 ARM_SELECTIONS = {
@@ -34,9 +52,17 @@ ARM_SELECTIONS = {
     'vertical': tuple(spec for spec in FOUR_ARM_SPECS if spec[2] == 'vertical'),
     # One arm per name; used by the demo profiles to show a single configuration live.
     **{spec[0]: (spec,) for spec in FOUR_ARM_SPECS},
+    # Cross combinations (independent scheduler vs autoscaler).
+    'cross': CROSS_ARM_SPECS,
+    'cross-local': tuple(spec for spec in CROSS_ARM_SPECS if spec[2] == 'local-only'),
+    'cross-vertical': tuple(spec for spec in CROSS_ARM_SPECS if spec[2] == 'vertical'),
+    **{spec[0]: (spec,) for spec in CROSS_ARM_SPECS},
 }
 UPF_PLACEMENT_QUERY = (
     'ue_request_upf_placement_window_attempts{job="ue-telemetry-placement",node=~"core-5g|gnb-2|gnb-3"} / 5'
+)
+UPF_PLACEMENT_AGE_QUERY = (
+    'time() - timestamp(ue_request_upf_placement_window_attempts{job="ue-telemetry-placement",node=~"core-5g|gnb-2|gnb-3"})'
 )
 MOBILITY9_SCHEDULE = '9:7:1:1,9:5:3:1,9:3:5:1,9:1:7:1,9:1:5:3,9:1:3:5,9:1:1:7'
 SCALER_BALANCED_SCHEDULE = '3:1:1:1,9:3:3:3,15:5:5:5,24:8:8:8,15:5:5:5,9:3:3:3,3:1:1:1'
@@ -49,10 +75,12 @@ SCALER_DEFAULT_MAX_REPLICAS = AUTOSCALER_CONFIG['max_replicas']
 SCALER_STAIRCASE_MAX_REPLICAS = AUTOSCALER_CONFIG['staircase_max_replicas']
 DEFAULT_CPU_HPA_TARGET = AUTOSCALER_CONFIG['cpu_hpa_target']
 DEFAULT_SLO_MS = AUTOSCALER_CONFIG['slo_ms']
-# Reference latency L0 = 0.8 x SLO: replicas double when p90 reaches 1.2 x SLO, ((RT-L0)/(SLO-L0) = 2).
+# Reference latency L0 = 0.4 x SLO = 60 ms. With the internal target at 0.8 x SLO = 120 ms,
+# replicas double when p90 reaches 180 ms ((RT-L0)/(target-L0) = 2).
 DEFAULT_LATENCY_FLOOR_FRACTION = AUTOSCALER_CONFIG['latency_floor_fraction']
 DEFAULT_LATENCY_FLOOR_MS = round(DEFAULT_LATENCY_FLOOR_FRACTION * DEFAULT_SLO_MS)
-DEFAULT_TC_MS = 10
+DEFAULT_TC_MS = 5
+DEFAULT_RT_TARGET_FACTOR = AUTOSCALER_CONFIG['rt_target_factor']
 DEFAULT_MIN_REPLICAS = AUTOSCALER_CONFIG['min_replicas']
 DEFAULT_DESCHEDULE_INTERVAL_S = 30
 DEFAULT_PHASE_SECONDS = 120
@@ -68,7 +96,7 @@ VERTICAL_JOINT_SCHEDULE = '3:1:1:1,8:1:6:1,14:1:12:1,20:1:18:1,24:1:22:1,12:1:5:
 VERTICAL_SMOKE_SCHEDULE = '3:1:1:1,6:4:1:1,3:1:1:1'
 # 24 UEs (the reserved subscribers); 9 fixed replicas give baseline-local 3:3:3 (saturating above ~16-17 UEs/site)
 # while proposed-local can concentrate up to 7 pods on the hot site (1:7:1 / 1:1:7).
-# Symmetric sweep: gnb-1 holds 1 UE throughout; hotspot builds on gnb-2 to 22 UEs and sweeps across to gnb-3 (22 UEs).
+# gnb-1 (the smallest node) is held at 1 UE while the hotspot builds on gnb-2 to 22 UEs and sweeps across to gnb-3 (22 UEs).
 VERTICAL_MOBILITY_SCHEDULE = '24:1:11:12,24:1:17:6,24:1:22:1,24:1:16:7,24:1:11:12,24:1:6:17,24:1:1:22'
 _VERTICAL_COMMON = {
     'config': 'experiments/campaign-vertical.yaml',
@@ -77,11 +105,8 @@ _VERTICAL_COMMON = {
     'phase_duration': 120.0,
     'rps_per_ue': 5.0,
     'slo_ms': 150.0,
-    'tc_ms': 10.0,
-    'pod_share_scoring': True,
+    'tc_ms': 5.0,
     'deschedule_interval': 30.0,
-    'locality_weight': 0.4,
-    'resource_weights': [0.5, 0.5],
     'prefer_close': True,
     'site_anchors': True,
 }
@@ -130,7 +155,7 @@ PROFILES = {
         'scale_down_period_seconds': 15,
         'phase_duration': 120.0,
         'rps_per_ue': 5.0,
-        'tc_ms': 10.0,
+        'tc_ms': 5.0,
     },
 }
 # Rerun of the scaling stage with gnb-1 on its local UPF (DNN mec.icn-2.testbed, NodePort on gnb1), so all three
@@ -146,7 +171,7 @@ PLACEMENT_PROMETHEUS_URL = 'http://placement-prometheus.placement.svc:9090'
 COMPARISON_NOTES = {
     'placement': 'Comparison A (placement): same latency-ratio autoscaler for both methods; isolates scheduler/descheduler placement.',
     'full': 'Comparison B (full system): default-scheduler + CPU HPA vs full proposed system (autoscaler + scheduler + descheduler); do not attribute results solely to placement.',
-    'scaling': 'Comparison C (scaling): default-scheduler + core-5g-only required affinity for both methods; native CPU HPA vs native latency HPA (targets recorded in hpa_targets).',
+    'scaling': 'Comparison C (scaling): default-scheduler + core-5g-only required affinity for both methods; native CPU HPA vs native SLO HPA (targets recorded in hpa_targets).',
 }
 
 
