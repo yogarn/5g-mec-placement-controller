@@ -1,4 +1,4 @@
-# Shell helpers for running one method by hand (see "Applying a method by hand" in the main README).
+# Shell helpers for running one method by hand (see "Applying a method by hand" in experiments/README.md).
 # Source it at the top of every code block, in bash, on the core node:
 #
 #   source "$MEC_REPO/deploy/final/env.sh"
@@ -55,7 +55,7 @@ core_pool() {   # core_pool <replicas> <accepted core_ready_endpoints regex>   e
 
 # ---------------------------------------------------------------- workload
 arm_delete() {   # remove the previous arm (HPAs, managed Deployment, Service, anchors)
-  kubectl -n $NS delete hpa/$APP-baseline hpa/$APP-proposed deployment/$APP service/$APP \
+  kubectl -n $NS delete hpa/$APP-baseline hpa/$APP-proposed hpa/$APP-cross-slo-hpa hpa/$APP-cross-cpu-hpa deployment/$APP service/$APP \
     deployment/$APP-anchor-gnb-1 deployment/$APP-anchor-gnb-2 deployment/$APP-anchor-gnb-3 \
     --ignore-not-found=true --cascade=foreground --wait=true --timeout=180s
   kubectl -n $NS wait --for=delete pod -l app=$APP --timeout=180s 2>/dev/null || true
@@ -87,7 +87,7 @@ wait_metric() {   # wait_metric <external metric name>
 }
 
 # ---------------------------------------------------------------- UE host
-ue_run() {   # ue_run <scenario>/<arm>   e.g.  ue_run mobility/baseline-local   (blocks for the whole schedule)
+ue_run() {   # ue_run <scenario>/<arm>   e.g.  ue_run mobility/default-scheduler-local   (blocks for the whole schedule)
   local sc="${1%/*}" arm="${1##*/}" src="deploy/final/$1/ue-payload.json" port
   [ -f "$src" ] || { echo "no such payload: $src" >&2; return 1; }
   export CAMP="manual_${sc}_$(date -u +%Y%m%dT%H%M%SZ)"

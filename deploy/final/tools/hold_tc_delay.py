@@ -4,9 +4,9 @@ TrafficDelay keeps the names of the IFB devices it creates in memory, so the del
 started and removed by the same process. Run from the project root on core, in its own terminal:
 
     export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
-    .venv/bin/python deploy/final/tools/hold_tc_delay.py 10
+    .venv/bin/python deploy/final/tools/hold_tc_delay.py 5
 
-It installs the same filters the campaign installs for --tc-ms 10 (TCP port 5000 to/from the
+It installs the same filters the campaign installs for --tc-ms 5 (TCP port 5000 to/from the
 Calico pool mec-campaign-reserved), re-checks them every 10 s like the campaign does during traffic,
 and removes them on Ctrl-C or SIGTERM.
 """
@@ -19,7 +19,7 @@ from utils.traffic_control import TrafficDelay  # noqa: E402
 
 
 def main():
-    delay_ms = float(sys.argv[1]) if len(sys.argv) > 1 else 10.0
+    delay_ms = float(sys.argv[1]) if len(sys.argv) > 1 else 5.0
     stop = threading.Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: stop.set())
