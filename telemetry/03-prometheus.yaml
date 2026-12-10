@@ -152,7 +152,7 @@ data:
       # Cardinality filter keeps only workload container CPU/RAM series in namespace="services"
       # and drops empty (pod-cgroup aggregate) and pause ("POD") containers to avoid double-counting.
       - job_name: 'kubelet-cadvisor'
-        scrape_interval: 5s
+        scrape_interval: 15s
         scrape_timeout: 4s
         scheme: https
         tls_config:

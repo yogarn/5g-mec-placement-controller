@@ -4,17 +4,6 @@ from pathlib import Path
 import math
 import yaml
 
-DEFAULT_RESOURCE_WEIGHTS = {'cpu': .5, 'memory': .5}
-
-
-def validate_resource_weights(weights):
-    if (not isinstance(weights, dict) or set(weights) != set(DEFAULT_RESOURCE_WEIGHTS) or
-            any(isinstance(v, bool) or not isinstance(v, (int, float)) or
-                not math.isfinite(v) or v < 0 for v in weights.values()) or
-            not math.isclose(sum(weights.values()), 1.0, rel_tol=0, abs_tol=1e-9)):
-        raise ValueError('resource_weights must contain nonnegative finite cpu and memory weights summing to 1')
-    return {key: float(value) for key, value in weights.items()}
-
 
 @dataclass(frozen=True)
 class Settings:
@@ -29,15 +18,17 @@ class Settings:
     mode: str
     mutate: bool
     eligible_nodes: tuple[str, ...]
+    core_nodes: tuple[str, ...]
     cpu_utilization_query: str | None
     mobility_query: str | None
+    mobility_age_query: str | None
     cpu_saturation: float
-    locality_weight: float
+    q_min: float
+    min_improvement: float
+    telemetry_max_age_seconds: float
     cooldown_seconds: float
     max_metric_age_seconds: float
     scale_down_seconds: float
-    resource_weights: dict[str, float]
-    zero_locality_nodes: tuple[str, ...]
     deschedule_interval_seconds: float
     scheduler_name: str = 'mec-placement-scheduler'
     scheduler_interval_seconds: float = 1.0
@@ -51,10 +42,12 @@ def load_settings(path: str, *, allow_zero_min_replicas: bool = False) -> Settin
         raise ValueError('configuration must be a mapping')
     allowed = {'manifest', 'namespace', 'prometheus_url', 'latency_query', 'slo_seconds',
                'min_replicas', 'max_replicas', 'interval_seconds', 'mode', 'mutate',
-               'eligible_nodes', 'cpu_utilization_query', 'mobility_query', 'cpu_saturation',
-               'locality_weight', 'pod_share_scoring', 'prefer_close', 'cooldown_seconds', 'max_metric_age_seconds',
-               'scale_down_seconds', 'resource_weights', 'zero_locality_nodes',
-               'deschedule_interval_seconds', 'scheduler_name', 'scheduler_interval_seconds'}
+               'eligible_nodes', 'core_nodes', 'cpu_utilization_query', 'mobility_query',
+               'mobility_age_query', 'cpu_saturation', 'q_min', 'min_improvement',
+               'telemetry_max_age_seconds',
+               'prefer_close', 'cooldown_seconds', 'max_metric_age_seconds',
+               'scale_down_seconds', 'deschedule_interval_seconds',
+               'scheduler_name', 'scheduler_interval_seconds'}
     if set(data) - allowed:
         raise ValueError(f'unknown configuration keys: {sorted(set(data) - allowed)}')
     for key in ('manifest', 'prometheus_url', 'latency_query', 'slo_seconds', 'min_replicas', 'max_replicas', 'mode'):
@@ -78,22 +71,22 @@ def load_settings(path: str, *, allow_zero_min_replicas: bool = False) -> Settin
     nodes = data.get('eligible_nodes', [])
     if not isinstance(nodes, list) or any(not isinstance(n, str) or not n for n in nodes) or len(set(nodes)) != len(nodes):
         raise ValueError('eligible_nodes must be a list of unique node names')
-    zero_locality_nodes = data.get('zero_locality_nodes', [])
-    if (not isinstance(zero_locality_nodes, list) or
-            any(not isinstance(n, str) or not n.strip() for n in zero_locality_nodes) or
-            len(set(zero_locality_nodes)) != len(zero_locality_nodes) or
-            not set(zero_locality_nodes).issubset(nodes)):
-        raise ValueError('zero_locality_nodes must be a unique subset of eligible_nodes')
-    if nodes and len(zero_locality_nodes) == len(nodes):
-        raise ValueError('at least one eligible node must require locality telemetry')
-    resource_weights = validate_resource_weights(data.get('resource_weights', DEFAULT_RESOURCE_WEIGHTS))
+    core_nodes = data.get('core_nodes', [])
+    if (not isinstance(core_nodes, list) or
+            any(not isinstance(n, str) or not n.strip() for n in core_nodes) or
+            len(set(core_nodes)) != len(core_nodes)):
+        raise ValueError('core_nodes must be a list of unique node names')
+    if nodes and set(nodes).issubset(core_nodes):
+        raise ValueError('at least one eligible node must be a non-core AN node')
     if mode == 'mobility-aware':
-        if not nodes or any(not isinstance(data.get(k), str) or not data[k].strip() for k in ('cpu_utilization_query', 'mobility_query')):
-            raise ValueError('mobility-aware mode requires eligible_nodes, cpu_utilization_query and mobility_query')
+        if not nodes or any(not isinstance(data.get(k), str) or not data[k].strip() for k in ('cpu_utilization_query', 'mobility_query', 'mobility_age_query')):
+            raise ValueError('mobility-aware mode requires eligible_nodes, cpu_utilization_query, mobility_query and mobility_age_query')
 
-    def number(key, default, low, high=None):
+    def number(key, default, low, high=None, *, inclusive_low=False):
         value = data.get(key, default)
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= low or (high is not None and value > high):
+        if (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
+                or (value < low if inclusive_low else value <= low)
+                or (high is not None and value > high)):
             raise ValueError(f'invalid {key}')
         return float(value)
 
@@ -103,21 +96,23 @@ def load_settings(path: str, *, allow_zero_min_replicas: bool = False) -> Settin
     manifest = Path(data['manifest']).expanduser()
     if not manifest.is_absolute():
         manifest = config_path.parent / manifest
-    locality_weight = data.get('locality_weight', .4)
-    if isinstance(locality_weight, bool) or not isinstance(locality_weight, (int, float)) or not math.isfinite(locality_weight) or not 0 <= locality_weight <= 1:
-        raise ValueError('invalid locality_weight')
     scheduler_name = data.get('scheduler_name', 'mec-placement-scheduler')
     if not isinstance(scheduler_name, str) or not scheduler_name.strip():
         raise ValueError('scheduler_name must be a nonempty string')
     return Settings(manifest, namespace, data['prometheus_url'].rstrip('/'), data['latency_query'],
                     number('slo_seconds', None, 0), data['min_replicas'], data['max_replicas'],
-                    number('interval_seconds', 15, 0), mode, data.get('mutate', False), tuple(nodes),
+                    number('interval_seconds', 15, 0), mode, data.get('mutate', False),
+                    tuple(nodes), tuple(core_nodes),
                     data.get('cpu_utilization_query'), data.get('mobility_query'),
-                    number('cpu_saturation', .8, 0, 1), float(locality_weight),
+                    data.get('mobility_age_query'),
+                    number('cpu_saturation', .8, 0, 1),
+                    number('q_min', 1.0, 0, inclusive_low=True),
+                    number('min_improvement', 0.05, 0, inclusive_low=True),
+                    number('telemetry_max_age_seconds', 15.0, 0),
                     number('cooldown_seconds', 120, 0),
                     number('max_metric_age_seconds', 30, 0),
-                    number('scale_down_seconds', 300, 0), resource_weights,
-                    tuple(zero_locality_nodes), number('deschedule_interval_seconds', 30, 0),
+                    number('scale_down_seconds', 300, 0),
+                    number('deschedule_interval_seconds', 30, 0),
                     scheduler_name.strip(), number('scheduler_interval_seconds', 1.0, 0))
 
 

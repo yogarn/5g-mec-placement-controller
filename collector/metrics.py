@@ -4,6 +4,9 @@ import math
 
 from collector.config import VALID_SITES
 
+# Failed attempts count as the 10 s request timeout in the attempt p90 (the failure penalty).
+FAILURE_PENALTY_SECONDS = 10.0
+
 
 def render_placement_metrics(recent: list[tuple], settings: dict) -> str:
     """Render lightweight per-gNB and per-UPF attempt counts for /metrics/placement."""
@@ -67,7 +70,9 @@ def render_metrics(samples: list[tuple], *, ingested: int, rejected: int, overfl
     if successes:
         lines.append(f'ue_request_duration_p90_seconds {successes[math.ceil(0.9 * len(successes)) - 1]}')
     if samples:
-        durations = sorted(row[1] for row in samples)
+        # A failed attempt counts as the failure penalty (the request timeout), not its measured duration:
+        # a fast failure (for example HTTP 503) must raise p90 instead of lowering it.
+        durations = sorted(row[1] if row[2] else FAILURE_PENALTY_SECONDS for row in samples)
         lines.append(f'ue_request_attempt_duration_p90_seconds {durations[math.ceil(0.9 * len(durations)) - 1]}')
     counts = Counter(row[3] for row in samples)
     for node in settings['gnb_nodes'].values():
