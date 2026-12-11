@@ -1,0 +1,16 @@
+{
+  "tag": "tc5_f80_L60",
+  "l0_ms": 60,
+  "attempt": 1,
+  "start_utc": "2026-12-10T01:27:21Z",
+  "end_utc": "2026-12-10T01:59:17Z",
+  "git_head": "1d1a24693cde99b5f719b12531adf887aef4f2da",
+  "collector_image_digest": "10.34.211.140:30500/ue-telemetry-collector@sha256:2ced1236fed53cfaa6fb56cf9a1b7e8ed0a0dfa4b21d80d72f66f6b03577ac6c",
+  "workload_image_digest": "10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269",
+  "cmdline": "bash /home/member/skripsi_yoga/5g-mec-controller/experiments/run.sh phase_a_tc5_f80_L60_a1_20261210T012721Z --profile scaling-staircase-local --tc-ms 5 --slo-ms 150 --rt-target-factor 0.8 --latency-floor-ms 60",
+  "log_file": "results/phase_a_rep2_20261210/logs/tc5_f80_L60_attempt1_20261210T012721Z.log",
+  "verify_scaling_paths_rc": 0,
+  "tc_clean_after": true,
+  "top_nodes_before": "results/phase_a_rep2_20261210/env/top_nodes_tc5_f80_L60_before.txt",
+  "top_nodes_after": "results/phase_a_rep2_20261210/env/top_nodes_tc5_f80_L60_after.txt"
+}
