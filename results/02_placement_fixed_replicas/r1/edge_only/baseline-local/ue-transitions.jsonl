@@ -1,0 +1,112 @@
+{"event": "ue_transition_start", "ue_index": 0, "phase": "phase_01", "start_time": 1796892922.9018455, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 1, "phase": "phase_01", "start_time": 1796892922.9019134, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 2, "phase": "phase_01", "start_time": 1796892922.9019468, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 3, "phase": "phase_01", "start_time": 1796892922.9019704, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 4, "phase": "phase_01", "start_time": 1796892922.9019904, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 5, "phase": "phase_01", "start_time": 1796892922.9020076, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 6, "phase": "phase_01", "start_time": 1796892922.902026, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 7, "phase": "phase_01", "start_time": 1796892922.902042, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 8, "phase": "phase_01", "start_time": 1796892922.9020567, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 9, "phase": "phase_01", "start_time": 1796892922.9020715, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 10, "phase": "phase_01", "start_time": 1796892922.9020875, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 11, "phase": "phase_01", "start_time": 1796892922.902104, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 12, "phase": "phase_01", "start_time": 1796892922.9021196, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 13, "phase": "phase_01", "start_time": 1796892922.9021356, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 14, "phase": "phase_01", "start_time": 1796892922.9021518, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 15, "phase": "phase_01", "start_time": 1796892922.902167, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 16, "phase": "phase_01", "start_time": 1796892922.9021823, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 17, "phase": "phase_01", "start_time": 1796892922.902198, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 18, "phase": "phase_01", "start_time": 1796892922.9022133, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 19, "phase": "phase_01", "start_time": 1796892922.9022279, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 20, "phase": "phase_01", "start_time": 1796892922.902243, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 21, "phase": "phase_01", "start_time": 1796892922.9022577, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 22, "phase": "phase_01", "start_time": 1796892922.9022727, "previous_site": null}
+{"event": "ue_transition_start", "ue_index": 23, "phase": "phase_01", "start_time": 1796892922.9022872, "previous_site": null}
+{"event": "ue_transition_end", "ue_index": 0, "end_time": 1796892923.6387289, "phase": "phase_01", "site": 0, "source_address": "172.16.50.251", "interface": "uesimtun0"}
+{"event": "ue_transition_end", "ue_index": 1, "end_time": 1796892924.3743887, "phase": "phase_01", "site": 1, "source_address": "10.63.1.102", "interface": "uesimtun1"}
+{"event": "ue_transition_end", "ue_index": 2, "end_time": 1796892925.1146488, "phase": "phase_01", "site": 1, "source_address": "10.63.1.103", "interface": "uesimtun2"}
+{"event": "ue_transition_end", "ue_index": 3, "end_time": 1796892925.8511238, "phase": "phase_01", "site": 1, "source_address": "10.63.1.104", "interface": "uesimtun3"}
+{"event": "ue_transition_end", "ue_index": 4, "end_time": 1796892926.5905497, "phase": "phase_01", "site": 1, "source_address": "10.63.1.105", "interface": "uesimtun4"}
+{"event": "ue_transition_end", "ue_index": 5, "end_time": 1796892927.3320382, "phase": "phase_01", "site": 1, "source_address": "10.63.1.106", "interface": "uesimtun5"}
+{"event": "ue_transition_end", "ue_index": 6, "end_time": 1796892928.0691524, "phase": "phase_01", "site": 1, "source_address": "10.63.1.107", "interface": "uesimtun6"}
+{"event": "ue_transition_end", "ue_index": 7, "end_time": 1796892928.806422, "phase": "phase_01", "site": 1, "source_address": "10.63.1.108", "interface": "uesimtun7"}
+{"event": "ue_transition_end", "ue_index": 8, "end_time": 1796892929.5429413, "phase": "phase_01", "site": 1, "source_address": "10.63.1.109", "interface": "uesimtun8"}
+{"event": "ue_transition_end", "ue_index": 9, "end_time": 1796892930.2813084, "phase": "phase_01", "site": 1, "source_address": "10.63.1.110", "interface": "uesimtun9"}
+{"event": "ue_transition_end", "ue_index": 10, "end_time": 1796892931.019142, "phase": "phase_01", "site": 1, "source_address": "10.63.1.111", "interface": "uesimtun10"}
+{"event": "ue_transition_end", "ue_index": 11, "end_time": 1796892931.7612298, "phase": "phase_01", "site": 1, "source_address": "10.63.1.112", "interface": "uesimtun11"}
+{"event": "ue_transition_end", "ue_index": 12, "end_time": 1796892932.4983537, "phase": "phase_01", "site": 2, "source_address": "10.64.1.113", "interface": "uesimtun12"}
+{"event": "ue_transition_end", "ue_index": 13, "end_time": 1796892933.2370763, "phase": "phase_01", "site": 2, "source_address": "10.64.1.114", "interface": "uesimtun13"}
+{"event": "ue_transition_end", "ue_index": 14, "end_time": 1796892933.9755979, "phase": "phase_01", "site": 2, "source_address": "10.64.1.115", "interface": "uesimtun14"}
+{"event": "ue_transition_end", "ue_index": 15, "end_time": 1796892934.7134082, "phase": "phase_01", "site": 2, "source_address": "10.64.1.116", "interface": "uesimtun15"}
+{"event": "ue_transition_end", "ue_index": 16, "end_time": 1796892935.4525485, "phase": "phase_01", "site": 2, "source_address": "10.64.1.117", "interface": "uesimtun16"}
+{"event": "ue_transition_end", "ue_index": 17, "end_time": 1796892936.1928313, "phase": "phase_01", "site": 2, "source_address": "10.64.1.118", "interface": "uesimtun17"}
+{"event": "ue_transition_end", "ue_index": 18, "end_time": 1796892936.933085, "phase": "phase_01", "site": 2, "source_address": "10.64.1.119", "interface": "uesimtun18"}
+{"event": "ue_transition_end", "ue_index": 19, "end_time": 1796892937.6725209, "phase": "phase_01", "site": 2, "source_address": "10.64.1.120", "interface": "uesimtun19"}
+{"event": "ue_transition_end", "ue_index": 20, "end_time": 1796892938.410298, "phase": "phase_01", "site": 2, "source_address": "10.64.1.121", "interface": "uesimtun20"}
+{"event": "ue_transition_end", "ue_index": 21, "end_time": 1796892939.1496997, "phase": "phase_01", "site": 2, "source_address": "10.64.1.122", "interface": "uesimtun21"}
+{"event": "ue_transition_end", "ue_index": 22, "end_time": 1796892939.894717, "phase": "phase_01", "site": 2, "source_address": "10.64.1.123", "interface": "uesimtun22"}
+{"event": "ue_transition_end", "ue_index": 23, "end_time": 1796892940.6382427, "phase": "phase_01", "site": 2, "source_address": "10.64.1.124", "interface": "uesimtun23"}
+{"event": "ue_transition_start", "ue_index": 18, "phase": "phase_02", "start_time": 1796893060.641523, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 19, "phase": "phase_02", "start_time": 1796893060.6843762, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 20, "phase": "phase_02", "start_time": 1796893060.7076108, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 21, "phase": "phase_02", "start_time": 1796893060.7422047, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 22, "phase": "phase_02", "start_time": 1796893060.7760258, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 23, "phase": "phase_02", "start_time": 1796893060.8021867, "previous_site": 2}
+{"event": "ue_transition_end", "ue_index": 18, "end_time": 1796893061.5685906, "phase": "phase_02", "site": 1, "source_address": "10.63.1.119", "interface": "uesimtun18"}
+{"event": "ue_transition_end", "ue_index": 19, "end_time": 1796893062.3327942, "phase": "phase_02", "site": 1, "source_address": "10.63.1.120", "interface": "uesimtun19"}
+{"event": "ue_transition_end", "ue_index": 20, "end_time": 1796893065.511316, "phase": "phase_02", "site": 1, "source_address": "10.63.1.121", "interface": "uesimtun20"}
+{"event": "ue_transition_end", "ue_index": 21, "end_time": 1796893066.2833042, "phase": "phase_02", "site": 1, "source_address": "10.63.1.122", "interface": "uesimtun21"}
+{"event": "ue_transition_end", "ue_index": 22, "end_time": 1796893067.0418072, "phase": "phase_02", "site": 1, "source_address": "10.63.1.123", "interface": "uesimtun22"}
+{"event": "ue_transition_end", "ue_index": 23, "end_time": 1796893067.8019135, "phase": "phase_02", "site": 1, "source_address": "10.63.1.124", "interface": "uesimtun23"}
+{"event": "ue_transition_start", "ue_index": 13, "phase": "phase_03", "start_time": 1796893180.6415496, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 14, "phase": "phase_03", "start_time": 1796893180.6885736, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 15, "phase": "phase_03", "start_time": 1796893180.7134864, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 16, "phase": "phase_03", "start_time": 1796893180.735821, "previous_site": 2}
+{"event": "ue_transition_start", "ue_index": 17, "phase": "phase_03", "start_time": 1796893180.7537813, "previous_site": 2}
+{"event": "ue_transition_end", "ue_index": 13, "end_time": 1796893181.5205224, "phase": "phase_03", "site": 1, "source_address": "10.63.1.114", "interface": "uesimtun13"}
+{"event": "ue_transition_end", "ue_index": 14, "end_time": 1796893182.2849436, "phase": "phase_03", "site": 1, "source_address": "10.63.1.115", "interface": "uesimtun14"}
+{"event": "ue_transition_end", "ue_index": 15, "end_time": 1796893183.044828, "phase": "phase_03", "site": 1, "source_address": "10.63.1.116", "interface": "uesimtun15"}
+{"event": "ue_transition_end", "ue_index": 16, "end_time": 1796893183.8083766, "phase": "phase_03", "site": 1, "source_address": "10.63.1.117", "interface": "uesimtun16"}
+{"event": "ue_transition_end", "ue_index": 17, "end_time": 1796893184.5718331, "phase": "phase_03", "site": 1, "source_address": "10.63.1.118", "interface": "uesimtun17"}
+{"event": "ue_transition_start", "ue_index": 18, "phase": "phase_04", "start_time": 1796893300.6415143, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 19, "phase": "phase_04", "start_time": 1796893300.8716912, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 20, "phase": "phase_04", "start_time": 1796893300.901788, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 21, "phase": "phase_04", "start_time": 1796893300.9204555, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 22, "phase": "phase_04", "start_time": 1796893300.9694784, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 23, "phase": "phase_04", "start_time": 1796893301.0028791, "previous_site": 1}
+{"event": "ue_transition_end", "ue_index": 18, "end_time": 1796893301.8103995, "phase": "phase_04", "site": 2, "source_address": "10.64.1.119", "interface": "uesimtun18"}
+{"event": "ue_transition_end", "ue_index": 19, "end_time": 1796893302.5703611, "phase": "phase_04", "site": 2, "source_address": "10.64.1.120", "interface": "uesimtun19"}
+{"event": "ue_transition_end", "ue_index": 20, "end_time": 1796893303.3336802, "phase": "phase_04", "site": 2, "source_address": "10.64.1.121", "interface": "uesimtun20"}
+{"event": "ue_transition_end", "ue_index": 21, "end_time": 1796893304.0978003, "phase": "phase_04", "site": 2, "source_address": "10.64.1.122", "interface": "uesimtun21"}
+{"event": "ue_transition_end", "ue_index": 22, "end_time": 1796893304.8630884, "phase": "phase_04", "site": 2, "source_address": "10.64.1.123", "interface": "uesimtun22"}
+{"event": "ue_transition_end", "ue_index": 23, "end_time": 1796893305.6206553, "phase": "phase_04", "site": 2, "source_address": "10.64.1.124", "interface": "uesimtun23"}
+{"event": "ue_transition_start", "ue_index": 13, "phase": "phase_05", "start_time": 1796893420.64157, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 14, "phase": "phase_05", "start_time": 1796893420.6841807, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 15, "phase": "phase_05", "start_time": 1796893420.6845567, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 16, "phase": "phase_05", "start_time": 1796893420.7096615, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 17, "phase": "phase_05", "start_time": 1796893420.7400544, "previous_site": 1}
+{"event": "ue_transition_end", "ue_index": 13, "end_time": 1796893421.545511, "phase": "phase_05", "site": 2, "source_address": "10.64.1.114", "interface": "uesimtun13"}
+{"event": "ue_transition_end", "ue_index": 14, "end_time": 1796893422.3103912, "phase": "phase_05", "site": 2, "source_address": "10.64.1.115", "interface": "uesimtun14"}
+{"event": "ue_transition_end", "ue_index": 15, "end_time": 1796893423.0722015, "phase": "phase_05", "site": 2, "source_address": "10.64.1.116", "interface": "uesimtun15"}
+{"event": "ue_transition_end", "ue_index": 16, "end_time": 1796893423.839725, "phase": "phase_05", "site": 2, "source_address": "10.64.1.117", "interface": "uesimtun16"}
+{"event": "ue_transition_end", "ue_index": 17, "end_time": 1796893424.5973954, "phase": "phase_05", "site": 2, "source_address": "10.64.1.118", "interface": "uesimtun17"}
+{"event": "ue_transition_start", "ue_index": 7, "phase": "phase_06", "start_time": 1796893540.6415527, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 8, "phase": "phase_06", "start_time": 1796893540.6506548, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 9, "phase": "phase_06", "start_time": 1796893540.684073, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 10, "phase": "phase_06", "start_time": 1796893540.6924708, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 11, "phase": "phase_06", "start_time": 1796893540.7408404, "previous_site": 1}
+{"event": "ue_transition_end", "ue_index": 7, "end_time": 1796893541.5215294, "phase": "phase_06", "site": 2, "source_address": "10.64.1.108", "interface": "uesimtun7"}
+{"event": "ue_transition_end", "ue_index": 8, "end_time": 1796893542.2876043, "phase": "phase_06", "site": 2, "source_address": "10.64.1.109", "interface": "uesimtun8"}
+{"event": "ue_transition_end", "ue_index": 9, "end_time": 1796893543.0518684, "phase": "phase_06", "site": 2, "source_address": "10.64.1.110", "interface": "uesimtun9"}
+{"event": "ue_transition_end", "ue_index": 10, "end_time": 1796893543.8177652, "phase": "phase_06", "site": 2, "source_address": "10.64.1.111", "interface": "uesimtun10"}
+{"event": "ue_transition_end", "ue_index": 11, "end_time": 1796893544.5892174, "phase": "phase_06", "site": 2, "source_address": "10.64.1.112", "interface": "uesimtun11"}
+{"event": "ue_transition_start", "ue_index": 2, "phase": "phase_07", "start_time": 1796893660.6415696, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 3, "phase": "phase_07", "start_time": 1796893660.652537, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 4, "phase": "phase_07", "start_time": 1796893660.652774, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 5, "phase": "phase_07", "start_time": 1796893660.6778321, "previous_site": 1}
+{"event": "ue_transition_start", "ue_index": 6, "phase": "phase_07", "start_time": 1796893660.7234464, "previous_site": 1}
+{"event": "ue_transition_end", "ue_index": 2, "end_time": 1796893661.4963138, "phase": "phase_07", "site": 2, "source_address": "10.64.1.103", "interface": "uesimtun2"}
+{"event": "ue_transition_end", "ue_index": 3, "end_time": 1796893662.2567818, "phase": "phase_07", "site": 2, "source_address": "10.64.1.104", "interface": "uesimtun3"}
+{"event": "ue_transition_end", "ue_index": 4, "end_time": 1796893663.0289805, "phase": "phase_07", "site": 2, "source_address": "10.64.1.105", "interface": "uesimtun4"}
+{"event": "ue_transition_end", "ue_index": 5, "end_time": 1796893663.788245, "phase": "phase_07", "site": 2, "source_address": "10.64.1.106", "interface": "uesimtun5"}
+{"event": "ue_transition_end", "ue_index": 6, "end_time": 1796893664.5556085, "phase": "phase_07", "site": 2, "source_address": "10.64.1.107", "interface": "uesimtun6"}

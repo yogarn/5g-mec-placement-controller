@@ -1,0 +1,8 @@
+arm,phase_index,phase,workload_ue,gnb1_ues,gnb2_ues,gnb3_ues,duration_s,rps_per_ue,scheduled,started,completed,missed,request_coverage,attempts,successes,errors,timeouts,slo_met,p90_ms,slo_violation_rate,slo_violation_denominator,slo_attainment_scheduled,slo_violation_rate_scheduled,slo_attainment_scheduled_denominator,error_rate,local_served_requests,core_served_requests,unidentified_backend_successes,core_served_pct,core_share_denominator
+proposed-local,1,phase_01,24,1,11,12,120.0,5.0,14400,14394,14394,6,0.999583,14394,14394,0,0,14391,67.465,0.000208,attempts,0.999375,0.000625,scheduled,0.0,14394,0,0,0.0,successes
+proposed-local,2,phase_02,24,1,17,6,120.0,5.0,14400,14248,14248,152,0.989444,14248,14248,0,0,14248,60.499,0.0,attempts,0.989444,0.010556,scheduled,0.0,14248,0,0,0.0,successes
+proposed-local,3,phase_03,24,1,22,1,120.0,5.0,14400,14334,14334,66,0.995417,14334,14334,0,0,14334,52.033,0.0,attempts,0.995417,0.004583,scheduled,0.0,14334,0,0,0.0,successes
+proposed-local,4,phase_04,24,1,16,7,120.0,5.0,14400,14307,14307,93,0.993542,14307,14307,0,0,14307,60.526,0.0,attempts,0.993542,0.006458,scheduled,0.0,14307,0,0,0.0,successes
+proposed-local,5,phase_05,24,1,11,12,120.0,5.0,14400,14286,14286,114,0.992083,14286,14286,0,0,14286,63.012,0.0,attempts,0.992083,0.007917,scheduled,0.0,14286,0,0,0.0,successes
+proposed-local,6,phase_06,24,1,6,17,120.0,5.0,14400,14335,14335,65,0.995486,14335,14335,0,0,14335,61.503,0.0,attempts,0.995486,0.004514,scheduled,0.0,14335,0,0,0.0,successes
+proposed-local,7,phase_07,24,1,1,22,120.0,5.0,14400,14331,14331,69,0.995208,14331,14331,0,0,14331,51.845,0.0,attempts,0.995208,0.004792,scheduled,0.0,14331,0,0,0.0,successes
