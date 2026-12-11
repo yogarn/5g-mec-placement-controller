@@ -1,0 +1,181 @@
+active_total_replica_bounds: null
+active_total_replica_bounds_by_arm:
+  proposed-local:
+    max: 9
+    min: 9
+analysis_windows:
+  late_phase_seconds: 60
+  steady_state_assumed: false
+  whole_phase: true
+application_ingress_ips: &id001
+  gnb-1: 10.34.211.157
+  gnb-2: 10.34.211.196
+  gnb-3: 10.34.210.3
+application_ingress_nodes: &id002
+  gnb-1: gnb1
+  gnb-2: gnb-2
+  gnb-3: gnb-3
+arm_budgets:
+  proposed-local:
+    core_backend_replicas: 0
+    core_counts_toward_budget: true
+    dynamic_max_replicas: 6
+    dynamic_min_replicas: 6
+    edge_anchor_replicas: 3
+    edge_max_replicas: 9
+    edge_min_replicas: 9
+    fixed_replicas: 3
+    initial_dynamic_replicas: 6
+    initial_edge_replicas: 9
+    initial_total_replicas: 9
+    max_replicas: 9
+    min_replicas: 9
+arms: proposed-local
+asymmetric_latency: false
+attribution_note: Fixed-replica placement comparison with HPA disabled in both arms.
+autoscaler: none
+bounded_hpa_behavior: false
+budget_flag_semantics: --min-replicas/--max-replicas represent the vertical-arm total
+  budget (including core_backend_replicas); local-only removes Core fallback from
+  the starting minimum and retains the same total ceiling.
+comparison: placement
+core_backend_replicas: 3
+core_backend_replicas_by_arm:
+  proposed-local: 0
+core_counts_toward_budget: true
+cpu_hpa_target: null
+debug: false
+deschedule_interval_seconds: 30.0
+deschedule_min_score_improvement: 0.1
+effective_rt_metric_target_ms: null
+eligible_nodes: &id003
+- gnb1
+- gnb-2
+- gnb-3
+eligible_nodes_by_arm: &id004
+  proposed-local:
+  - gnb1
+  - gnb-2
+  - gnb-3
+envoy_site_ports:
+  gnb-1: 31801
+  gnb-2: 31802
+  gnb-3: 31803
+final_hold_seconds: 0
+fixed_replicas: 9
+hpa_behavior_profile: disabled
+hpa_managed_bounds_by_arm: null
+hpa_scale_down: null
+hpa_targets: null
+http_threads: 5
+image: /home/member/skripsi_yoga/5g-mec-controller/apps/pedestrian-detection/images
+initial_replicas: null
+initial_replicas_by_arm:
+  proposed-local: 9
+internal_rt_target_ms: 150
+inventory: /home/member/skripsi_yoga/5g-mec-controller/.private/ue-paper-24/inventory.yaml
+latency_floor_ms: 0
+latency_floor_source: null
+latency_scaling_formula: null
+long_run: false
+managed_replica_bounds:
+  max: 3
+  min: 3
+max_replicas: 9
+method_order: &id005
+- baseline
+- proposed
+method_order_requested: baseline-first
+min_replicas: 9
+mobility_direction: forward
+no_hpa: true
+node_restriction: null
+nr_ue: /home/member/5g-ai-edge/ueransim/build/nr-ue
+offloader_token_file: /home/member/.config/5g-mec/ue-telemetry-token
+offloader_url: http://127.0.0.1:18086
+pacing:
+  rps_per_ue: 5.0
+phase_duration: 120.0
+phase_durations_s:
+- 120.0
+- 120.0
+- 120.0
+- 120.0
+- 120.0
+- 120.0
+- 120.0
+phase_transition: continuous
+placement_demand_source: upf
+placement_engine: go
+prefer_close: true
+prefer_close_routing_only: false
+provenance:
+  application_ingress_ips: *id001
+  application_ingress_nodes: *id002
+  core_git:
+    dirty: true
+    revision: d0a6d90af321b28554a9bab7e4276b1f094cf83f
+  eligible_nodes: *id003
+  eligible_nodes_by_arm: *id004
+  kube_proxy_mode: iptables
+  kubernetes_server_version: v1.35.4+k3s1
+  method_order: *id005
+  placement_demand_source: upf
+  radio_only_nodes: &id006 []
+  site_anchors: true
+  ue_git:
+    dirty: false
+    revision: d0a6d90af321b28554a9bab7e4276b1f094cf83f
+  workload_image: 10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269
+  workload_image_digest: sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269
+radio_only_gnb1: false
+radio_only_nodes: *id006
+replica_bounds:
+  max: 9
+  min: 9
+reporting_slo_ms: 150.0
+resource_measurement:
+  freshness_seconds: 25
+  metrics_server_hpa_unchanged: true
+  rate_window_seconds: 60
+  scrape_interval_seconds: 15
+  source: prometheus-cadvisor
+response_contract: detection
+response_log_schema_version: 1
+rps_per_ue: 5.0
+rt_hpa_target_value: null
+rt_metric_name: null
+rt_metric_unit: null
+rt_target_factor: 1.0
+scenario: mobility9
+schedule: 24:1:11:12,24:1:17:6,24:1:22:1,24:1:16:7,24:1:11:12,24:1:6:17,24:1:1:22
+site_anchor_nodes:
+  gnb-1: gnb1
+  gnb-2: gnb-2
+  gnb-3: gnb-3
+site_anchors: true
+site_node_ips: *id001
+slo_ms: 150.0
+staircase: false
+tc_ms: 5.0
+telemetry_url: http://10.34.211.140:31669/observations
+token: /home/member/.config/5g-mec/ue-telemetry-token
+ue_host: member@10.34.211.6
+ue_project: /home/member/skripsi_yoga/5g-mec-controller
+vertical_budget:
+  core_backend_replicas: 3
+  core_counts_toward_budget: true
+  dynamic_max_replicas: 3
+  dynamic_min_replicas: 3
+  edge_anchor_replicas: 3
+  edge_max_replicas: 6
+  edge_min_replicas: 6
+  fixed_replicas: 6
+  initial_dynamic_replicas: 3
+  initial_edge_replicas: 6
+  initial_total_replicas: 9
+  max_replicas: 9
+  min_replicas: 9
+vertical_mode: four-arm
+workload: pedestrian-detection
+workload_image_digest: sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269

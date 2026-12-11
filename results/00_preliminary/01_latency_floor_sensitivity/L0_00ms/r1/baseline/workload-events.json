@@ -1,0 +1,2441 @@
+{
+ "items": [
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:01:07.168573Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp",
+    "namespace": "services",
+    "resourceVersion": "12459170",
+    "uid": "2a36d305-1973-4610-948c-a918da80de64"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp.18efc1fca3d35ff2",
+    "namespace": "services",
+    "resourceVersion": "12459179",
+    "uid": "e28f8172-13d3-4d14-a129-6daba43f0f97"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:10Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp",
+    "namespace": "services",
+    "resourceVersion": "12459174",
+    "uid": "2a36d305-1973-4610-948c-a918da80de64"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:10Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:10Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp.18efc1fd4e66b716",
+    "namespace": "services",
+    "resourceVersion": "12459215",
+    "uid": "a7b497b4-498d-486e-9408-d21774b4322f"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:10Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp",
+    "namespace": "services",
+    "resourceVersion": "12459174",
+    "uid": "2a36d305-1973-4610-948c-a918da80de64"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:10Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:10Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp.18efc1fd4efb5d10",
+    "namespace": "services",
+    "resourceVersion": "12459216",
+    "uid": "f27effa8-2185-4079-86ae-bac4a4a20051"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:10Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp",
+    "namespace": "services",
+    "resourceVersion": "12459174",
+    "uid": "2a36d305-1973-4610-948c-a918da80de64"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:10Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:10Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp.18efc1fd51e13b25",
+    "namespace": "services",
+    "resourceVersion": "12459217",
+    "uid": "27922db2-83c4-4bc5-a5cb-684fc306539d"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:05:52.920051Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw",
+    "namespace": "services",
+    "resourceVersion": "12459622",
+    "uid": "f480d28d-c49d-4751-abb0-3c50c4469b09"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw.18efc23f2bf0e7f4",
+    "namespace": "services",
+    "resourceVersion": "12459628",
+    "uid": "1d0b4270-90a0-43ae-9ebc-049de74ba935"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:55Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw",
+    "namespace": "services",
+    "resourceVersion": "12459627",
+    "uid": "f480d28d-c49d-4751-abb0-3c50c4469b09"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:55Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:55Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw.18efc23fab2fa671",
+    "namespace": "services",
+    "resourceVersion": "12459643",
+    "uid": "08fb1d14-9c62-42ce-b244-dd52745dd373"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:55Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw",
+    "namespace": "services",
+    "resourceVersion": "12459627",
+    "uid": "f480d28d-c49d-4751-abb0-3c50c4469b09"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:55Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:55Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw.18efc23fabf9091b",
+    "namespace": "services",
+    "resourceVersion": "12459644",
+    "uid": "8d72eee6-210f-4f69-99be-fc088a20e42a"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:55Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw",
+    "namespace": "services",
+    "resourceVersion": "12459627",
+    "uid": "f480d28d-c49d-4751-abb0-3c50c4469b09"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:55Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:55Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw.18efc23fae3ec0e7",
+    "namespace": "services",
+    "resourceVersion": "12459645",
+    "uid": "1cbad1c7-d02b-4a25-8d6b-578da0500d1c"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:55Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw",
+    "namespace": "services",
+    "resourceVersion": "12459627",
+    "uid": "f480d28d-c49d-4751-abb0-3c50c4469b09"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:55Z",
+   "message": "Startup probe failed: HTTP probe failed with statuscode: 503",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:55Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw.18efc23fb6518312",
+    "namespace": "services",
+    "resourceVersion": "12459652",
+    "uid": "55c87672-ed2f-49c3-9c69-556bfcfefbc9"
+   },
+   "reason": "Unhealthy",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Warning"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:14:37Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw",
+    "namespace": "services",
+    "resourceVersion": "12459627",
+    "uid": "f480d28d-c49d-4751-abb0-3c50c4469b09"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:14:37Z",
+   "message": "Stopping container pedestrian-detection",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:14:37Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw.18efc2b966cace49",
+    "namespace": "services",
+    "resourceVersion": "12460570",
+    "uid": "a3b2749d-fdf5-4fd9-b3e0-a9b7bce42a2f"
+   },
+   "reason": "Killing",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:01:07.168273Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj",
+    "namespace": "services",
+    "resourceVersion": "12459169",
+    "uid": "5783c573-a395-4fee-aaf1-0e0b4283746c"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj.18efc1fca3cecbda",
+    "namespace": "services",
+    "resourceVersion": "12459178",
+    "uid": "194267a0-8fc7-481c-982d-33f06912a583"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj",
+    "namespace": "services",
+    "resourceVersion": "12459173",
+    "uid": "5783c573-a395-4fee-aaf1-0e0b4283746c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:09Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj.18efc1fd11a349ac",
+    "namespace": "services",
+    "resourceVersion": "12459199",
+    "uid": "d7663e27-8e4f-40cf-83b4-7d8123fabaee"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj",
+    "namespace": "services",
+    "resourceVersion": "12459173",
+    "uid": "5783c573-a395-4fee-aaf1-0e0b4283746c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:09Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj.18efc1fd123f23a4",
+    "namespace": "services",
+    "resourceVersion": "12459200",
+    "uid": "64e6846a-30b3-4eda-895f-6575c19f3428"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj",
+    "namespace": "services",
+    "resourceVersion": "12459173",
+    "uid": "5783c573-a395-4fee-aaf1-0e0b4283746c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:09Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj.18efc1fd14a0bd89",
+    "namespace": "services",
+    "resourceVersion": "12459201",
+    "uid": "6710263c-5dbe-41fb-8bed-10c09c8931b3"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:10:07.916323Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw",
+    "namespace": "services",
+    "resourceVersion": "12460060",
+    "uid": "958cd1b8-3a24-448d-b837-82c5429a268c"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw.18efc27a8ae7389c",
+    "namespace": "services",
+    "resourceVersion": "12460066",
+    "uid": "23e3035a-d7f8-4240-a540-59d988bfb14d"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw",
+    "namespace": "services",
+    "resourceVersion": "12460063",
+    "uid": "958cd1b8-3a24-448d-b837-82c5429a268c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:09Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw.18efc27ae9c30617",
+    "namespace": "services",
+    "resourceVersion": "12460084",
+    "uid": "40bb2ada-c6b0-4504-ab3a-229d0d6902bc"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw",
+    "namespace": "services",
+    "resourceVersion": "12460063",
+    "uid": "958cd1b8-3a24-448d-b837-82c5429a268c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:09Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw.18efc27aea8a0acf",
+    "namespace": "services",
+    "resourceVersion": "12460085",
+    "uid": "82153029-3276-40cc-a961-775ef01f5720"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw",
+    "namespace": "services",
+    "resourceVersion": "12460063",
+    "uid": "958cd1b8-3a24-448d-b837-82c5429a268c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:09Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw.18efc27aed078bd3",
+    "namespace": "services",
+    "resourceVersion": "12460086",
+    "uid": "a6c6b57b-e7a0-4968-a3f6-69fcc5d08796"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:37Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw",
+    "namespace": "services",
+    "resourceVersion": "12460063",
+    "uid": "958cd1b8-3a24-448d-b837-82c5429a268c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:37Z",
+   "message": "Stopping container pedestrian-detection",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:37Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw.18efc29d70989838",
+    "namespace": "services",
+    "resourceVersion": "12460319",
+    "uid": "1cfb8aca-da53-4e6d-a512-f43836fdc04d"
+   },
+   "reason": "Killing",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:07:52.917983Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z",
+    "namespace": "services",
+    "resourceVersion": "12459831",
+    "uid": "37a715dc-0313-45b9-9fdd-93c4304f448d"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z.18efc25b1c600686",
+    "namespace": "services",
+    "resourceVersion": "12459836",
+    "uid": "5faad727-8172-41b7-9413-4ac577926652"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z",
+    "namespace": "services",
+    "resourceVersion": "12459834",
+    "uid": "37a715dc-0313-45b9-9fdd-93c4304f448d"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:54Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z.18efc25b6754750f",
+    "namespace": "services",
+    "resourceVersion": "12459850",
+    "uid": "f38a29d6-0f26-42d1-8457-0ecfdad6e895"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z",
+    "namespace": "services",
+    "resourceVersion": "12459834",
+    "uid": "37a715dc-0313-45b9-9fdd-93c4304f448d"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:54Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z.18efc25b67cbc756",
+    "namespace": "services",
+    "resourceVersion": "12459851",
+    "uid": "d78a10ea-1123-40b1-a9cd-a77713115d98"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z",
+    "namespace": "services",
+    "resourceVersion": "12459834",
+    "uid": "37a715dc-0313-45b9-9fdd-93c4304f448d"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:54Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z.18efc25b6a5ca514",
+    "namespace": "services",
+    "resourceVersion": "12459852",
+    "uid": "a9dc6ef7-d0d2-417e-b8fa-c00a2c461751"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:13:07Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z",
+    "namespace": "services",
+    "resourceVersion": "12459834",
+    "uid": "37a715dc-0313-45b9-9fdd-93c4304f448d"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:13:07Z",
+   "message": "Stopping container pedestrian-detection",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:13:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z.18efc2a46e68f98b",
+    "namespace": "services",
+    "resourceVersion": "12460396",
+    "uid": "a140e8fe-0f0f-4487-a54c-fb49d8ba5182"
+   },
+   "reason": "Killing",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:07:52.921636Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8",
+    "namespace": "services",
+    "resourceVersion": "12459833",
+    "uid": "2a4c0288-c76b-42cd-aec9-46f90ec16817"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8 to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8.18efc25b1c97c9d3",
+    "namespace": "services",
+    "resourceVersion": "12459839",
+    "uid": "828d142c-e2f7-4254-9178-0457f2006237"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8",
+    "namespace": "services",
+    "resourceVersion": "12459838",
+    "uid": "2a4c0288-c76b-42cd-aec9-46f90ec16817"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:54Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8.18efc25b9290396f",
+    "namespace": "services",
+    "resourceVersion": "12459860",
+    "uid": "7d2b8014-ffb9-4c7f-be94-eac2a00a6ede"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8",
+    "namespace": "services",
+    "resourceVersion": "12459838",
+    "uid": "2a4c0288-c76b-42cd-aec9-46f90ec16817"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:54Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8.18efc25b933a3a57",
+    "namespace": "services",
+    "resourceVersion": "12459861",
+    "uid": "ee069a7c-44ed-41d9-a88c-3f9814c90442"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8",
+    "namespace": "services",
+    "resourceVersion": "12459838",
+    "uid": "2a4c0288-c76b-42cd-aec9-46f90ec16817"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:54Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8.18efc25b959b85fa",
+    "namespace": "services",
+    "resourceVersion": "12459862",
+    "uid": "d0e451cc-e15b-4216-a9d6-b24178a9a569"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:52Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8",
+    "namespace": "services",
+    "resourceVersion": "12459838",
+    "uid": "2a4c0288-c76b-42cd-aec9-46f90ec16817"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:52Z",
+   "message": "Stopping container pedestrian-detection",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8.18efc2a0efcbbac3",
+    "namespace": "services",
+    "resourceVersion": "12460353",
+    "uid": "512a4f76-bbbb-4031-b2d9-3216ed963e4d"
+   },
+   "reason": "Killing",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:05:52.916085Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6",
+    "namespace": "services",
+    "resourceVersion": "12459620",
+    "uid": "b88e94a7-6aa5-4078-a688-01e97e8cb0ee"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6 to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6.18efc23f2bb46088",
+    "namespace": "services",
+    "resourceVersion": "12459625",
+    "uid": "59609edf-ee8b-4f0d-b761-bf32bcf1ef12"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6",
+    "namespace": "services",
+    "resourceVersion": "12459623",
+    "uid": "b88e94a7-6aa5-4078-a688-01e97e8cb0ee"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:54Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6.18efc23f75b16a9f",
+    "namespace": "services",
+    "resourceVersion": "12459637",
+    "uid": "36e9905a-37b6-4489-9bfc-288eb34b3953"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6",
+    "namespace": "services",
+    "resourceVersion": "12459623",
+    "uid": "b88e94a7-6aa5-4078-a688-01e97e8cb0ee"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:54Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6.18efc23f763e66c5",
+    "namespace": "services",
+    "resourceVersion": "12459638",
+    "uid": "d7e68516-f219-478e-be8b-ebf784c9c68b"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:54Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6",
+    "namespace": "services",
+    "resourceVersion": "12459623",
+    "uid": "b88e94a7-6aa5-4078-a688-01e97e8cb0ee"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:54Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:54Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6.18efc23f78641c05",
+    "namespace": "services",
+    "resourceVersion": "12459639",
+    "uid": "83859bd4-7759-4d49-b83a-698d1acc460b"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:14:22Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6",
+    "namespace": "services",
+    "resourceVersion": "12459623",
+    "uid": "b88e94a7-6aa5-4078-a688-01e97e8cb0ee"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:14:22Z",
+   "message": "Stopping container pedestrian-detection",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:14:22Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6.18efc2b5e809e7e0",
+    "namespace": "services",
+    "resourceVersion": "12460540",
+    "uid": "787c6b02-6cf7-431e-ac63-01c33befd7ac"
+   },
+   "reason": "Killing",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:01:07.167360Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg",
+    "namespace": "services",
+    "resourceVersion": "12459167",
+    "uid": "e9011b05-e181-4d47-b758-ec2c0aae7d9f"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg.18efc1fca3c0df4d",
+    "namespace": "services",
+    "resourceVersion": "12459177",
+    "uid": "924e401d-aa49-4f17-a1a0-b6aba724d36b"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg",
+    "namespace": "services",
+    "resourceVersion": "12459171",
+    "uid": "e9011b05-e181-4d47-b758-ec2c0aae7d9f"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:09Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg.18efc1fd3c32da2d",
+    "namespace": "services",
+    "resourceVersion": "12459209",
+    "uid": "ab4f585e-f72b-4335-9b83-3dfc4f7bee2f"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg",
+    "namespace": "services",
+    "resourceVersion": "12459171",
+    "uid": "e9011b05-e181-4d47-b758-ec2c0aae7d9f"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:09Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg.18efc1fd3cb1e0d0",
+    "namespace": "services",
+    "resourceVersion": "12459210",
+    "uid": "f2503bc1-4c50-42ea-91b5-656a0e8641b7"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg",
+    "namespace": "services",
+    "resourceVersion": "12459171",
+    "uid": "e9011b05-e181-4d47-b758-ec2c0aae7d9f"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:09Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg.18efc1fd3eda8ab3",
+    "namespace": "services",
+    "resourceVersion": "12459211",
+    "uid": "75253133-a968-4f8f-904b-c0c287bdc56d"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "action": "Binding",
+   "apiVersion": "v1",
+   "eventTime": "2026-12-10T02:10:07.915023Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg",
+    "namespace": "services",
+    "resourceVersion": "12460058",
+    "uid": "1512cf0e-63a1-43c4-b142-ee8d9a9782ca"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Successfully assigned services/mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg to core-5g",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg.18efc27a8ad363f7",
+    "namespace": "services",
+    "resourceVersion": "12460065",
+    "uid": "67180f0a-c81b-4f28-89c2-7e3036f58fcc"
+   },
+   "reason": "Scheduled",
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": "default-scheduler-core-5g",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg",
+    "namespace": "services",
+    "resourceVersion": "12460061",
+    "uid": "1512cf0e-63a1-43c4-b142-ee8d9a9782ca"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:09Z",
+   "message": "Container image \"10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269\" already present on machine and can be accessed by the pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg.18efc27ad1a7c63d",
+    "namespace": "services",
+    "resourceVersion": "12460075",
+    "uid": "429b9bdc-fc26-4b7a-aee6-bf49fe4f3329"
+   },
+   "reason": "Pulled",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg",
+    "namespace": "services",
+    "resourceVersion": "12460061",
+    "uid": "1512cf0e-63a1-43c4-b142-ee8d9a9782ca"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:09Z",
+   "message": "Container created",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg.18efc27ad22c7523",
+    "namespace": "services",
+    "resourceVersion": "12460076",
+    "uid": "0a0e1740-8644-4046-9e74-e743658652d6"
+   },
+   "reason": "Created",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:09Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg",
+    "namespace": "services",
+    "resourceVersion": "12460061",
+    "uid": "1512cf0e-63a1-43c4-b142-ee8d9a9782ca"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:09Z",
+   "message": "Container started",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:09Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg.18efc27ad4652f2a",
+    "namespace": "services",
+    "resourceVersion": "12460077",
+    "uid": "3c8c21ae-3031-4bd4-b37d-1f451bd0baa7"
+   },
+   "reason": "Started",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:22Z",
+   "involvedObject": {
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{pedestrian-detection}",
+    "kind": "Pod",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg",
+    "namespace": "services",
+    "resourceVersion": "12460061",
+    "uid": "1512cf0e-63a1-43c4-b142-ee8d9a9782ca"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:22Z",
+   "message": "Stopping container pedestrian-detection",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:22Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg.18efc299f1a2d646",
+    "namespace": "services",
+    "resourceVersion": "12460285",
+    "uid": "9eb97058-fb50-4311-aabf-e442234fd8a3"
+   },
+   "reason": "Killing",
+   "reportingComponent": "kubelet",
+   "reportingInstance": "core-5g",
+   "source": {
+    "component": "kubelet",
+    "host": "core-5g"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12459157",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:07Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-x5qtg",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc1fca3897679",
+    "namespace": "services",
+    "resourceVersion": "12459168",
+    "uid": "7ae458a0-9923-4bb6-8d56-f58217c33243"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12459157",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:07Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-4fdwp",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc1fca3b030d2",
+    "namespace": "services",
+    "resourceVersion": "12459172",
+    "uid": "dbc0c07c-741c-426b-8836-9e028868ce21"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12459157",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:07Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-cdgqj",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc1fca3b0420c",
+    "namespace": "services",
+    "resourceVersion": "12459176",
+    "uid": "f0f9cc78-ebbd-47db-b58f-4dcb396a088f"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:52Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12459616",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:52Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc23f2b90b369",
+    "namespace": "services",
+    "resourceVersion": "12459621",
+    "uid": "02ba7212-5044-4a0a-a039-5e09b34cf5b8"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:52Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12459616",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:52Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc23f2bb19f4b",
+    "namespace": "services",
+    "resourceVersion": "12459624",
+    "uid": "422360c8-e6e1-4c88-9443-d272e371cdaa"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:52Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12459827",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:52Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc25b1c3b5b0a",
+    "namespace": "services",
+    "resourceVersion": "12459832",
+    "uid": "f447b2e3-eaf6-4628-b81f-0350437370cc"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:52Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12459827",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:52Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc25b1c5d7c00",
+    "namespace": "services",
+    "resourceVersion": "12459835",
+    "uid": "d8ce0e04-7511-446b-995c-b02bca69dca2"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12460054",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:07Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc27a8aadb24b",
+    "namespace": "services",
+    "resourceVersion": "12460059",
+    "uid": "c3400092-d448-49ee-bb0a-d2df0a347f86"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12460054",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:07Z",
+   "message": "Created pod: mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc27a8ac7bdcd",
+    "namespace": "services",
+    "resourceVersion": "12460062",
+    "uid": "6e8fce3a-8b2d-4119-812c-73ac8ebf29e4"
+   },
+   "reason": "SuccessfulCreate",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:22Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12460277",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:22Z",
+   "message": "Deleted pod: mec-placement-pedestrian-detection-76dfc4bcb7-xbvcg",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:22Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc299f18a9ed6",
+    "namespace": "services",
+    "resourceVersion": "12460281",
+    "uid": "2246155f-3a65-4aa8-af68-63d8c2548b99"
+   },
+   "reason": "SuccessfulDelete",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:37Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12460311",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:37Z",
+   "message": "Deleted pod: mec-placement-pedestrian-detection-76dfc4bcb7-gcfjw",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:37Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc29d7071cf15",
+    "namespace": "services",
+    "resourceVersion": "12460318",
+    "uid": "2f6c1897-bba8-4e62-892d-830f259a7458"
+   },
+   "reason": "SuccessfulDelete",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:52Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12460345",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:52Z",
+   "message": "Deleted pod: mec-placement-pedestrian-detection-76dfc4bcb7-qjxk8",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:52Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc2a0efb44b50",
+    "namespace": "services",
+    "resourceVersion": "12460349",
+    "uid": "4553c594-afbe-4f76-8aea-b16c0ddef985"
+   },
+   "reason": "SuccessfulDelete",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:13:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12460388",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:13:07Z",
+   "message": "Deleted pod: mec-placement-pedestrian-detection-76dfc4bcb7-mqp9z",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:13:07Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc2a46e52b748",
+    "namespace": "services",
+    "resourceVersion": "12460392",
+    "uid": "88a593e2-f5b0-4a42-91d5-a0b5f7985ccb"
+   },
+   "reason": "SuccessfulDelete",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:14:22Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12460532",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:14:22Z",
+   "message": "Deleted pod: mec-placement-pedestrian-detection-76dfc4bcb7-vhzx6",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:14:22Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc2b5e7fbba4c",
+    "namespace": "services",
+    "resourceVersion": "12460536",
+    "uid": "4b90979d-0004-4efb-aa10-6119d7c241df"
+   },
+   "reason": "SuccessfulDelete",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:14:37Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7",
+    "namespace": "services",
+    "resourceVersion": "12460563",
+    "uid": "c01cff4f-ccea-49f8-ac50-75db4ba15d6c"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:14:37Z",
+   "message": "Deleted pod: mec-placement-pedestrian-detection-76dfc4bcb7-5hcxw",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:14:37Z",
+    "name": "mec-placement-pedestrian-detection-76dfc4bcb7.18efc2b966a86bf3",
+    "namespace": "services",
+    "resourceVersion": "12460567",
+    "uid": "bd364986-f218-42c4-928d-e293b955b818"
+   },
+   "reason": "SuccessfulDelete",
+   "reportingComponent": "replicaset-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "replicaset-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:52Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12459591",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:52Z",
+   "message": "New size: 5; reason: external metric mec_baseline_cpu_dynamic_replicas_fixed0(nil) above target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:52Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc23f117aa613",
+    "namespace": "services",
+    "resourceVersion": "12459614",
+    "uid": "c8ee63ad-aaa2-485b-b35a-01e7a82bbde1"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:52Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12459802",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:52Z",
+   "message": "New size: 7; reason: external metric mec_baseline_cpu_dynamic_replicas_fixed0(nil) above target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:52Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc25b07a27b40",
+    "namespace": "services",
+    "resourceVersion": "12459826",
+    "uid": "3be36035-ab51-4dec-b54a-5db9ed5ad941"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:07Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12460028",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:07Z",
+   "message": "New size: 9; reason: external metric mec_baseline_cpu_dynamic_replicas_fixed0(nil) above target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:07Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc27a7b974b4c",
+    "namespace": "services",
+    "resourceVersion": "12460053",
+    "uid": "6c28406d-1265-45c0-bce5-61d17fde0926"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:22Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12460254",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:22Z",
+   "message": "New size: 8; reason: All metrics below target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:22Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc299f1340dbc",
+    "namespace": "services",
+    "resourceVersion": "12460276",
+    "uid": "8b9921c6-04e4-4284-a9ff-365e99e7a5c6"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:37Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12460275",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:37Z",
+   "message": "New size: 7; reason: All metrics below target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:37Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc29d6fe82eaa",
+    "namespace": "services",
+    "resourceVersion": "12460310",
+    "uid": "f854fdc2-9488-4d0d-8039-a397c5a6958f"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:52Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12460309",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:52Z",
+   "message": "New size: 6; reason: All metrics below target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:52Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc2a0ef4edb01",
+    "namespace": "services",
+    "resourceVersion": "12460343",
+    "uid": "d9ad8d3a-9c57-4cc5-8297-2b95458b3af5"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:13:07Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12460344",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:13:07Z",
+   "message": "New size: 5; reason: All metrics below target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:13:07Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc2a46dfbec73",
+    "namespace": "services",
+    "resourceVersion": "12460386",
+    "uid": "6ab3cd7a-e2ae-4daa-b43b-4ba8e2d9fba5"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:14:22Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12460507",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:14:22Z",
+   "message": "New size: 4; reason: All metrics below target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:14:22Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc2b5e79d49a5",
+    "namespace": "services",
+    "resourceVersion": "12460530",
+    "uid": "30111dcc-576b-4b95-ba70-d948993e803b"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:14:37Z",
+   "involvedObject": {
+    "apiVersion": "autoscaling/v2",
+    "kind": "HorizontalPodAutoscaler",
+    "name": "mec-placement-pedestrian-detection-baseline",
+    "namespace": "services",
+    "resourceVersion": "12460531",
+    "uid": "d9e95bfd-62c2-432f-8465-7b8c3d3fe1d4"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:14:37Z",
+   "message": "New size: 3; reason: All metrics below target",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:14:37Z",
+    "name": "mec-placement-pedestrian-detection-baseline.18efc2b966410b4b",
+    "namespace": "services",
+    "resourceVersion": "12460561",
+    "uid": "3cfdcee4-90ea-436f-be6c-c93d7b73c32f"
+   },
+   "reason": "SuccessfulRescale",
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": "",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:01:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12459156",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:01:07Z",
+   "message": "Scaled up replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 0 to 3",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:01:07Z",
+    "name": "mec-placement-pedestrian-detection.18efc1fca0a4c3c3",
+    "namespace": "services",
+    "resourceVersion": "12459158",
+    "uid": "a876e520-ef02-4d0a-b099-aa3e7e489664"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:05:52Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12459613",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:05:52Z",
+   "message": "Scaled up replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 3 to 5",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:05:52Z",
+    "name": "mec-placement-pedestrian-detection.18efc23f11a61216",
+    "namespace": "services",
+    "resourceVersion": "12459617",
+    "uid": "4f45eb80-856d-42a9-895d-cea437f1b29e"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:07:52Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12459824",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:07:52Z",
+   "message": "Scaled up replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 5 to 7",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:07:52Z",
+    "name": "mec-placement-pedestrian-detection.18efc25b07ce3e23",
+    "namespace": "services",
+    "resourceVersion": "12459828",
+    "uid": "aab0be1f-cbed-4a91-9f4a-f47f942058f3"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:10:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12460051",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:10:07Z",
+   "message": "Scaled up replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 7 to 9",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:10:07Z",
+    "name": "mec-placement-pedestrian-detection.18efc27a7bc08886",
+    "namespace": "services",
+    "resourceVersion": "12460055",
+    "uid": "e09ef002-f65f-4e67-9a8c-cd2e80fa763c"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:22Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12460274",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:22Z",
+   "message": "Scaled down replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 9 to 8",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:22Z",
+    "name": "mec-placement-pedestrian-detection.18efc299f15caf66",
+    "namespace": "services",
+    "resourceVersion": "12460278",
+    "uid": "c2b508d9-90e7-4fda-a0af-bbbeda3b2af3"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:37Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12460308",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:37Z",
+   "message": "Scaled down replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 8 to 7",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:37Z",
+    "name": "mec-placement-pedestrian-detection.18efc29d7027b2d4",
+    "namespace": "services",
+    "resourceVersion": "12460312",
+    "uid": "5a64b1fe-ecfa-438a-b744-3688027a9cf8"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:12:52Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12460342",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:12:52Z",
+   "message": "Scaled down replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 7 to 6",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:12:52Z",
+    "name": "mec-placement-pedestrian-detection.18efc2a0ef7c530c",
+    "namespace": "services",
+    "resourceVersion": "12460346",
+    "uid": "20e2caae-d042-41da-892f-1ad4f5f9160e"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:13:07Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12460385",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:13:07Z",
+   "message": "Scaled down replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 6 to 5",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:13:07Z",
+    "name": "mec-placement-pedestrian-detection.18efc2a46e23a398",
+    "namespace": "services",
+    "resourceVersion": "12460389",
+    "uid": "bd740cae-1ad3-41e3-bc94-2f0fe3a95e62"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:14:22Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12460529",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:14:22Z",
+   "message": "Scaled down replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 5 to 4",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:14:22Z",
+    "name": "mec-placement-pedestrian-detection.18efc2b5e7c5fad3",
+    "namespace": "services",
+    "resourceVersion": "12460533",
+    "uid": "90623f67-cafe-4c73-b284-df4e160dba48"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  },
+  {
+   "apiVersion": "v1",
+   "count": 1,
+   "eventTime": null,
+   "firstTimestamp": "2026-12-10T02:14:37Z",
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "mec-placement-pedestrian-detection",
+    "namespace": "services",
+    "resourceVersion": "12460560",
+    "uid": "1404d975-2b74-4f90-a158-c1377fa8e099"
+   },
+   "kind": "Event",
+   "lastTimestamp": "2026-12-10T02:14:37Z",
+   "message": "(combined from similar events): Scaled down replica set mec-placement-pedestrian-detection-76dfc4bcb7 from 4 to 3",
+   "metadata": {
+    "creationTimestamp": "2026-12-10T02:14:37Z",
+    "name": "mec-placement-pedestrian-detection.18efc2b966770df0",
+    "namespace": "services",
+    "resourceVersion": "12460564",
+    "uid": "7de35a72-7e36-4f01-9a1e-79d6f37105e8"
+   },
+   "reason": "ScalingReplicaSet",
+   "reportingComponent": "",
+   "reportingInstance": "",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal"
+  }
+ ]
+}

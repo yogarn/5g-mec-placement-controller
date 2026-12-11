@@ -1,0 +1,4 @@
+timestamp_utc,unit,attempt,status,reason
+2026-12-10T03:52:42Z,stage1_smoke,1,pass,ok
+2026-12-10T03:55:18Z,stage2_cold_start,1,pass,ok
+2026-12-10T05:00:21Z,stage3_mobility,1,pass,ok

@@ -1,0 +1,11 @@
+phase,node,pod_count,ready_count,pod_names,sample_time,phase_end,sample_age_seconds
+phase_01,<pending>,0,0,,1796880184.9325855,1796880186.374922,1.4423365592956543
+phase_01,core-5g,1,1,mec-placement-pedestrian-detection-6dc4bb7f95-7wnvv,1796880184.9325855,1796880186.374922,1.4423365592956543
+phase_01,gnb-2,1,1,mec-placement-pedestrian-detection-anchor-gnb-2-bb84dbdc7-vmj87,1796880184.9325855,1796880186.374922,1.4423365592956543
+phase_01,gnb-3,2,2,mec-placement-pedestrian-detection-6dc4bb7f95-z8gxf;mec-placement-pedestrian-detection-anchor-gnb-3-58f955cb9czxcjf,1796880184.9325855,1796880186.374922,1.4423365592956543
+phase_01,gnb1,5,5,mec-placement-pedestrian-detection-6dc4bb7f95-fcm24;mec-placement-pedestrian-detection-6dc4bb7f95-s225m;mec-placement-pedestrian-detection-6dc4bb7f95-zhkz4;mec-placement-pedestrian-detection-6dc4bb7f95-zqdx6;mec-placement-pedestrian-detection-anchor-gnb-1-795c9d8c7d6wskv,1796880184.9325855,1796880186.374922,1.4423365592956543
+phase_02,<pending>,0,0,,1796880364.933821,1796880366.374922,1.44110107421875
+phase_02,core-5g,0,0,,1796880364.933821,1796880366.374922,1.44110107421875
+phase_02,gnb-2,3,3,mec-placement-pedestrian-detection-6dc4bb7f95-fb9pc;mec-placement-pedestrian-detection-6dc4bb7f95-p9zsk;mec-placement-pedestrian-detection-anchor-gnb-2-bb84dbdc7-vmj87,1796880364.933821,1796880366.374922,1.44110107421875
+phase_02,gnb-3,3,3,mec-placement-pedestrian-detection-6dc4bb7f95-ttx59;mec-placement-pedestrian-detection-6dc4bb7f95-z8gxf;mec-placement-pedestrian-detection-anchor-gnb-3-58f955cb9czxcjf,1796880364.933821,1796880366.374922,1.44110107421875
+phase_02,gnb1,3,3,mec-placement-pedestrian-detection-6dc4bb7f95-zhkz4;mec-placement-pedestrian-detection-6dc4bb7f95-zqdx6;mec-placement-pedestrian-detection-anchor-gnb-1-795c9d8c7d6wskv,1796880364.933821,1796880366.374922,1.44110107421875

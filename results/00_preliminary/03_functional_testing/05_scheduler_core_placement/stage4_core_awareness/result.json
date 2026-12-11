@@ -1,0 +1,144 @@
+{
+  "stage": "stage4_core_awareness",
+  "status": "PASS",
+  "run_dir": "results/sched_test_20261210/stage4_core_awareness/run",
+  "arm": {
+    "phases": {
+      "phase_01": {
+        "attempts": 10800,
+        "failures": 0,
+        "late": 2181,
+        "v_pct": 20.194444444444443,
+        "p90_ms": 257.20825276803225,
+        "ramp_p90_ms": 257.20825276803225
+      },
+      "phase_02": {
+        "attempts": 10707,
+        "failures": 1,
+        "late": 107,
+        "v_pct": 1.0086859064163631,
+        "p90_ms": 87.75107027031481,
+        "ramp_p90_ms": 87.74006692692637
+      }
+    },
+    "totals": {
+      "attempts": 21507,
+      "failures": 1,
+      "late": 2288,
+      "v_pct": 10.643046449993026,
+      "p90_ms": 156.4781583379955
+    },
+    "dyn_pods_by_phase": {
+      "phase_01": {
+        "core-5g": 1,
+        "gnb1": 4,
+        "gnb-2": 0,
+        "gnb-3": 1
+      },
+      "phase_02": {
+        "core-5g": 0,
+        "gnb1": 2,
+        "gnb-2": 2,
+        "gnb-3": 2
+      }
+    },
+    "tot_pods_by_phase": {
+      "phase_01": {
+        "core-5g": 1,
+        "gnb1": 5,
+        "gnb-2": 1,
+        "gnb-3": 2
+      },
+      "phase_02": {
+        "core-5g": 0,
+        "gnb1": 3,
+        "gnb-2": 3,
+        "gnb-3": 3
+      }
+    },
+    "evictions_total": 6,
+    "evictions_by_phase": {
+      "phase_01": [
+        {
+          "ts": 1796880008.393881,
+          "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-dbdvp",
+          "source": "gnb-2",
+          "dest": "gnb1",
+          "delta": 0.529536,
+          "line": "2026/12/10 05:20:08.393881 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-dbdvp source=gnb-2 candidate_dest=gnb1 delta=0.529536 source_score=-0.065401 destination_score=0.464135"
+        },
+        {
+          "ts": 1796880039.060821,
+          "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-8nh6l",
+          "source": "gnb-3",
+          "dest": "gnb1",
+          "delta": 0.415831,
+          "line": "2026/12/10 05:20:39.060821 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-8nh6l source=gnb-3 candidate_dest=gnb1 delta=0.415831 source_score=-0.083055 destination_score=0.332776"
+        },
+        {
+          "ts": 1796880068.350723,
+          "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-lsfls",
+          "source": "gnb-2",
+          "dest": "core-5g",
+          "delta": 0.082497,
+          "line": "2026/12/10 05:21:08.350723 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-lsfls source=gnb-2 candidate_dest=core-5g delta=0.082497 source_score=0.083612 destination_score=0.166109"
+        }
+      ],
+      "phase_02": [
+        {
+          "ts": 1796880218.45891,
+          "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-fcm24",
+          "source": "gnb1",
+          "dest": "gnb-2",
+          "delta": 0.5,
+          "line": "2026/12/10 05:23:38.458910 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-fcm24 source=gnb1 candidate_dest=gnb-2 delta=0.500000 source_score=-0.167774 destination_score=0.332226"
+        },
+        {
+          "ts": 1796880248.520128,
+          "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-7wnvv",
+          "source": "core-5g",
+          "dest": "gnb-3",
+          "delta": 0.166667,
+          "line": "2026/12/10 05:24:08.520128 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-7wnvv source=core-5g candidate_dest=gnb-3 delta=0.166667 source_score=0.000000 destination_score=0.166667"
+        },
+        {
+          "ts": 1796880278.49354,
+          "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-s225m",
+          "source": "gnb1",
+          "dest": "gnb-2",
+          "delta": 0.166667,
+          "line": "2026/12/10 05:24:38.493540 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-s225m source=gnb1 candidate_dest=gnb-2 delta=0.166667 source_score=0.000000 destination_score=0.166667"
+        }
+      ]
+    },
+    "last60_evictions_by_phase": {
+      "phase_01": [],
+      "phase_02": []
+    },
+    "reversals_90s": [],
+    "noops": {
+      "below-min-score-improvement": 7
+    },
+    "ctrl_errors": [],
+    "time_to_expected": {
+      "phase_01": null,
+      "phase_02": null
+    },
+    "offloader": {
+      "total_events": 105,
+      "nacks": 0,
+      "ack_timeouts": 0,
+      "transitions_by_phase": {
+        "phase_01": {},
+        "phase_02": {}
+      },
+      "spread_enters_by_phase": {
+        "phase_01": {},
+        "phase_02": {}
+      }
+    }
+  },
+  "p1_core": 1,
+  "p2_core": 0,
+  "reasons": []
+}

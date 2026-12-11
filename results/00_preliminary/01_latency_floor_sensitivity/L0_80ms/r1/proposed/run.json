@@ -1,0 +1,210 @@
+{
+  "url": null,
+  "site_urls": {
+    "gnb-1": "http://10.34.211.157:32211/detect",
+    "gnb-2": "http://10.34.211.196:32211/detect",
+    "gnb-3": "http://10.34.210.3:32211/detect"
+  },
+  "schedule": [
+    {
+      "phase": "phase_01",
+      "workload_ue": 3,
+      "gnb1_ues": 1,
+      "gnb2_ues": 1,
+      "gnb3_ues": 1
+    },
+    {
+      "phase": "phase_02",
+      "workload_ue": 9,
+      "gnb1_ues": 3,
+      "gnb2_ues": 3,
+      "gnb3_ues": 3
+    },
+    {
+      "phase": "phase_03",
+      "workload_ue": 15,
+      "gnb1_ues": 5,
+      "gnb2_ues": 5,
+      "gnb3_ues": 5
+    },
+    {
+      "phase": "phase_04",
+      "workload_ue": 21,
+      "gnb1_ues": 7,
+      "gnb2_ues": 7,
+      "gnb3_ues": 7
+    },
+    {
+      "phase": "phase_05",
+      "workload_ue": 24,
+      "gnb1_ues": 8,
+      "gnb2_ues": 8,
+      "gnb3_ues": 8
+    },
+    {
+      "phase": "phase_06",
+      "workload_ue": 12,
+      "gnb1_ues": 4,
+      "gnb2_ues": 4,
+      "gnb3_ues": 4
+    },
+    {
+      "phase": "phase_07",
+      "workload_ue": 3,
+      "gnb1_ues": 1,
+      "gnb2_ues": 1,
+      "gnb3_ues": 1
+    }
+  ],
+  "phase_duration_s": 120.0,
+  "phase_durations_s": [
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0
+  ],
+  "timeout_s": 10.0,
+  "rps_per_ue": 5.0,
+  "ue_config": "/home/member/skripsi_yoga/5g-mec-controller/.private/ue-paper-24/inventory.yaml",
+  "nr_ue": "/home/member/5g-ai-edge/ueransim/build/nr-ue",
+  "start_time": 1796834865.9935348,
+  "workload": "open-loop-fixed-rate",
+  "phase_transition": "continuous",
+  "response_contract": "detection",
+  "response_log_schema_version": 1,
+  "response_payload_logging": "failures-only",
+  "switching": "continuous-unaffected; moving UEs stop-and-reattach; not handover",
+  "images": [
+    {
+      "filename": "bus.jpg",
+      "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+      "bytes": 137419
+    }
+  ],
+  "image_assignments": [
+    {
+      "ue_index": 0,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 1,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 2,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 3,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 4,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 5,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 6,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 7,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 8,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 9,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 10,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 11,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 12,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 13,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 14,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 15,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 16,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 17,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 18,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 19,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 20,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 21,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 22,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    },
+    {
+      "ue_index": 23,
+      "image_index": 0,
+      "filename": "bus.jpg"
+    }
+  ],
+  "telemetry_url": "http://10.34.211.140:31669/observations"
+}

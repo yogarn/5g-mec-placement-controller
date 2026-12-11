@@ -1,0 +1,1079 @@
+{
+  "stage": "stage3_mobility",
+  "status": "FAIL",
+  "run_dir": "results/sched_test_20261210/stage3_mobility/run",
+  "arms": {
+    "baseline-local": {
+      "phases": {
+        "phase_01": {
+          "attempts": 14400,
+          "failures": 1295,
+          "late": 3499,
+          "v_pct": 33.291666666666664,
+          "p90_ms": 9504.587996541524,
+          "ramp_p90_ms": 5567.067827284337
+        },
+        "phase_02": {
+          "attempts": 13781,
+          "failures": 21,
+          "late": 70,
+          "v_pct": 0.6603294390827952,
+          "p90_ms": 76.126161031425,
+          "ramp_p90_ms": 76.01627889089286
+        },
+        "phase_03": {
+          "attempts": 14341,
+          "failures": 1,
+          "late": 3088,
+          "v_pct": 21.539641587058085,
+          "p90_ms": 236.77797592245042,
+          "ramp_p90_ms": 236.71624320559206
+        },
+        "phase_04": {
+          "attempts": 14313,
+          "failures": 0,
+          "late": 15,
+          "v_pct": 0.1047998323202683,
+          "p90_ms": 75.85491999052465,
+          "ramp_p90_ms": 75.85491999052465
+        },
+        "phase_05": {
+          "attempts": 14290,
+          "failures": 0,
+          "late": 5,
+          "v_pct": 0.03498950314905528,
+          "p90_ms": 75.2554657869041,
+          "ramp_p90_ms": 75.2554657869041
+        },
+        "phase_06": {
+          "attempts": 14339,
+          "failures": 1,
+          "late": 24,
+          "v_pct": 0.1743496757096032,
+          "p90_ms": 76.0112190619111,
+          "ramp_p90_ms": 76.00518162362279
+        },
+        "phase_07": {
+          "attempts": 14338,
+          "failures": 0,
+          "late": 8878,
+          "v_pct": 61.91937508718092,
+          "p90_ms": 502.52535869367443,
+          "ramp_p90_ms": 502.52535869367443
+        }
+      },
+      "totals": {
+        "attempts": 99802,
+        "failures": 1318,
+        "late": 15579,
+        "v_pct": 16.93052243442015,
+        "p90_ms": 327.34386667143565
+      },
+      "dyn_pods_by_phase": {
+        "phase_01": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        },
+        "phase_02": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        },
+        "phase_03": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        },
+        "phase_04": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        },
+        "phase_05": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        },
+        "phase_06": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        },
+        "phase_07": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        }
+      },
+      "tot_pods_by_phase": {
+        "phase_01": {
+          "core-5g": 0,
+          "gnb1": 3,
+          "gnb-2": 3,
+          "gnb-3": 3
+        },
+        "phase_02": {
+          "core-5g": 0,
+          "gnb1": 3,
+          "gnb-2": 3,
+          "gnb-3": 3
+        },
+        "phase_03": {
+          "core-5g": 0,
+          "gnb1": 3,
+          "gnb-2": 3,
+          "gnb-3": 3
+        },
+        "phase_04": {
+          "core-5g": 0,
+          "gnb1": 3,
+          "gnb-2": 3,
+          "gnb-3": 3
+        },
+        "phase_05": {
+          "core-5g": 0,
+          "gnb1": 3,
+          "gnb-2": 3,
+          "gnb-3": 3
+        },
+        "phase_06": {
+          "core-5g": 0,
+          "gnb1": 3,
+          "gnb-2": 3,
+          "gnb-3": 3
+        },
+        "phase_07": {
+          "core-5g": 0,
+          "gnb1": 3,
+          "gnb-2": 3,
+          "gnb-3": 3
+        }
+      },
+      "evictions_total": 0,
+      "evictions_by_phase": {
+        "phase_01": [],
+        "phase_02": [],
+        "phase_03": [],
+        "phase_04": [],
+        "phase_05": [],
+        "phase_06": [],
+        "phase_07": []
+      },
+      "last60_evictions_by_phase": {
+        "phase_01": [],
+        "phase_02": [],
+        "phase_03": [],
+        "phase_04": [],
+        "phase_05": [],
+        "phase_06": [],
+        "phase_07": []
+      },
+      "reversals_90s": [],
+      "noops": {},
+      "ctrl_errors": [],
+      "time_to_expected": {
+        "phase_01": null,
+        "phase_02": null,
+        "phase_03": null,
+        "phase_04": null,
+        "phase_05": null,
+        "phase_06": null,
+        "phase_07": null
+      },
+      "offloader": {
+        "total_events": 3,
+        "nacks": 0,
+        "ack_timeouts": 0,
+        "transitions_by_phase": {
+          "phase_01": {},
+          "phase_02": {},
+          "phase_03": {},
+          "phase_04": {},
+          "phase_05": {},
+          "phase_06": {},
+          "phase_07": {}
+        },
+        "spread_enters_by_phase": {
+          "phase_01": {},
+          "phase_02": {},
+          "phase_03": {},
+          "phase_04": {},
+          "phase_05": {},
+          "phase_06": {},
+          "phase_07": {}
+        }
+      }
+    },
+    "proposed-local": {
+      "phases": {
+        "phase_01": {
+          "attempts": 14400,
+          "failures": 1337,
+          "late": 3443,
+          "v_pct": 33.19444444444444,
+          "p90_ms": 9653.036019788124,
+          "ramp_p90_ms": 5644.146583694975
+        },
+        "phase_02": {
+          "attempts": 13679,
+          "failures": 22,
+          "late": 55,
+          "v_pct": 0.562906645222604,
+          "p90_ms": 65.0538637302816,
+          "ramp_p90_ms": 64.61570910178125
+        },
+        "phase_03": {
+          "attempts": 14282,
+          "failures": 0,
+          "late": 1,
+          "v_pct": 0.007001820473323064,
+          "p90_ms": 53.261081548407674,
+          "ramp_p90_ms": 53.26108154840767
+        },
+        "phase_04": {
+          "attempts": 14258,
+          "failures": 1,
+          "late": 0,
+          "v_pct": 0.0070136063964090336,
+          "p90_ms": 62.91569718159735,
+          "ramp_p90_ms": 62.908859504386776
+        },
+        "phase_05": {
+          "attempts": 14341,
+          "failures": 0,
+          "late": 0,
+          "v_pct": 0.0,
+          "p90_ms": 62.94661108404398,
+          "ramp_p90_ms": 62.94661108404398
+        },
+        "phase_06": {
+          "attempts": 14337,
+          "failures": 0,
+          "late": 0,
+          "v_pct": 0.0,
+          "p90_ms": 61.96030271239577,
+          "ramp_p90_ms": 61.96030271239577
+        },
+        "phase_07": {
+          "attempts": 14337,
+          "failures": 0,
+          "late": 0,
+          "v_pct": 0.0,
+          "p90_ms": 54.20352830551565,
+          "ramp_p90_ms": 54.20352830551565
+        }
+      },
+      "totals": {
+        "attempts": 99634,
+        "failures": 1360,
+        "late": 3499,
+        "v_pct": 4.876849268322059,
+        "p90_ms": 75.50139867234975
+      },
+      "dyn_pods_by_phase": {
+        "phase_01": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        },
+        "phase_02": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 4,
+          "gnb-3": 2
+        },
+        "phase_03": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 5,
+          "gnb-3": 1
+        },
+        "phase_04": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 4,
+          "gnb-3": 2
+        },
+        "phase_05": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 3,
+          "gnb-3": 3
+        },
+        "phase_06": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 2,
+          "gnb-3": 4
+        },
+        "phase_07": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 1,
+          "gnb-3": 5
+        }
+      },
+      "tot_pods_by_phase": {
+        "phase_01": {
+          "core-5g": 0,
+          "gnb1": 3,
+          "gnb-2": 3,
+          "gnb-3": 3
+        },
+        "phase_02": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 5,
+          "gnb-3": 3
+        },
+        "phase_03": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 6,
+          "gnb-3": 2
+        },
+        "phase_04": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 5,
+          "gnb-3": 3
+        },
+        "phase_05": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 4,
+          "gnb-3": 4
+        },
+        "phase_06": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 3,
+          "gnb-3": 5
+        },
+        "phase_07": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 2,
+          "gnb-3": 6
+        }
+      },
+      "evictions_total": 7,
+      "evictions_by_phase": {
+        "phase_01": [],
+        "phase_02": [
+          {
+            "ts": 1796876167.919782,
+            "pod": "mec-placement-pedestrian-detection-65f85b4db5-ssbc6",
+            "source": "gnb1",
+            "dest": "gnb-2",
+            "delta": 0.476443,
+            "line": "2026/12/10 04:16:07.919782 descheduler evicted pod=mec-placement-pedestrian-detection-65f85b4db5-ssbc6 source=gnb1 candidate_dest=gnb-2 delta=0.476443 source_score=-0.122497 destination_score=0.353946"
+          },
+          {
+            "ts": 1796876198.010989,
+            "pod": "mec-placement-pedestrian-detection-65f85b4db5-vxr68",
+            "source": "gnb1",
+            "dest": "gnb-2",
+            "delta": 0.16611,
+            "line": "2026/12/10 04:16:38.010989 descheduler evicted pod=mec-placement-pedestrian-detection-65f85b4db5-vxr68 source=gnb1 candidate_dest=gnb-2 delta=0.166110 source_score=0.041736 destination_score=0.207846"
+          }
+        ],
+        "phase_03": [
+          {
+            "ts": 1796876288.071984,
+            "pod": "mec-placement-pedestrian-detection-65f85b4db5-59977",
+            "source": "gnb-3",
+            "dest": "gnb-2",
+            "delta": 0.375,
+            "line": "2026/12/10 04:18:08.071984 descheduler evicted pod=mec-placement-pedestrian-detection-65f85b4db5-59977 source=gnb-3 candidate_dest=gnb-2 delta=0.375000 source_score=-0.125000 destination_score=0.250000"
+          }
+        ],
+        "phase_04": [
+          {
+            "ts": 1796876407.725259,
+            "pod": "mec-placement-pedestrian-detection-65f85b4db5-5sjfj",
+            "source": "gnb-2",
+            "dest": "gnb-3",
+            "delta": 0.125,
+            "line": "2026/12/10 04:20:07.725259 descheduler evicted pod=mec-placement-pedestrian-detection-65f85b4db5-5sjfj source=gnb-2 candidate_dest=gnb-3 delta=0.125000 source_score=0.000000 destination_score=0.125000"
+          }
+        ],
+        "phase_05": [
+          {
+            "ts": 1796876527.525472,
+            "pod": "mec-placement-pedestrian-detection-65f85b4db5-9hf4v",
+            "source": "gnb-2",
+            "dest": "gnb-3",
+            "delta": 0.209928,
+            "line": "2026/12/10 04:22:07.525472 descheduler evicted pod=mec-placement-pedestrian-detection-65f85b4db5-9hf4v source=gnb-2 candidate_dest=gnb-3 delta=0.209928 source_score=-0.042429 destination_score=0.167499"
+          }
+        ],
+        "phase_06": [
+          {
+            "ts": 1796876647.914569,
+            "pod": "mec-placement-pedestrian-detection-65f85b4db5-rdj5x",
+            "source": "gnb-2",
+            "dest": "gnb-3",
+            "delta": 0.290762,
+            "line": "2026/12/10 04:24:07.914569 descheduler evicted pod=mec-placement-pedestrian-detection-65f85b4db5-rdj5x source=gnb-2 candidate_dest=gnb-3 delta=0.290762 source_score=-0.082916 destination_score=0.207846"
+          }
+        ],
+        "phase_07": [
+          {
+            "ts": 1796876767.546804,
+            "pod": "mec-placement-pedestrian-detection-65f85b4db5-rdp6r",
+            "source": "gnb-2",
+            "dest": "gnb-3",
+            "delta": 0.374582,
+            "line": "2026/12/10 04:26:07.546804 descheduler evicted pod=mec-placement-pedestrian-detection-65f85b4db5-rdp6r source=gnb-2 candidate_dest=gnb-3 delta=0.374582 source_score=-0.124861 destination_score=0.249721"
+          }
+        ]
+      },
+      "last60_evictions_by_phase": {
+        "phase_01": [],
+        "phase_02": [],
+        "phase_03": [],
+        "phase_04": [],
+        "phase_05": [],
+        "phase_06": [],
+        "phase_07": []
+      },
+      "reversals_90s": [],
+      "noops": {
+        "below-min-score-improvement": 22
+      },
+      "ctrl_errors": [],
+      "time_to_expected": {
+        "phase_01": null,
+        "phase_02": null,
+        "phase_03": null,
+        "phase_04": null,
+        "phase_05": null,
+        "phase_06": null,
+        "phase_07": null
+      },
+      "offloader": {
+        "total_events": 3,
+        "nacks": 0,
+        "ack_timeouts": 0,
+        "transitions_by_phase": {
+          "phase_01": {},
+          "phase_02": {},
+          "phase_03": {},
+          "phase_04": {},
+          "phase_05": {},
+          "phase_06": {},
+          "phase_07": {}
+        },
+        "spread_enters_by_phase": {
+          "phase_01": {},
+          "phase_02": {},
+          "phase_03": {},
+          "phase_04": {},
+          "phase_05": {},
+          "phase_06": {},
+          "phase_07": {}
+        }
+      }
+    },
+    "baseline-vertical": {
+      "phases": {
+        "phase_01": {
+          "attempts": 14400,
+          "failures": 2810,
+          "late": 852,
+          "v_pct": 25.430555555555557,
+          "p90_ms": 10000.0,
+          "ramp_p90_ms": 119.60096394177526
+        },
+        "phase_02": {
+          "attempts": 13780,
+          "failures": 6284,
+          "late": 1128,
+          "v_pct": 53.78809869375907,
+          "p90_ms": 10000.0,
+          "ramp_p90_ms": 830.6254849303514
+        },
+        "phase_03": {
+          "attempts": 14341,
+          "failures": 6023,
+          "late": 13,
+          "v_pct": 42.08911512446831,
+          "p90_ms": 10000.0,
+          "ramp_p90_ms": 89.52649398706853
+        },
+        "phase_04": {
+          "attempts": 14020,
+          "failures": 3752,
+          "late": 2,
+          "v_pct": 26.776034236804566,
+          "p90_ms": 10000.0,
+          "ramp_p90_ms": 88.89004755765201
+        },
+        "phase_05": {
+          "attempts": 14093,
+          "failures": 2834,
+          "late": 30,
+          "v_pct": 20.322145746115094,
+          "p90_ms": 10000.0,
+          "ramp_p90_ms": 95.87410045787692
+        },
+        "phase_06": {
+          "attempts": 14033,
+          "failures": 372,
+          "late": 2913,
+          "v_pct": 23.409107104681823,
+          "p90_ms": 2680.5306616239313,
+          "ramp_p90_ms": 2060.488054063171
+        },
+        "phase_07": {
+          "attempts": 14339,
+          "failures": 18,
+          "late": 5195,
+          "v_pct": 36.35539437896646,
+          "p90_ms": 2442.964538140223,
+          "ramp_p90_ms": 2434.296595863998
+        }
+      },
+      "totals": {
+        "attempts": 99006,
+        "failures": 22093,
+        "late": 10133,
+        "v_pct": 32.549542451972606,
+        "p90_ms": 10000.0
+      },
+      "dyn_pods_by_phase": {
+        "phase_01": {
+          "core-5g": 2,
+          "gnb1": 0,
+          "gnb-2": 0,
+          "gnb-3": 1
+        },
+        "phase_02": {
+          "core-5g": 2,
+          "gnb1": 0,
+          "gnb-2": 0,
+          "gnb-3": 1
+        },
+        "phase_03": {
+          "core-5g": 2,
+          "gnb1": 0,
+          "gnb-2": 0,
+          "gnb-3": 1
+        },
+        "phase_04": {
+          "core-5g": 2,
+          "gnb1": 0,
+          "gnb-2": 0,
+          "gnb-3": 1
+        },
+        "phase_05": {
+          "core-5g": 2,
+          "gnb1": 0,
+          "gnb-2": 0,
+          "gnb-3": 1
+        },
+        "phase_06": {
+          "core-5g": 2,
+          "gnb1": 0,
+          "gnb-2": 0,
+          "gnb-3": 1
+        },
+        "phase_07": {
+          "core-5g": 2,
+          "gnb1": 0,
+          "gnb-2": 0,
+          "gnb-3": 1
+        }
+      },
+      "tot_pods_by_phase": {
+        "phase_01": {
+          "core-5g": 2,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 2
+        },
+        "phase_02": {
+          "core-5g": 2,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 2
+        },
+        "phase_03": {
+          "core-5g": 2,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 2
+        },
+        "phase_04": {
+          "core-5g": 2,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 2
+        },
+        "phase_05": {
+          "core-5g": 2,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 2
+        },
+        "phase_06": {
+          "core-5g": 2,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 2
+        },
+        "phase_07": {
+          "core-5g": 2,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 2
+        }
+      },
+      "evictions_total": 0,
+      "evictions_by_phase": {
+        "phase_01": [],
+        "phase_02": [],
+        "phase_03": [],
+        "phase_04": [],
+        "phase_05": [],
+        "phase_06": [],
+        "phase_07": []
+      },
+      "last60_evictions_by_phase": {
+        "phase_01": [],
+        "phase_02": [],
+        "phase_03": [],
+        "phase_04": [],
+        "phase_05": [],
+        "phase_06": [],
+        "phase_07": []
+      },
+      "reversals_90s": [],
+      "noops": {},
+      "ctrl_errors": [],
+      "time_to_expected": {
+        "phase_01": null,
+        "phase_02": null,
+        "phase_03": null,
+        "phase_04": null,
+        "phase_05": null,
+        "phase_06": null,
+        "phase_07": null
+      },
+      "offloader": {
+        "total_events": 366,
+        "nacks": 0,
+        "ack_timeouts": 0,
+        "transitions_by_phase": {
+          "phase_01": {
+            "gnb-2": 1,
+            "gnb-1": 1
+          },
+          "phase_02": {},
+          "phase_03": {
+            "gnb-1": 1
+          },
+          "phase_04": {},
+          "phase_05": {},
+          "phase_06": {
+            "gnb-3": 1
+          },
+          "phase_07": {
+            "gnb-2": 1
+          }
+        },
+        "spread_enters_by_phase": {
+          "phase_01": {
+            "gnb-2": 1,
+            "gnb-1": 1
+          },
+          "phase_02": {},
+          "phase_03": {},
+          "phase_04": {},
+          "phase_05": {},
+          "phase_06": {
+            "gnb-3": 1
+          },
+          "phase_07": {}
+        },
+        "route_decisions": [
+          {
+            "phase": "phase_01",
+            "site": "gnb-2",
+            "old": "LOCAL",
+            "new": "SPREAD",
+            "reason": "local_p90_breach",
+            "p90_ms": 450.732
+          },
+          {
+            "phase": "phase_01",
+            "site": "gnb-1",
+            "old": "LOCAL",
+            "new": "SPREAD",
+            "reason": "local_p90_and_error_breach",
+            "p90_ms": 9647.998
+          },
+          {
+            "phase": "phase_03",
+            "site": "gnb-1",
+            "old": "SPREAD",
+            "new": "LOCAL",
+            "reason": "spread_retreat_complete",
+            "p90_ms": 77.945
+          },
+          {
+            "phase": "phase_06",
+            "site": "gnb-3",
+            "old": "LOCAL",
+            "new": "SPREAD",
+            "reason": "local_p90_breach",
+            "p90_ms": 3323.305
+          },
+          {
+            "phase": "phase_07",
+            "site": "gnb-2",
+            "old": "SPREAD",
+            "new": "LOCAL",
+            "reason": "spread_retreat_complete",
+            "p90_ms": 42.94
+          }
+        ]
+      }
+    },
+    "proposed-vertical": {
+      "phases": {
+        "phase_01": {
+          "attempts": 14400,
+          "failures": 0,
+          "late": 1446,
+          "v_pct": 10.041666666666666,
+          "p90_ms": 151.1085403617472,
+          "ramp_p90_ms": 151.1085403617472
+        },
+        "phase_02": {
+          "attempts": 14159,
+          "failures": 3,
+          "late": 742,
+          "v_pct": 5.261671021964828,
+          "p90_ms": 91.83536591008306,
+          "ramp_p90_ms": 91.78992942906916
+        },
+        "phase_03": {
+          "attempts": 14341,
+          "failures": 0,
+          "late": 247,
+          "v_pct": 1.7223345652325501,
+          "p90_ms": 88.08462996967137,
+          "ramp_p90_ms": 88.08462996967137
+        },
+        "phase_04": {
+          "attempts": 14318,
+          "failures": 0,
+          "late": 36,
+          "v_pct": 0.2514317642128789,
+          "p90_ms": 87.40341728553176,
+          "ramp_p90_ms": 87.40341728553176
+        },
+        "phase_05": {
+          "attempts": 14305,
+          "failures": 0,
+          "late": 28,
+          "v_pct": 0.19573575672841664,
+          "p90_ms": 86.33539103902876,
+          "ramp_p90_ms": 86.33539103902876
+        },
+        "phase_06": {
+          "attempts": 14339,
+          "failures": 1,
+          "late": 760,
+          "v_pct": 5.307204128600321,
+          "p90_ms": 90.64291780814528,
+          "ramp_p90_ms": 90.6303090741858
+        },
+        "phase_07": {
+          "attempts": 14338,
+          "failures": 0,
+          "late": 109,
+          "v_pct": 0.7602176035709304,
+          "p90_ms": 89.61187701206654,
+          "ramp_p90_ms": 89.61187701206656
+        }
+      },
+      "totals": {
+        "attempts": 100200,
+        "failures": 4,
+        "late": 3368,
+        "v_pct": 3.3652694610778444,
+        "p90_ms": 93.20929199457173
+      },
+      "dyn_pods_by_phase": {
+        "phase_01": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 1
+        },
+        "phase_02": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 2,
+          "gnb-3": 1
+        },
+        "phase_03": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 3,
+          "gnb-3": 0
+        },
+        "phase_04": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 2,
+          "gnb-3": 1
+        },
+        "phase_05": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 2,
+          "gnb-3": 1
+        },
+        "phase_06": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 1,
+          "gnb-3": 2
+        },
+        "phase_07": {
+          "core-5g": 0,
+          "gnb1": 0,
+          "gnb-2": 0,
+          "gnb-3": 3
+        }
+      },
+      "tot_pods_by_phase": {
+        "phase_01": {
+          "core-5g": 0,
+          "gnb1": 2,
+          "gnb-2": 2,
+          "gnb-3": 2
+        },
+        "phase_02": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 3,
+          "gnb-3": 2
+        },
+        "phase_03": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 4,
+          "gnb-3": 1
+        },
+        "phase_04": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 3,
+          "gnb-3": 2
+        },
+        "phase_05": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 3,
+          "gnb-3": 2
+        },
+        "phase_06": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 2,
+          "gnb-3": 3
+        },
+        "phase_07": {
+          "core-5g": 0,
+          "gnb1": 1,
+          "gnb-2": 1,
+          "gnb-3": 4
+        }
+      },
+      "evictions_total": 5,
+      "evictions_by_phase": {
+        "phase_01": [],
+        "phase_02": [
+          {
+            "ts": 1796878041.944767,
+            "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-v4rf9",
+            "source": "gnb1",
+            "dest": "gnb-2",
+            "delta": 0.366366,
+            "line": "2026/12/10 04:47:21.944767 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-v4rf9 source=gnb1 candidate_dest=gnb-2 delta=0.366366 source_score=0.037538 destination_score=0.403904"
+          }
+        ],
+        "phase_03": [
+          {
+            "ts": 1796878162.099878,
+            "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-txbtk",
+            "source": "gnb-3",
+            "dest": "gnb-2",
+            "delta": 0.209571,
+            "line": "2026/12/10 04:49:22.099878 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-txbtk source=gnb-3 candidate_dest=gnb-2 delta=0.209571 source_score=0.041254 destination_score=0.250825"
+          }
+        ],
+        "phase_04": [
+          {
+            "ts": 1796878282.136488,
+            "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-5ssfw",
+            "source": "gnb-2",
+            "dest": "gnb-3",
+            "delta": 0.291457,
+            "line": "2026/12/10 04:51:22.136488 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-5ssfw source=gnb-2 candidate_dest=gnb-3 delta=0.291457 source_score=0.000000 destination_score=0.291457"
+          }
+        ],
+        "phase_05": [],
+        "phase_06": [
+          {
+            "ts": 1796878521.944917,
+            "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-h6zr6",
+            "source": "gnb-2",
+            "dest": "gnb-3",
+            "delta": 0.456522,
+            "line": "2026/12/10 04:55:21.944917 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-h6zr6 source=gnb-2 candidate_dest=gnb-3 delta=0.456522 source_score=-0.082497 destination_score=0.374025"
+          }
+        ],
+        "phase_07": [
+          {
+            "ts": 1796878641.383679,
+            "pod": "mec-placement-pedestrian-detection-6dc4bb7f95-xgxxn",
+            "source": "gnb-2",
+            "dest": "gnb-3",
+            "delta": 0.207915,
+            "line": "2026/12/10 04:57:21.383679 descheduler evicted pod=mec-placement-pedestrian-detection-6dc4bb7f95-xgxxn source=gnb-2 candidate_dest=gnb-3 delta=0.207915 source_score=0.041806 destination_score=0.249721"
+          }
+        ]
+      },
+      "last60_evictions_by_phase": {
+        "phase_01": [],
+        "phase_02": [],
+        "phase_03": [],
+        "phase_04": [],
+        "phase_05": [],
+        "phase_06": [],
+        "phase_07": []
+      },
+      "reversals_90s": [],
+      "noops": {
+        "below-min-score-improvement": 24
+      },
+      "ctrl_errors": [],
+      "time_to_expected": {
+        "phase_01": null,
+        "phase_02": null,
+        "phase_03": null,
+        "phase_04": null,
+        "phase_05": null,
+        "phase_06": null,
+        "phase_07": null
+      },
+      "offloader": {
+        "total_events": 158,
+        "nacks": 0,
+        "ack_timeouts": 0,
+        "transitions_by_phase": {
+          "phase_01": {
+            "gnb-1": 1
+          },
+          "phase_02": {
+            "gnb-2": 1
+          },
+          "phase_03": {
+            "gnb-1": 1,
+            "gnb-2": 1
+          },
+          "phase_04": {},
+          "phase_05": {},
+          "phase_06": {
+            "gnb-3": 2
+          },
+          "phase_07": {}
+        },
+        "spread_enters_by_phase": {
+          "phase_01": {
+            "gnb-1": 1
+          },
+          "phase_02": {
+            "gnb-2": 1
+          },
+          "phase_03": {},
+          "phase_04": {},
+          "phase_05": {},
+          "phase_06": {
+            "gnb-3": 1
+          },
+          "phase_07": {}
+        },
+        "route_decisions": [
+          {
+            "phase": "phase_01",
+            "site": "gnb-1",
+            "old": "LOCAL",
+            "new": "SPREAD",
+            "reason": "local_p90_breach",
+            "p90_ms": 2339.389
+          },
+          {
+            "phase": "phase_02",
+            "site": "gnb-2",
+            "old": "LOCAL",
+            "new": "SPREAD",
+            "reason": "local_p90_breach",
+            "p90_ms": 774.357
+          },
+          {
+            "phase": "phase_03",
+            "site": "gnb-1",
+            "old": "SPREAD",
+            "new": "LOCAL",
+            "reason": "spread_retreat_complete",
+            "p90_ms": 78.684
+          },
+          {
+            "phase": "phase_03",
+            "site": "gnb-2",
+            "old": "SPREAD",
+            "new": "LOCAL",
+            "reason": "spread_retreat_complete",
+            "p90_ms": 73.598
+          },
+          {
+            "phase": "phase_06",
+            "site": "gnb-3",
+            "old": "LOCAL",
+            "new": "SPREAD",
+            "reason": "local_p90_breach",
+            "p90_ms": 1072.607
+          },
+          {
+            "phase": "phase_06",
+            "site": "gnb-3",
+            "old": "SPREAD",
+            "new": "LOCAL",
+            "reason": "spread_retreat_complete",
+            "p90_ms": 72.722
+          }
+        ]
+      }
+    }
+  },
+  "reasons": [
+    "proposed-local phase_01: p90=9653.0ms > 150ms",
+    "proposed-vertical phase_01: p90=151.1ms > 150ms"
+  ]
+}

@@ -1,0 +1,148 @@
+analysis_windows:
+  late_phase_seconds: 60
+  steady_state_assumed: false
+  whole_phase: true
+application_ingress_ips: &id002
+  gnb-1: 10.34.211.157
+  gnb-2: 10.34.211.196
+  gnb-3: 10.34.210.3
+application_ingress_nodes: &id003
+  gnb-1: gnb1
+  gnb-2: gnb-2
+  gnb-3: gnb-3
+arm_budgets: null
+arms: null
+asymmetric_latency: false
+attribution_note: 'Comparison C (scaling): default-scheduler + core-5g-only required
+  affinity for both methods; native CPU HPA vs native latency HPA (targets recorded
+  in hpa_targets).'
+autoscaler: hpa
+bounded_hpa_behavior: true
+budget_flag_semantics: null
+comparison: scaling
+core_backend_replicas: null
+core_backend_replicas_by_arm: null
+core_counts_toward_budget: null
+cpu_hpa_target: 80
+debug: false
+deschedule_interval_seconds: null
+deschedule_min_score_improvement: null
+effective_rt_metric_target_ms: 60
+eligible_nodes: &id004
+- core-5g
+final_hold_seconds: 0
+fixed_replicas: null
+hpa_behavior_profile: bounded-staircase
+hpa_managed_bounds_by_arm: null
+hpa_scale_down:
+  period_seconds: 15
+  pods: 1
+  stabilization_window_seconds: 60
+hpa_targets:
+  baseline:
+    average_value: '1'
+    metric: mec_baseline_cpu_dynamic_replicas_fixed0
+    pod_request_cores: 0.5
+    rate_window_seconds: 60
+    target: 80
+    type: external_cpu_dynamic_replicas
+  proposed:
+    floor_ms: 60
+    hpa_target_value: 60m
+    internal_target_ms: 120
+    metric: ue_p90_excess_latency_60ms_seconds
+    metric_unit: seconds
+    rt_target_factor: 0.8
+    slo_ms: 150.0
+    target: 60
+    type: excess_latency_p90_ms
+http_threads: 5
+image: /home/member/skripsi_yoga/5g-mec-controller/apps/pedestrian-detection/images
+internal_rt_target_ms: 120
+inventory: /home/member/skripsi_yoga/5g-mec-controller/.private/ue-paper-24/inventory.yaml
+latency_floor_ms: 60
+latency_floor_source: explicit --latency-floor-ms reference; not an automatically
+  measured physical minimum
+latency_scaling_formula: max(RT-floor, 0)/(internal_target-floor)
+long_run: false
+max_replicas: 18
+method_order: &id005
+- baseline
+- proposed
+method_order_requested: baseline-first
+min_replicas: 3
+mobility_direction: null
+no_hpa: false
+node_restriction: core-5g
+nr_ue: /home/member/5g-ai-edge/ueransim/build/nr-ue
+pacing:
+  rps_per_ue: 5.0
+phase_duration: 120.0
+phase_durations: &id001
+- 120.0
+- 120.0
+- 120.0
+- 120.0
+- 120.0
+- 120.0
+- 120.0
+phase_durations_s: *id001
+phase_transition: continuous
+placement_demand_source: upf
+placement_engine: null
+prefer_close: false
+prefer_close_routing_only: false
+provenance:
+  application_ingress_ips: *id002
+  application_ingress_nodes: *id003
+  core_git:
+    dirty: true
+    revision: c1b179355c713251c1ba17b3b5244b3faa8f9447
+  eligible_nodes: *id004
+  kube_proxy_mode: iptables
+  kubernetes_server_version: v1.35.4+k3s1
+  method_order: *id005
+  placement_demand_source: upf
+  radio_only_nodes: &id006 []
+  ue_git:
+    dirty: false
+    revision: c1b179355c713251c1ba17b3b5244b3faa8f9447
+  workload_image: 10.34.211.140:30500/pedestrian-detection@sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269
+  workload_image_digest: sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269
+radio_only_gnb1: false
+radio_only_nodes: *id006
+replica_bounds:
+  max: 18
+  min: 3
+reporting_slo_ms: 150.0
+resource_measurement:
+  freshness_seconds: 25
+  metrics_server_hpa_unchanged: true
+  rate_window_seconds: 60
+  scrape_interval_seconds: 15
+  source: prometheus-cadvisor
+response_contract: detection
+response_log_schema_version: 1
+rps_per_ue: 5.0
+rt_hpa_target_value: 60m
+rt_metric_name: ue_p90_excess_latency_60ms_seconds
+rt_metric_unit: seconds
+rt_target_factor: 0.8
+scale_down_period_seconds: 15
+scale_down_pods: 1
+scale_down_stabilization_seconds: 60
+scenario: scaler-staircase
+schedule: 3:1:1:1,9:3:3:3,15:5:5:5,21:7:7:7,24:8:8:8,12:4:4:4,3:1:1:1
+site_anchors: false
+site_node_ips: *id002
+slo_ms: 150.0
+staircase: true
+tc_ms: 5.0
+telemetry_url: http://10.34.211.140:31669/observations
+token: /home/member/.config/5g-mec/ue-telemetry-token
+ue_host: member@10.34.211.6
+ue_project: /home/member/skripsi_yoga/5g-mec-controller
+vertical_budget: null
+vertical_mode: 'off'
+workload: pedestrian-detection
+workload_image_digest: sha256:5245d82fcec53c68db02844135a38eed05e7ee263b987571d38e16d1f4e0d269

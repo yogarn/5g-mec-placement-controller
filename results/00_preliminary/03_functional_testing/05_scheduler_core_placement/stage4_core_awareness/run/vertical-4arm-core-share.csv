@@ -1,0 +1,7 @@
+arm,phase_index,phase,site,scheduled,attempts,missed,request_coverage,successes,slo_met,p90_ms,slo_violation_rate,slo_attainment_scheduled,local_served_requests,core_served_requests,unidentified_backend_successes,core_served_pct,core_share_denominator
+proposed-vertical,1,phase_01,gnb-1,9000,9000,0,1.0,9000,6819,315.067,0.242333,0.757667,5527,3473,0,38.589,successes
+proposed-vertical,1,phase_01,gnb-2,900,900,0,1.0,900,900,42.297,0.0,1.0,900,0,0,0.0,successes
+proposed-vertical,1,phase_01,gnb-3,900,900,0,1.0,900,900,42.238,0.0,1.0,900,0,0,0.0,successes
+proposed-vertical,2,phase_02,gnb-1,3600,3600,0,1.0,3599,3492,130.929,0.03,0.97,2947,652,0,18.116,successes
+proposed-vertical,2,phase_02,gnb-2,3600,3570,30,0.991667,3570,3570,49.733,0.0,0.991667,3570,0,0,0.0,successes
+proposed-vertical,2,phase_02,gnb-3,3600,3537,63,0.9825,3537,3537,44.23,0.0,0.9825,3537,0,0,0.0,successes

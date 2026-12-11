@@ -1,0 +1,3 @@
+phase,prometheus_samples,window_attempts_mean,window_unassociated_max,gnb1_window_attempts_mean,gnb2_window_attempts_mean,gnb3_window_attempts_mean,p90_seconds_last,scrape_down_samples
+phase_01,36,823.9166666666666,0.0,686.5833333333334,68.66666666666667,68.66666666666667,0.15074944193474948,0
+phase_02,36,892.5,5.0,338.8333333333333,278.1666666666667,275.0833333333333,0.10540498397313058,0
