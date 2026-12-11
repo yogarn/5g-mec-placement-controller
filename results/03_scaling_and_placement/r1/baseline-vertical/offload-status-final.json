@@ -1,0 +1,186 @@
+{
+  "config": {
+    "breach_duration_seconds": 5.0,
+    "collector_timeout_seconds": 1.0,
+    "envoy_ack_timeout_seconds": 5.0,
+    "min_dwell_seconds": 15.0,
+    "min_error_samples": 5,
+    "min_fresh_updates": 2,
+    "min_samples": 15,
+    "mode": "vertical",
+    "offload_error_rate_threshold": 0.5,
+    "offload_p90_threshold_ms": 150.0,
+    "poll_interval_seconds": 1.0,
+    "route_switch_interval_seconds": 5.0,
+    "stale_after_seconds": 5.0
+  },
+  "last_discovery_error": null,
+  "mode": "vertical",
+  "sites": {
+    "gnb-1": {
+      "active_route": "LOCAL",
+      "core_ratio": 0.0,
+      "core_ready_endpoints": 4,
+      "desired_route": "LOCAL",
+      "envoy_last_nack": null,
+      "envoy_update_failed": false,
+      "good_level": 0,
+      "hold_until": null,
+      "last_attempts": 16,
+      "last_decision_reason": "mode_local_only",
+      "last_error_rate": 0.0,
+      "last_p90_ms": 79.141,
+      "last_samples": 16,
+      "last_status_note": "telemetry_stale",
+      "last_transition_time": null,
+      "last_unlabeled_timeouts": 0,
+      "local_confirmed_since": 1796890930.8800125,
+      "local_ready_endpoints": 1,
+      "local_weight": 1,
+      "manual_override": null,
+      "pending_weight_since": null,
+      "retreat_failures": 0,
+      "retreat_level": 0,
+      "site": "gnb-1",
+      "spread_confirmed_since": null,
+      "spread_sites": 0
+    },
+    "gnb-2": {
+      "active_route": "LOCAL",
+      "core_ratio": 0.0,
+      "core_ready_endpoints": 4,
+      "desired_route": "LOCAL",
+      "envoy_last_nack": null,
+      "envoy_update_failed": false,
+      "good_level": 0,
+      "hold_until": null,
+      "last_attempts": 16,
+      "last_decision_reason": "spread_retreat_complete",
+      "last_error_rate": 0.0,
+      "last_p90_ms": 42.631,
+      "last_samples": 16,
+      "last_status_note": "telemetry_stale",
+      "last_transition_time": 101840.491400812,
+      "last_unlabeled_timeouts": 0,
+      "local_confirmed_since": 1796891601.4749582,
+      "local_ready_endpoints": 1,
+      "local_weight": 1,
+      "manual_override": null,
+      "pending_weight_since": null,
+      "retreat_failures": 0,
+      "retreat_level": 0,
+      "site": "gnb-2",
+      "spread_confirmed_since": null,
+      "spread_sites": 0
+    },
+    "gnb-3": {
+      "active_route": "LOCAL",
+      "core_ratio": 0.0,
+      "core_ready_endpoints": 4,
+      "desired_route": "LOCAL",
+      "envoy_last_nack": null,
+      "envoy_update_failed": false,
+      "good_level": 0,
+      "hold_until": null,
+      "last_attempts": 17,
+      "last_decision_reason": "mode_local_only",
+      "last_error_rate": 0.0,
+      "last_p90_ms": 42.186,
+      "last_samples": 17,
+      "last_status_note": "telemetry_stale",
+      "last_transition_time": null,
+      "last_unlabeled_timeouts": 0,
+      "local_confirmed_since": 1796890929.9342694,
+      "local_ready_endpoints": 1,
+      "local_weight": 1,
+      "manual_override": null,
+      "pending_weight_since": null,
+      "retreat_failures": 0,
+      "retreat_level": 0,
+      "site": "gnb-3",
+      "spread_confirmed_since": null,
+      "spread_sites": 0
+    }
+  },
+  "xds": {
+    "eds_version": "90f8fca3-446",
+    "endpoints": {
+      "core-5g": [
+        "172.16.40.0:5000",
+        "172.16.40.1:5000",
+        "172.16.40.2:5000",
+        "172.16.40.3:5000"
+      ],
+      "local-gnb-1": [
+        "172.16.40.64:5000"
+      ],
+      "local-gnb-2": [
+        "172.16.40.128:5000"
+      ],
+      "local-gnb-3": [
+        "172.16.41.192:5000"
+      ],
+      "spread-gnb-1": [
+        "172.16.40.0:5000",
+        "172.16.40.1:5000",
+        "172.16.40.2:5000",
+        "172.16.40.3:5000",
+        "172.16.40.64:5000"
+      ],
+      "spread-gnb-2": [
+        "172.16.40.0:5000",
+        "172.16.40.1:5000",
+        "172.16.40.128:5000",
+        "172.16.40.2:5000",
+        "172.16.40.3:5000"
+      ],
+      "spread-gnb-3": [
+        "172.16.40.0:5000",
+        "172.16.40.1:5000",
+        "172.16.40.2:5000",
+        "172.16.40.3:5000",
+        "172.16.41.192:5000"
+      ]
+    },
+    "epoch": "90f8fca3",
+    "sites": {
+      "gnb-1": {
+        "acked_at": 1796891793.055324,
+        "acked_route": "LOCAL",
+        "acked_version": "90f8fca3-41",
+        "desired_route": "LOCAL",
+        "desired_version": "90f8fca3-41",
+        "last_nack": null,
+        "retreat_level": 0,
+        "spread_eds_acked_version": "90f8fca3-446",
+        "spread_eds_last_nack": null,
+        "spread_local_weight": 1
+      },
+      "gnb-2": {
+        "acked_at": 1796891792.6265922,
+        "acked_route": "LOCAL",
+        "acked_version": "90f8fca3-51",
+        "desired_route": "LOCAL",
+        "desired_version": "90f8fca3-51",
+        "last_nack": null,
+        "retreat_level": 0,
+        "spread_eds_acked_version": "90f8fca3-446",
+        "spread_eds_last_nack": null,
+        "spread_local_weight": 1
+      },
+      "gnb-3": {
+        "acked_at": 1796891792.373895,
+        "acked_route": "LOCAL",
+        "acked_version": "90f8fca3-47",
+        "desired_route": "LOCAL",
+        "desired_version": "90f8fca3-47",
+        "last_nack": null,
+        "retreat_level": 0,
+        "spread_eds_acked_version": "90f8fca3-446",
+        "spread_eds_last_nack": null,
+        "spread_local_weight": 1
+      }
+    },
+    "spread_sites": 0
+  }
+}

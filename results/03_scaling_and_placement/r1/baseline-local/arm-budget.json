@@ -1,0 +1,27 @@
+{
+  "arm": "baseline-local",
+  "method": "baseline",
+  "vertical_mode": "local-only",
+  "autoscaler": "hpa",
+  "hpa_min_managed_replicas": 1,
+  "budget": {
+    "min_replicas": 3,
+    "max_replicas": 18,
+    "fixed_replicas": 3,
+    "edge_anchor_replicas": 3,
+    "core_backend_replicas": 0,
+    "core_counts_toward_budget": true,
+    "edge_min_replicas": 3,
+    "edge_max_replicas": 18,
+    "dynamic_min_replicas": 0,
+    "dynamic_max_replicas": 15,
+    "initial_total_replicas": 3,
+    "initial_edge_replicas": 3,
+    "initial_dynamic_replicas": 0
+  },
+  "eligible_nodes": [
+    "gnb1",
+    "gnb-2",
+    "gnb-3"
+  ]
+}

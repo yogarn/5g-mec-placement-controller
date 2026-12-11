@@ -1,0 +1,50 @@
+{
+  "mode": "local-only",
+  "arm_mode": "local-only",
+  "epoch": "90f8fca3",
+  "budget": {
+    "min_replicas": 3,
+    "max_replicas": 18,
+    "fixed_replicas": 3,
+    "edge_anchor_replicas": 3,
+    "core_backend_replicas": 0,
+    "core_counts_toward_budget": true,
+    "edge_min_replicas": 3,
+    "edge_max_replicas": 18,
+    "dynamic_min_replicas": 0,
+    "dynamic_max_replicas": 15,
+    "initial_total_replicas": 3,
+    "initial_edge_replicas": 3,
+    "initial_dynamic_replicas": 0
+  },
+  "local_sites": {
+    "gnb-1": {
+      "acked_version": "90f8fca3-51",
+      "ready_endpoints": 1,
+      "preflight_url": "http://10.34.211.157:31801/ready",
+      "preflight_status": 200
+    },
+    "gnb-2": {
+      "acked_version": "90f8fca3-65",
+      "ready_endpoints": 1,
+      "preflight_url": "http://10.34.211.196:31802/ready",
+      "preflight_status": 200
+    },
+    "gnb-3": {
+      "acked_version": "90f8fca3-57",
+      "ready_endpoints": 1,
+      "preflight_url": "http://10.34.210.3:31803/ready",
+      "preflight_status": 200
+    }
+  },
+  "core_backend_expected_replicas": 0,
+  "core_backend_actual_ready": 0,
+  "core_counts_toward_budget": true,
+  "core_preflight_checked": false,
+  "core_pool_state": {
+    "deployment": "mec-placement-pedestrian-detection-core",
+    "expected_replicas": 0,
+    "remaining_pods": 0,
+    "ready_pods_on_core": 0
+  }
+}

@@ -1,0 +1,8 @@
+arm,phase_index,phase,workload_ue,gnb1_ues,gnb2_ues,gnb3_ues,duration_s,rps_per_ue,scheduled,started,completed,missed,request_coverage,attempts,successes,errors,timeouts,slo_met,p90_ms,slo_violation_rate,slo_violation_denominator,slo_attainment_scheduled,slo_violation_rate_scheduled,slo_attainment_scheduled_denominator,error_rate,local_served_requests,core_served_requests,unidentified_backend_successes,core_served_pct,core_share_denominator
+baseline-vertical,1,phase_01,3,1,1,1,120.0,5.0,1800,1800,1800,0,1.0,1800,1800,0,0,1800,76.532,0.0,attempts,1.0,0.0,scheduled,0.0,1800,0,0,0.0,successes
+baseline-vertical,2,phase_02,8,1,6,1,120.0,5.0,4800,4737,4737,63,0.986875,4737,4737,0,0,4737,75.052,0.0,attempts,0.986875,0.013125,scheduled,0.0,4737,0,0,0.0,successes
+baseline-vertical,3,phase_03,14,1,12,1,120.0,5.0,8400,8312,8312,88,0.989524,8312,8304,8,0,6356,1582.892,0.235322,attempts,0.756667,0.243333,scheduled,0.000962,4474,3830,0,46.122,successes
+baseline-vertical,4,phase_04,20,1,18,1,120.0,5.0,12000,11837,11837,163,0.986417,11837,11823,14,0,11145,98.747,0.058461,attempts,0.92875,0.07125,scheduled,0.001183,3667,8156,0,68.984,successes
+baseline-vertical,5,phase_05,24,1,22,1,120.0,5.0,14400,14360,14360,40,0.997222,14360,14341,19,0,13606,99.948,0.052507,attempts,0.944861,0.055139,scheduled,0.001323,3829,10512,0,73.3,successes
+baseline-vertical,6,phase_06,12,1,5,6,120.0,5.0,7200,7130,7130,70,0.990278,7130,7123,7,0,7123,85.212,0.000982,attempts,0.989306,0.010694,scheduled,0.000982,5472,1651,0,23.178,successes
+baseline-vertical,7,phase_07,3,1,1,1,120.0,5.0,1800,1800,1800,0,1.0,1800,1800,0,0,1800,76.729,0.0,attempts,1.0,0.0,scheduled,0.0,1800,0,0,0.0,successes

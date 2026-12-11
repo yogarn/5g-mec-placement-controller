@@ -1,0 +1,5 @@
+{
+  "gnb1": "3661111 Wed Dec  9 14:54:56 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-systemd.yaml",
+  "gnb-2": "2201513 Thu Dec 10 06:17:59 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-gnb2.yaml",
+  "gnb-3": "1962890 Thu Dec 10 06:36:21 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-gnb3.yaml"
+}

@@ -1,0 +1,25 @@
+manifest: /home/member/skripsi_yoga/5g-mec-controller-cross/results/rep3_comb_r3_cross_cpu_hpa_vertical_20261211T122101Z/cross-cpu-hpa-vertical/cross-cpu-hpa-workload.yaml
+prometheus_url: http://10.34.211.140:30990
+latency_query: ue_request_attempt_duration_p90_seconds{job="ue-telemetry"}
+slo_seconds: 0.15
+min_replicas: 1
+max_replicas: 12
+interval_seconds: 15
+scale_down_seconds: 60
+mode: mobility-aware
+mutate: true
+eligible_nodes:
+- gnb1
+- gnb-2
+- gnb-3
+- core-5g
+core_nodes:
+- core-5g
+q_min: 1.0
+min_improvement: 0.05
+telemetry_max_age_seconds: 15
+cpu_utilization_query: 1 - avg by (node) (rate(node_cpu_seconds_total{job="node-exporter",mode="idle",node=~"gnb1|gnb-2|gnb-3|core-5g"}[1m]))
+mobility_query: ue_request_upf_placement_window_attempts{job="ue-telemetry-placement",node=~"gnb1|gnb-2|gnb-3|core-5g"}
+  / 5
+mobility_age_query: time() - timestamp(ue_request_upf_placement_window_attempts{job="ue-telemetry-placement",node=~"gnb1|gnb-2|gnb-3|core-5g"})
+deschedule_interval_seconds: 30.0

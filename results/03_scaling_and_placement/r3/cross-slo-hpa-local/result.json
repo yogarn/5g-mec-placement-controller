@@ -1,0 +1,198 @@
+{
+  "unit_id": "combined/r3/cross-slo-hpa-local",
+  "arm_name": "cross-slo-hpa-local",
+  "status": "ok",
+  "timestamp_utc": "2026-12-11T11:44:44Z",
+  "elapsed_s": 1040.4,
+  "tc_clean": true,
+  "run_dir": "/home/member/skripsi_yoga/5g-mec-controller/results/rep3_20261211/combined/r3/cross-slo-hpa-local/run",
+  "high_load_before": [],
+  "high_load_after": [],
+  "nr_gnb_before": {
+    "gnb1": "1398973 Fri Dec 11 14:59:45 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-systemd.yaml",
+    "gnb-2": "12804 Fri Dec 11 07:59:50 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-gnb2.yaml",
+    "gnb-3": "10344 Fri Dec 11 07:59:53 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-gnb3.yaml"
+  },
+  "nr_gnb_after": {
+    "gnb1": "1398973 Fri Dec 11 14:59:45 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-systemd.yaml",
+    "gnb-2": "12804 Fri Dec 11 07:59:50 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-gnb2.yaml",
+    "gnb-3": "10344 Fri Dec 11 07:59:53 2026 /home/member/Open5g/ueransim/build/nr-gnb -c /home/member/Open5g/ueransim/configs/open5gs-gnb-gnb3.yaml"
+  },
+  "nr_gnb_changed": [],
+  "arm": {
+    "arm": "cross-slo-hpa-local",
+    "phases": {
+      "phase_01": {
+        "attempts": 1800,
+        "failures": 0,
+        "late": 0,
+        "v_pct": 0.0,
+        "p90_ms": 77.51446848269552
+      },
+      "phase_02": {
+        "attempts": 4740,
+        "failures": 0,
+        "late": 0,
+        "v_pct": 0.0,
+        "p90_ms": 75.52144126966596
+      },
+      "phase_03": {
+        "attempts": 8313,
+        "failures": 857,
+        "late": 1604,
+        "v_pct": 29.60423433176952,
+        "p90_ms": 10000.0
+      },
+      "phase_04": {
+        "attempts": 11910,
+        "failures": 0,
+        "late": 1,
+        "v_pct": 0.008396305625524769,
+        "p90_ms": 54.042525123804815
+      },
+      "phase_05": {
+        "attempts": 14360,
+        "failures": 0,
+        "late": 616,
+        "v_pct": 4.289693593314763,
+        "p90_ms": 96.23984915670009
+      },
+      "phase_06": {
+        "attempts": 7127,
+        "failures": 0,
+        "late": 0,
+        "v_pct": 0.0,
+        "p90_ms": 48.71571045368913
+      },
+      "phase_07": {
+        "attempts": 1800,
+        "failures": 0,
+        "late": 0,
+        "v_pct": 0.0,
+        "p90_ms": 79.43528955802321
+      }
+    },
+    "totals": {
+      "attempts": 50050,
+      "failures": 857,
+      "late": 2221,
+      "violations": 3078,
+      "v_pct": 6.14985014985015,
+      "p90_ms": 79.59291387815027,
+      "max_phase_p90_ms": 10000.0
+    },
+    "dyn_pods_by_phase": {
+      "phase_01": {
+        "core-5g": 0,
+        "gnb1": 0,
+        "gnb-2": 0,
+        "gnb-3": 1
+      },
+      "phase_02": {
+        "core-5g": 0,
+        "gnb1": 0,
+        "gnb-2": 0,
+        "gnb-3": 1
+      },
+      "phase_03": {
+        "core-5g": 0,
+        "gnb1": 3,
+        "gnb-2": 6,
+        "gnb-3": 6
+      },
+      "phase_04": {
+        "core-5g": 0,
+        "gnb1": 3,
+        "gnb-2": 2,
+        "gnb-3": 3
+      },
+      "phase_05": {
+        "core-5g": 0,
+        "gnb1": 3,
+        "gnb-2": 6,
+        "gnb-3": 6
+      },
+      "phase_06": {
+        "core-5g": 0,
+        "gnb1": 2,
+        "gnb-2": 2,
+        "gnb-3": 3
+      },
+      "phase_07": {
+        "core-5g": 0,
+        "gnb1": 0,
+        "gnb-2": 1,
+        "gnb-3": 1
+      }
+    },
+    "full_tot_pods_by_phase": {
+      "phase_01": {
+        "core-5g": 0,
+        "gnb1": 1,
+        "gnb-2": 1,
+        "gnb-3": 2
+      },
+      "phase_02": {
+        "core-5g": 0,
+        "gnb1": 1,
+        "gnb-2": 1,
+        "gnb-3": 2
+      },
+      "phase_03": {
+        "core-5g": 0,
+        "gnb1": 4,
+        "gnb-2": 7,
+        "gnb-3": 7
+      },
+      "phase_04": {
+        "core-5g": 0,
+        "gnb1": 4,
+        "gnb-2": 3,
+        "gnb-3": 4
+      },
+      "phase_05": {
+        "core-5g": 0,
+        "gnb1": 4,
+        "gnb-2": 7,
+        "gnb-3": 7
+      },
+      "phase_06": {
+        "core-5g": 0,
+        "gnb1": 3,
+        "gnb-2": 3,
+        "gnb-3": 4
+      },
+      "phase_07": {
+        "core-5g": 0,
+        "gnb1": 1,
+        "gnb-2": 2,
+        "gnb-3": 2
+      }
+    },
+    "total_pods_per_phase": {
+      "phase_01": 4,
+      "phase_02": 4,
+      "phase_03": 18,
+      "phase_04": 11,
+      "phase_05": 18,
+      "phase_06": 10,
+      "phase_07": 5
+    },
+    "mean_total_pods": 10.0,
+    "evictions_total": 0,
+    "evictions_by_phase": {
+      "phase_01": 0,
+      "phase_02": 0,
+      "phase_03": 0,
+      "phase_04": 0,
+      "phase_05": 0,
+      "phase_06": 0,
+      "phase_07": 0
+    },
+    "consec_fail_ge25_by_group": {
+      "gnb-1": [],
+      "gnb-2": [],
+      "gnb-3": []
+    }
+  }
+}
