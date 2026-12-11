@@ -898,22 +898,21 @@ ue_stop mobility-scheduler-slo-hpa-vertical
 
 ## Results
 
-> The data in `results/` still comes from an earlier configuration (10 ms delay,
-> L0 120 ms, weighted resource and traffic placement score). It does not match
-> the code and manifests above and will be replaced.
+`results/` holds the data of the runs used in the thesis, one folder per
+experiment. [results/README.md](../results/README.md) lists the folders and
+explains how the numbers are computed; `results/metrics.csv` has p90, SLO
+violations and Pod placement per method and phase.
 
-`results/` holds one folder per experiment:
-`scaling/`, `mobility/`, and `joint/`, one folder per method inside each.
 The main files per method:
 
 - `requests.jsonl.gz`: every request sent by the UEs (response time, status,
-  which Pod and node served it). Unzip with `gunzip -k` before using the scripts.
+  which Pod and node served it). Unzip with `gunzip -k` before using the scripts
+  in `utils/`.
 - `pods-by-ramp.csv`: Pods per node at the end of each phase
-- `hpa-status.jsonl`: HPA metric and replica target over time
-- `summary.csv`, `summary-sites.csv`: p90 and SLO violations per phase and per gNB
-- `*-hpa.yaml`, `*-workload.yaml`: manifests applied for that method
-
-Plots are in `results/<experiment>/plots/`.
+- `hpa-status.jsonl`: HPA metric and replica target over time (methods with an
+  HPA)
+- `summary.csv`, `summary-sites.csv`: summaries per phase and per gNB (p90 over
+  successful requests only)
 
 A by-hand run only produces the raw UE data in `results/<campaign>-ue/`. The
 metric samplers, the telemetry check and the summaries come from the campaign
