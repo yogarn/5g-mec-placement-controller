@@ -4,9 +4,11 @@ __pycache__/
 .venv/
 .venv-export/
 results/*
-!results/scaling/
-!results/mobility/
-!results/joint/
+!results/README.md
+!results/metrics.csv
+!results/compute_metrics.py
+!results/0[1-9]_*/
+!results/00_preliminary/
 .private/
 archives/
 

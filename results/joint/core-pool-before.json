@@ -1,5 +1,0 @@
-{
-  "deployment": "mec-placement-pedestrian-detection-core",
-  "namespace": "services",
-  "initial_replicas": 3
-}

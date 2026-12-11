@@ -1,5 +1,0 @@
-arm,arm_label,mean_pods,std_pods,min_pods,max_pods,overall_slo_violation_pct
-baseline-local,Default scheduler + RAN only,9.000000,0.000000,9,9,4.220019
-proposed-local,Mobility-aware scheduler + RAN only,9.000000,0.000000,9,9,0.003989
-baseline-vertical,Default scheduler + Vertical offloading,9.000000,0.000000,9,9,11.806234
-proposed-vertical,Mobility-aware scheduler + Vertical offloading (Proposed),9.000000,0.000000,9,9,2.106375

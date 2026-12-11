@@ -1,3 +1,0 @@
-arm,arm_label,mean_pods,std_pods,min_pods,max_pods,overall_slo_violation_pct
-baseline,CPU-based HPA (Baseline),5.285714,2.312345,3,9,15.331010
-proposed,SLO-based HPA (Proposed),9.714286,4.299976,3,13,10.426147

@@ -1,5 +1,0 @@
-arm,arm_label,mean_pods,std_pods,min_pods,max_pods,overall_slo_violation_pct
-baseline-local,CPU-based HPA + Default scheduler + RAN only,4.285714,0.699854,4,6,66.487473
-proposed-local,SLO-based HPA + Mobility-aware scheduler + RAN only,6.571429,4.593696,4,17,4.906565
-baseline-vertical,CPU-based HPA + Default scheduler + Vertical offloading,7.428571,0.728431,7,9,9.714765
-proposed-vertical,SLO-based HPA + Mobility-aware scheduler + Vertical offloading (Proposed),8.714286,2.762726,7,14,3.282722
